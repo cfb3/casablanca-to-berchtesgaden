@@ -1,0 +1,274 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const obit = await getEntry('writings', 'obituary');
+const obitHtml = obit?.rendered?.html ?? '';
+
+const timeline = [
+  { date: 'June 1945', text: 'Lands at Newport News, Virginia, still in wool uniforms, and goes home to Carolyn in Atlanta.' },
+  { date: '1946', text: 'Graduates from Davidson College in mathematics, Phi Beta Kappa and Omicron Delta Kappa.' },
+  { date: 'Late 1940s', text: 'Master\'s degree in mathematics at Vanderbilt, where he rooms with the future historian Louis Harlan. Further graduate work at the University of North Carolina.' },
+  { date: 'Before 1956', text: 'Teaches at Davidson College and Elon College.' },
+  { date: '1956', text: 'Joins the mathematics department at the Virginia Military Institute in Lexington, Virginia.' },
+  { date: '1958–1962', text: 'VMI yearbooks show "Coach Martin" with the track and cross country teams, coaching the hurdlers.' },
+  { date: '1977–1985', text: 'Founds the Virginia State Masters Indoor Track and Field Championships at the VMI Field House and directs all nine of them.' },
+  { date: '1986', text: 'Retires from VMI as professor of mathematics, colonel (brevet). Retires from the Army Reserve as a colonel after 32 years.' },
+  { date: '22 June 1991', text: 'At 70, sets a world record for men 70–74 in the 80 meter hurdles: 14.3 seconds, in Greenville, South Carolina.' },
+  { date: '2002–2003', text: 'Writes his war memoir by hand in the months after learning he has terminal cancer.' },
+  { date: '23 February 2003', text: 'Dies in Lexington at 81, after 61 years of marriage to Carolyn.' },
+];
+---
+
+<Base title="After the War" section="after" description="Joe Martin's life after 1945: mathematics professor and track coach at VMI, founder of Virginia's masters track championships, and a world-record hurdler at 70.">
+  <header class="wrap page-head">
+    <p class="kicker">FILE 05</p>
+    <h1>After the War</h1>
+    <p class="lede">
+      He came home in June 1945 at 24 and finished college the next year. He taught mathematics at VMI for thirty years,
+      stayed in the Army Reserve for 32, and took up racing again in his fifties.
+    </p>
+  </header>
+
+  <section class="band" aria-label="World record">
+    <div class="wrap band__inner">
+      <p class="typed band__date">22 JUNE 1991<br />GREENVILLE, S.C.<br />AGE 70</p>
+      <div class="band__text">
+        <p class="band__big">80 meter hurdles · 14.3 seconds · world record, men 70–74</p>
+        <p class="band__src">“Joe Martin broke the M70-74 WR for the 80mH with a hand-timed 14.3.” <span class="typed">National Masters News, August 1991</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="life-h">
+    <h2 id="life-h" class="section-title">The years after</h2>
+    <ol class="timeline" role="list">
+      {timeline.map((t) => (
+        <li>
+          <span class="typed timeline__date">{t.date}</span>
+          <span>{t.text}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap block" aria-labelledby="vmi-h">
+    <h2 id="vmi-h" class="section-title">Three generations at VMI</h2>
+    <p class="pair__intro">
+      Joe taught mathematics at VMI for thirty years. One of the cadets who failed his course, Charles F. Bryan, Jr., met
+      Joe's daughter Cammy at the summer school he was sent to as a result, and married her a month after graduating.
+      Their son, Charles F. Bryan III, was a VMI first classman in 1999, thirteen years after his grandfather retired.
+    </p>
+    <div class="pair">
+      <figure class="photo">
+        <img
+          src={url('images/photos/vmi-1966-carolyn-cammy-joe.jpg')}
+          width="1200"
+          height="1179"
+          loading="lazy"
+          alt="Carolyn Martin in a dark dress and sunglasses, their daughter Cammy in a light dress, and Joe in his Army officer's uniform, standing among parked cars in front of the VMI barracks"
+        />
+        <figcaption>JUNE 1966 · CAROLYN, CAMMY AND JOE</figcaption>
+      </figure>
+      <figure class="photo">
+        <img
+          src={url('images/photos/vmi-1999-joe-carolyn-grandson.jpg')}
+          width="1600"
+          height="1072"
+          loading="lazy"
+          alt="Carolyn and Joe Martin, smiling, with their grandson, a VMI cadet, on the parade ground in front of the barracks under autumn trees"
+        />
+        <figcaption>FALL 1999 · CAROLYN, THEIR GRANDSON CHARLES F. BRYAN III, AND JOE</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap block cols" aria-labelledby="track-h">
+    <div class="prose">
+      <h2 id="track-h" class="section-title">The hurdler</h2>
+      <p>
+        Joe ran track at Castle Heights and Davidson, where a foot infection ended his college career. At VMI he coached
+        the hurdlers for years as assistant to head coach Major Cormack, in seasons when the Keydets won Southern Conference
+        titles.
+      </p>
+      <p>
+        In his fifties he started racing again, in the new masters events for older athletes. In 1977 he started a Virginia
+        state championship for them in the VMI Field House, ran it every March for nine years, and wrote up the results
+        himself for <em>National Masters News</em>. He raced everything from the 55 meters to ten miles and kept setting
+        meet records into his late seventies.
+      </p>
+      <p>
+        His son-in-law remembered that “even though he taught math, he loved history,” and that “until his last few years
+        he could run circles around me.”
+      </p>
+    </div>
+    <aside class="card side">
+      <p class="stencil side__title">Selected marks</p>
+      <dl class="marks">
+        <div><dt class="typed">1979 · AGE 57</dt><dd>400 m, 64.6, Virginia indoor meet</dd></div>
+        <div><dt class="typed">1982 · AGE 61</dt><dd>10 miles, 1:12:38, ranked nationally</dd></div>
+        <div><dt class="typed">1985 · AGE 63</dt><dd>300 m, 47.4, Virginia indoor meet</dd></div>
+        <div><dt class="typed">1986 · AGE 65</dt><dd>Four Virginia meet records: 100 m (14.9), 200 m (31.8), 100 m hurdles (18.2), 300 m hurdles (53.9)</dd></div>
+        <div><dt class="typed">1991 · AGE 70</dt><dd>World record, 80 m hurdles, 14.3</dd></div>
+        <div><dt class="typed">1998 · AGE 77</dt><dd>Several meet records, Southeastern U.S. Masters, Raleigh</dd></div>
+      </dl>
+      <p class="side__src">From <em>National Masters News</em>, 1979–1998.</p>
+    </aside>
+  </section>
+
+  <section class="wrap block" aria-labelledby="essay-h">
+    <div class="vmail essay-card">
+      <div class="vmail__head">
+        <span class="stencil">Remembering</span>
+        <span class="typed">CHARLES F. BRYAN, JR. · 2016</span>
+      </div>
+      <div class="vmail__body">
+        <h2 id="essay-h" class="essay-card__title">Remembering My Three Fathers</h2>
+        <p>
+          “Despite my less-than-stellar performance in his class, my father-in-law and I developed a friendship that lasted
+          until his death.”
+        </p>
+        <p>The historian who persuaded Joe to write his memoir, and who was with him in his last days, on the three men he counted as fathers.</p>
+        <a class="button" href={url('remembering/')}>READ THE ESSAY</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="obit-h">
+    <h2 id="obit-h" class="section-title">Obituary</h2>
+    <article class="prose obit" set:html={obitHtml} />
+    <p class="typed source">{obit?.data.source}</p>
+  </section>
+</Base>
+
+<style>
+  .block {
+    padding-top: 56px;
+  }
+  .pair__intro {
+    margin: 0 0 24px;
+    max-width: 680px;
+    color: var(--ink-soft);
+  }
+  /* Matched heights side by side; stacked on phones. */
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  @media (min-width: 760px) {
+    .pair {
+      grid-template-columns: 1.02fr 1.49fr;
+      align-items: start;
+    }
+  }
+  .section-title {
+    margin: 0 0 18px;
+    font-size: clamp(26px, 3vw, 34px);
+    text-transform: uppercase;
+  }
+  .band {
+    background: var(--olive);
+    color: var(--olive-ink);
+  }
+  .band__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    align-items: baseline;
+    padding-block: 48px;
+  }
+  .band__date {
+    flex: 1 1 200px;
+    margin: 0;
+    font-size: 16px;
+  }
+  .band__text {
+    flex: 999 1 520px;
+  }
+  .band__big {
+    margin: 0 0 12px;
+    font-size: clamp(24px, 3vw, 38px);
+    line-height: 1.25;
+  }
+  .band__src {
+    margin: 0;
+    font-size: 16px;
+  }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 880px;
+    border-top: 2px solid var(--ink);
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 4px 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (max-width: 600px) {
+    .timeline li {
+      grid-template-columns: 1fr;
+    }
+  }
+  .timeline__date {
+    color: var(--stamp);
+    font-size: 15px;
+  }
+  .cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .cols .prose {
+    flex: 999 1 520px;
+    min-width: 0;
+  }
+  .side {
+    flex: 1 1 280px;
+    max-width: 380px;
+    padding: 18px 20px;
+  }
+  .side__title {
+    margin: 0 0 10px;
+    font-size: 16px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+  }
+  .marks {
+    margin: 0;
+  }
+  .marks div {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .marks dt {
+    font-size: 14px;
+    color: var(--stamp);
+  }
+  .marks dd {
+    margin: 0;
+    font-size: 16px;
+  }
+  .side__src,
+  .source {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .essay-card {
+    max-width: 820px;
+  }
+  .essay-card__title {
+    margin: 0 0 14px;
+    font-size: 26px;
+    color: var(--ink);
+  }
+  .obit :global(p) {
+    margin: 0 0 1em;
+  }
+</style>

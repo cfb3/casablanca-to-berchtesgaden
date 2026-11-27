@@ -1,0 +1,422 @@
+{
+  "5": {
+    "date": "1921 to 1935",
+    "place": "Lebanon, Tennessee",
+    "rank": "Civilian",
+    "role": "Boy growing up in Lebanon, Tennessee",
+    "stop": null
+  },
+  "6": {
+    "date": "Aug 1935",
+    "place": "Castle Heights Military Academy, Lebanon, Tennessee",
+    "rank": "Cadet",
+    "role": "Day student at Castle Heights",
+    "stop": null
+  },
+  "7": {
+    "date": "1936 to summer 1938",
+    "place": "Castle Heights, then ROTC camp at Fort McClellan, Alabama",
+    "rank": "Cadet",
+    "role": "Color sergeant, then ROTC camper",
+    "stop": null
+  },
+  "8": {
+    "date": "1938 to 1939",
+    "place": "Castle Heights, then Davidson College, North Carolina",
+    "rank": "Cadet 2nd Lt.",
+    "role": "Cadet officer and graduate of Castle Heights",
+    "stop": null
+  },
+  "9": {
+    "date": "1939 to 1941",
+    "place": "Davidson College, North Carolina",
+    "rank": "Student",
+    "role": "Davidson student and fraternity pledge",
+    "stop": null
+  },
+  "10": {
+    "date": "Dec 1941 to Jun 1942",
+    "place": "Davidson College and Lebanon, Tennessee",
+    "rank": "2nd Lt.",
+    "role": "Newly commissioned reserve officer, ordered to active duty",
+    "stop": null
+  },
+  "11": {
+    "date": "Jun to Oct 1942",
+    "place": "Fort McClellan, Alabama, then Fort Benning, Georgia",
+    "rank": "2nd Lt.",
+    "role": "Student at the Infantry School",
+    "stop": null
+  },
+  "12": {
+    "date": "Aug to Oct 1942",
+    "place": "Fort Benning, Georgia, and Atlanta",
+    "rank": "2nd Lt.",
+    "role": "Student at the Infantry School, married 27 Oct 1942",
+    "stop": null
+  },
+  "13": {
+    "date": "Oct 1942 to Jan 1943",
+    "place": "Fort McClellan, Alabama, then Camp Kilmer, New Jersey",
+    "rank": "2nd Lt.",
+    "role": "Officer on orders for overseas",
+    "stop": "kilmer"
+  },
+  "14": {
+    "date": "Feb 1943",
+    "place": "At sea to Casablanca",
+    "rank": "2nd Lt.",
+    "role": "Replacement officer, Task Force 2816",
+    "stop": "atlantic"
+  },
+  "15": {
+    "date": "About 20 Feb 1943",
+    "place": "Casablanca and the 1st Replacement Depot",
+    "rank": "2nd Lt.",
+    "role": "Replacement officer, Task Force 2816",
+    "stop": "casablanca"
+  },
+  "16": {
+    "date": "Late Feb 1943",
+    "place": "Casablanca depot, then the march to Rabat",
+    "rank": "2nd Lt.",
+    "role": "Replacement officer, Task Force 2816",
+    "stop": "rabat"
+  },
+  "17": {
+    "date": "About Mar 1943",
+    "place": "Cork forest near Rabat and Port Lyautey, French Morocco",
+    "rank": "2nd Lt.",
+    "role": "Replacement officer, assigned to E Company",
+    "stop": "port-lyautey"
+  },
+  "18": {
+    "date": "Mar 1943",
+    "place": "Port Lyautey, French Morocco",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company, and mess officer",
+    "stop": "port-lyautey"
+  },
+  "19": {
+    "date": "About Apr 1943",
+    "place": "Arzew, Algeria",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "arzew"
+  },
+  "20": {
+    "date": "Apr to May 1943",
+    "place": "Mostaganem, then east across Algeria and Tunisia",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "mostaganem"
+  },
+  "21": {
+    "date": "About May 1943",
+    "place": "Mateur, Tunisia",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "mateur"
+  },
+  "22": {
+    "date": "About late May to June 1943",
+    "place": "Jemmapes, Algeria",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "jemmapes"
+  },
+  "23": {
+    "date": "Late Jun to 6 Jul 1943",
+    "place": "Bizerte, Tunisia",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "bizerte"
+  },
+  "24": {
+    "date": "7 to 9 Jul 1943",
+    "place": "Bizerte to Sousse, then at sea for Sicily",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "bizerte"
+  },
+  "25": {
+    "date": "9 to 10 Jul 1943",
+    "place": "At sea, then off Licata, Sicily",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "licata"
+  },
+  "26": {
+    "date": "10 Jul 1943",
+    "place": "Licata beachhead, Sicily",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "licata"
+  },
+  "27": {
+    "date": "11 to 12 Jul 1943",
+    "place": "Palma di Montechiaro, Naro, and Favara, Sicily",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "naro"
+  },
+  "28": {
+    "date": "About 14 to 16 Jul 1943",
+    "place": "Favara and Agrigento, Sicily",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "favara"
+  },
+  "29": {
+    "date": "21 to 22 Jul 1943",
+    "place": "Corleone, Marineo, and Palermo, Sicily",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "corleone-marineo"
+  },
+  "30": {
+    "date": "Late Jul to Aug 1943",
+    "place": "Palermo and the north coast road to Messina",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "north-coast"
+  },
+  "31": {
+    "date": "Aug 1943",
+    "place": "North coast and the heights above Messina, then Trapani",
+    "rank": "2nd Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "messina"
+  },
+  "32": {
+    "date": "Late Aug to 21 Sep 1943",
+    "place": "Trapani and Palermo, then Paestum and Acerno, Italy",
+    "rank": "1st Lt.",
+    "role": "Platoon leader, 2nd Platoon, E Company",
+    "stop": "paestum"
+  },
+  "33": {
+    "date": "Early to mid Oct 1943",
+    "place": "Avellino and the Volturno River, Italy",
+    "rank": "1st Lt.",
+    "role": "Executive Officer, E Company",
+    "stop": "volturno"
+  },
+  "34": {
+    "date": "Mid Oct to early Nov 1943",
+    "place": "Across the Volturno, Baia e Latina, and Monte Camino",
+    "rank": "1st Lt.",
+    "role": "Acting commander, E Company",
+    "stop": "camino"
+  },
+  "35": {
+    "date": "Nov 1943",
+    "place": "Monte Camino and Monte la Difensa, then Sorrento",
+    "rank": "1st Lt.",
+    "role": "Commander, E Company",
+    "stop": "camino"
+  },
+  "36": {
+    "date": "Dec 1943 to 22 Jan 1944",
+    "place": "Baia e Latina, then Piano di Quarto and the Anzio landing",
+    "rank": "1st Lt.",
+    "role": "Commander, E Company",
+    "stop": "pozzuoli"
+  },
+  "37": {
+    "date": "22 to 31 Jan 1944",
+    "place": "Anzio beachhead, toward Cisterna",
+    "rank": "1st Lt.",
+    "role": "Commander, E Company",
+    "stop": "anzio"
+  },
+  "38": {
+    "date": "1 Feb to Mar 1944",
+    "place": "Anzio beachhead and the 95th Evacuation Hospital",
+    "rank": "1st Lt.",
+    "role": "Executive Officer, E Company, after his 1 Feb wound",
+    "stop": "anzio"
+  },
+  "39": {
+    "date": "Late Mar to 25 May 1944",
+    "place": "Anzio pine forest, then the attack on Cisterna",
+    "rank": "1st Lt.",
+    "role": "Commander, F Company",
+    "stop": "cisterna"
+  },
+  "40": {
+    "date": "25 to 31 May 1944",
+    "place": "Cisterna, Artena, and Valmontone",
+    "rank": "1st Lt.",
+    "role": "Commander, F Company",
+    "stop": "valmontone"
+  },
+  "41": {
+    "date": "4 to 14 Jun 1944",
+    "place": "Rome, Italy",
+    "rank": "1st Lt.",
+    "role": "Commander, F Company",
+    "stop": "rome"
+  },
+  "42": {
+    "date": "Note on the German 88",
+    "place": "North Africa, Sicily, and Anzio (Joe's note on the 88mm gun)",
+    "rank": "1st Lt.",
+    "role": "Rifle company officer",
+    "stop": null
+  },
+  "43": {
+    "date": "Mar to Jun 1944",
+    "place": "Anzio pine forest, then Lido near Rome",
+    "rank": "1st Lt.",
+    "role": "Commander, F Company",
+    "stop": "nettuno-pine"
+  },
+  "44": {
+    "date": "Jun to Jul 1944",
+    "place": "Piano di Quarto, near Pozzuoli",
+    "rank": "1st Lt.",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "piano-di-quarto-1944"
+  },
+  "45": {
+    "date": "Jul to Aug 1944",
+    "place": "Piano di Quarto, near Pozzuoli",
+    "rank": "1st Lt., Captain from 1 Aug 1944",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "piano-di-quarto-1944"
+  },
+  "46": {
+    "date": "Jul 1944",
+    "place": "Piano di Quarto, near Pozzuoli, and Gaeta",
+    "rank": "1st Lt., Captain from 1 Aug 1944",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "piano-di-quarto-1944"
+  },
+  "47": {
+    "date": "Jul to 9 Aug 1944",
+    "place": "Naples and Piano di Quarto, then boarding for France",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "piano-di-quarto-1944"
+  },
+  "48": {
+    "date": "7 to 15 Aug 1944",
+    "place": "Bay of Naples, then the landing at Cavalaire, France",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "cavalaire"
+  },
+  "49": {
+    "date": "15 Aug to 1 Sep 1944",
+    "place": "Cavalaire, then the Rhone valley and Montélimar (editor's summary)",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "montelimar"
+  },
+  "50": {
+    "date": "Sep 1944 to Mar 1945",
+    "place": "Moselle, the Vosges, Strasbourg, and Colmar (editor's summary)",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "colmar"
+  },
+  "51": {
+    "date": "26 Mar to 1 Apr 1945",
+    "place": "Mannheim and Sandhofen, then Bensheim and the Main River",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "sandhofen"
+  },
+  "52": {
+    "date": "1 to 2 Apr 1945",
+    "place": "Rodenbach, near Lohr am Main, Germany",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "rodenbach"
+  },
+  "53": {
+    "date": "2 to 3 Apr 1945",
+    "place": "Rodenbach, then Gemünden, Germany",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "rodenbach"
+  },
+  "54": {
+    "date": "5 to 12 Apr 1945",
+    "place": "Gemünden, then Eschenau, Germany",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "eschenau"
+  },
+  "55": {
+    "date": "About 12 to 20 Apr 1945",
+    "place": "Eschenau, then Nuremberg, Germany",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "nuremberg"
+  },
+  "56": {
+    "date": "About 20 to 24 Apr 1945",
+    "place": "Nuremberg, then the billeting trip toward Mulfingen",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "nuremberg"
+  },
+  "57": {
+    "date": "About 24 to 30 Apr 1945",
+    "place": "Mulfingen, Augsburg, and Munich, Germany",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "munich"
+  },
+  "58": {
+    "date": "30 Apr to 2 May 1945",
+    "place": "Convoy on the autobahn from Munich toward Salzburg",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": null
+  },
+  "59": {
+    "date": "2 to 8 May 1945",
+    "place": "Salzburg, Austria, and Berchtesgaden",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "salzburg"
+  },
+  "60": {
+    "date": "About 5 to 8 May 1945",
+    "place": "Salzburg, Austria",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "salzburg"
+  },
+  "61": {
+    "date": "8 to 15 May 1945",
+    "place": "Salzburg, then the road to Worms",
+    "rank": "Captain",
+    "role": "Battalion S-1 and Commander, Headquarters Company, 2nd Battalion",
+    "stop": "salzburg"
+  },
+  "62": {
+    "date": "About 15 to 31 May 1945",
+    "place": "Worms, Marseilles, and Oran, then at sea",
+    "rank": "Captain",
+    "role": "Returning with the high-point group",
+    "stop": "marseille"
+  },
+  "63": {
+    "date": "Jun 1945",
+    "place": "At sea, then Newport News, Virginia",
+    "rank": "Captain",
+    "role": "Returning with the high-point group",
+    "stop": "newport-news"
+  },
+  "64": {
+    "date": "Jun 1945",
+    "place": "Home from the war (portrait page)",
+    "rank": "Captain",
+    "role": "Returning officer",
+    "stop": null
+  }
+}

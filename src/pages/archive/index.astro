@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const files = [
+  { label: 'Front matter and Editor\'s Preface', pages: 'Cover, contents, pp. 1–4', file: 'casablanca-to-berchtesgaden-front-matter.pdf', size: '1.4 MB' },
+  { label: 'Chapter 1: The Education of a Soldier', pages: 'pp. 5–24', file: 'casablanca-to-berchtesgaden-chapter-1.pdf', size: '5.7 MB' },
+  { label: 'Chapter 2: Italy at Close Range', pages: 'pp. 25–42', file: 'casablanca-to-berchtesgaden-chapter-2.pdf', size: '5.1 MB' },
+  { label: 'Chapter 3: A Whole New Year', pages: 'pp. 43–64', file: 'casablanca-to-berchtesgaden-chapter-3.pdf', size: '5.8 MB' },
+  { label: 'Appendix', pages: 'pp. 65–69', file: 'casablanca-to-berchtesgaden-appendix.pdf', size: '0.8 MB' },
+];
+---
+
+<Base title="The Archive" section="archive" description="The printed memoir's original pages as PDFs, plus wartime clippings and other sources.">
+  <header class="wrap page-head">
+    <p class="kicker">FILE 06</p>
+    <h1>The Archive</h1>
+    <p class="lede">The book was printed in 2003, after Joe's death. These are scans of its pages.</p>
+  </header>
+
+  <section class="wrap archive">
+    <figure class="photo cover">
+      <img src={url('archive/cover.jpg')} width="600" alt="Cover of the printed memoir, From Casablanca to Berchtesgaden: A Memoir of World War II, by Joseph Edgar Martin" />
+    </figure>
+    <div class="archive__files">
+      <a class="button button--solid big" href={url('archive/casablanca-to-berchtesgaden-complete.pdf')}>
+        THE COMPLETE BOOK · PDF · 71 PAGES · 19 MB
+      </a>
+      <ul class="files" role="list">
+        {files.map((f) => (
+          <li>
+            <a href={url(`archive/${f.file}`)}>{f.label}</a>
+            <span class="typed meta">{f.pages} · PDF · {f.size}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="card note">
+        <p class="stencil note__title">About this copy</p>
+        <p>
+          Five images in the printed book belong to others, so this web copy leaves them out. Each place is marked with a
+          note naming the image and its owner:
+        </p>
+        <ul>
+          <li>the 3rd Infantry Division map, from the division's 1947 history (p. 2)</li>
+          <li>three photographs from warfoto.com: the division patch (p. 37), the LSTs at Naples (p. 47), and Marlene Dietrich (p. 53)</li>
+          <li>a Bill Mauldin cartoon from <em>Up Front</em>, © 1945 (p. 63)</li>
+        </ul>
+        <p>
+          The book's editor, Louis Harlan, wrote the italic summary on pages 49–51. It is also left out of this copy for
+          now, and the memoir pages on this site carry a summary of those months. The family photographs are all included.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap more" aria-labelledby="more-h">
+    <h2 id="more-h" class="section-title">Other sources on this site</h2>
+    <ul class="plain">
+      <li><a href={url('record/#bronze-star')}>The 1944 Bronze Star clipping</a> and <a href={url('record/#silver-star')}>the 1945 Silver Star clipping</a>, with their text</li>
+      <li><a href={url('remembering/')}>"Remembering My Three Fathers"</a>, by Charles F. Bryan, Jr. (2016)</li>
+      <li><a href={url('after-the-war/#obit-h')}>Joe's obituary</a> (2003)</li>
+      <li><a href={url('about/')}>Sources and credits</a> for everything on this site</li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .archive {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .cover {
+    flex: 1 1 240px;
+    max-width: 320px;
+  }
+  .archive__files {
+    flex: 999 1 480px;
+    min-width: 0;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .big {
+    justify-content: center;
+    text-align: center;
+    padding-block: 10px;
+  }
+  .files {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .files li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .files a {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .meta {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .note {
+    padding: 16px 20px;
+    font-size: 16px;
+  }
+  .note p {
+    margin: 0 0 10px;
+  }
+  .note__title {
+    font-size: 15px;
+  }
+  .note ul {
+    margin: 0 0 10px;
+    padding-left: 20px;
+  }
+  .section-title {
+    margin: 56px 0 14px;
+    font-size: clamp(26px, 3vw, 34px);
+    text-transform: uppercase;
+  }
+  .plain {
+    padding-left: 20px;
+  }
+  .plain li {
+    margin-bottom: 8px;
+  }
+</style>

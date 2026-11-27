@@ -1,0 +1,36 @@
+[
+  {
+    "id": "cfb-jr",
+    "from": "Charles F. Bryan, Jr.",
+    "relation": "Son-in-law",
+    "paragraphs": [
+      "Despite my less-than-stellar performance in his class, my father-in-law and I developed a friendship that lasted until his death. We both were born and raised in small Tennessee towns. We shared a common love of hot biscuits slathered with butter and sorghum molasses blended together. And even though he taught math, he loved history.",
+      "We grew to love each other like father and son. I was proud of him and much to his embarrassment I boasted to other people about his impressive war record. But much to my embarrassment, he bragged about me, taking great pride in my rise in the history profession."
+    ],
+    "source": "From “Remembering My Three Fathers,” 2016",
+    "link": "remembering/"
+  },
+  {
+    "id": "cfb-iii",
+    "from": "Charles F. Bryan III",
+    "relation": "Grandson",
+    "paragraphs": [
+      "I spent my four years at VMI with my grandparents close by. As a rat, I got off post most weekends by asking the TAC officer, “Sir (or Ma'am), my grandparents are in town. May I take a permit to go visit them?” The summers after my third class and second class years, I lived with them on Jackson Avenue.",
+      "Those summers, Granddaddy and I watched Audie Murphy movies together, and he cried. There were Grandmother's Werther's Originals, her “…it's the main street, yup, the main street…,” and her Georgia accent, which turned “yes” into two syllables: “yea-yes.”",
+      "In 1996, Granddaddy, my father and I went to Neyland Stadium to see Tennessee play Vanderbilt. Peyton Manning was Tennessee's quarterback, and nearly everyone in the stadium was cheering for him. Granddaddy rooted for Vandy. He had earned his master's degree there."
+    ],
+    "photos": [
+      {
+        "src": "images/photos/joe-holding-charles-iii.jpg",
+        "alt": "Joe Martin in glasses, smiling, holding his baby grandson asleep on his shoulder",
+        "caption": "With Granddaddy, about a year old"
+      },
+      {
+        "src": "images/photos/vmi-1999-joe-carolyn-grandson.jpg",
+        "alt": "Carolyn and Joe Martin with their grandson, a VMI cadet, on the parade ground in the fall",
+        "caption": "VMI, fall 1999"
+      }
+    ],
+    "source": "VMI Class of 2000"
+  }
+]

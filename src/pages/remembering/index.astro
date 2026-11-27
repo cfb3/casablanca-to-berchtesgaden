@@ -1,0 +1,40 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const essay = await getEntry('writings', 'essay');
+const html = (essay?.rendered?.html ?? '').replaceAll('{{BASE}}', url(''));
+---
+
+<Base title="Remembering My Three Fathers" section="after" description="Charles F. Bryan, Jr.'s 2016 essay about the three men who shaped his life, one of them his father-in-law, Joe Martin.">
+  <header class="wrap page-head">
+    <p class="kicker">BY CHARLES F. BRYAN, JR. · 2016</p>
+    <h1>Remembering My Three Fathers</h1>
+    <p class="lede">
+      Charles F. Bryan, Jr. wrote this for Father's Day 2016, about his own father, the composer Charles F. Bryan; the
+      grandfather who raised him; and Joe, his father-in-law.
+    </p>
+  </header>
+  <article class="wrap">
+    <div class="prose essay" set:html={html} />
+    <p class="typed source">{essay?.data.source}</p>
+    <p><a class="button" href={url('after-the-war/')}>← AFTER THE WAR</a></p>
+  </article>
+</Base>
+
+<style>
+  .essay :global(p) {
+    margin: 0 0 1.1em;
+  }
+  .essay :global(.essay-fig) {
+    margin: 2em 0;
+    max-width: 460px;
+  }
+  .source {
+    max-width: 720px;
+    margin: 32px 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>

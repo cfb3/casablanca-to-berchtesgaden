@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const entries = (await getCollection('memoir')).sort((a, b) => a.data.number - b.data.number);
+const blurbs: Record<string, string> = {
+  preface: 'His son-in-law on how the memoir came to be written, in the last months of Joe\'s life.',
+  'chapter-1': 'A Tennessee boyhood, military school, Davidson, marriage to Carolyn, and the long road through North Africa to the eve of Sicily.',
+  'chapter-2': 'Sicily, Salerno, the Volturno, the mountains before Cassino, Anzio, the breakout, and Rome.',
+  'chapter-3': 'Southern France, Germany, the war\'s last weeks in Bavaria and Austria, and the trip home.',
+};
+const pages: Record<string, string> = {
+  preface: 'pp. 1–4',
+  'chapter-1': 'pp. 5–24',
+  'chapter-2': 'pp. 25–42',
+  'chapter-3': 'pp. 43–64',
+};
+---
+
+<Base title="The Memoir" section="memoir">
+  <header class="wrap page-head">
+    <p class="kicker">FILE 01</p>
+    <h1>The Memoir</h1>
+    <p class="lede">
+      Joe's account is given here as he wrote it, with the printed book's page numbers in the text. Underlined words are
+      GI terms. Tap one for a plain explanation and a wartime photo.
+    </p>
+  </header>
+
+  <ol class="wrap toc" role="list">
+    {entries.map((e) => (
+      <li>
+        <a class="card toc__item" href={url(`memoir/${e.id}/`)}>
+          <span class="typed toc__label">{e.data.label.toUpperCase()} · {pages[e.id]}</span>
+          <span class="stencil toc__title">{e.data.title}</span>
+          <span class="toc__blurb">{blurbs[e.id]}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+
+  <p class="wrap typed note">
+    The printed book's original pages are in the <a href={url('archive/')}>Archive</a>. Pages 49–51, written by the book's
+    editor Louis Harlan, appear here as a summary.
+  </p>
+</Base>
+
+<style>
+  .toc {
+    list-style: none;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .toc__item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 24px;
+    text-decoration: none;
+    max-width: 860px;
+  }
+  .toc__item:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .toc__label {
+    font-size: 14px;
+    color: var(--stamp);
+  }
+  .toc__title {
+    font-size: clamp(24px, 3vw, 32px);
+  }
+  .toc__blurb {
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+  .note {
+    margin-top: 32px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,426 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+import { notes } from '../lib/data';
+
+const record = [
+  { label: 'Name', value: 'Martin, Joseph Edgar' },
+  { label: 'Unit', value: '2nd Bn, 7th Infantry Regt., 3rd Infantry Div.' },
+  { label: 'Overseas', value: '28 months, Feb 1943 – Jun 1945' },
+  { label: 'Route', value: 'Casablanca to Berchtesgaden' },
+  { label: 'Rank', value: '2nd Lieutenant to Captain' },
+  { label: 'Landings', value: 'Sicily · Salerno · Anzio · Southern France' },
+];
+
+const files = [
+  { n: '01', title: 'The Memoir', href: url('memoir/'), text: 'Three chapters in his own words, with every GI term explained as you read.' },
+  { n: '02', title: 'The Route', href: url('route/'), text: 'All 54 stops on a map, from Camp Kilmer in New Jersey to Berchtesgaden, with his rank and post at each.' },
+  { n: '03', title: 'Field Guide', href: url('field-guide/'), text: 'What a C-ration, a forty and eight or the Repple Depple was, with wartime photos and the line where Joe uses each word.' },
+  { n: '04', title: 'The Record', href: url('record/'), text: 'His medals and citations, wartime newspaper clippings, and what the official record adds.' },
+  { n: '05', title: 'After the War', href: url('after-the-war/'), text: 'Thirty years teaching mathematics at VMI, coaching the hurdlers, and a world record at 70.' },
+  { n: '06', title: 'The Archive', href: url('archive/'), text: 'The printed 2003 book as PDFs, chapter by chapter or complete.' },
+];
+---
+
+<Base title="From Casablanca to Berchtesgaden" section="home">
+  <section class="wrap hero">
+    <div class="hero__text">
+      <p class="kicker">A MEMOIR OF WORLD WAR II · 1943–1945</p>
+      <h1 class="hero__title">From Casablanca to Berchtesgaden</h1>
+      <p class="hero__sub">The war and life of Joseph Edgar “Joe” Martin, 1921–2003</p>
+      <p class="hero__intro">
+        Joe Martin shipped out as a 21-year-old second lieutenant in February 1943 and came home a captain in June 1945,
+        after 28 months with the 3rd Infantry Division. He wrote this account by hand on legal pads in the last months of
+        his life, almost sixty years later.
+      </p>
+      <div class="hero__actions">
+        <a class="button button--solid" href={url('memoir/chapter-1/')}>BEGIN READING</a>
+        <a class="button" href={url('route/')}>FOLLOW THE ROUTE</a>
+      </div>
+    </div>
+    <figure class="photo hero__photo">
+      <img
+        src={url('images/photos/joe-martin-1944-portrait.jpg')}
+        alt="Joe Martin as a first lieutenant, in garrison cap and uniform, with the 3rd Infantry Division patch on his shoulder"
+        width="600"
+        height="814"
+      />
+      <figcaption>1ST LT. JOSEPH E. MARTIN · ITALY, ABOUT EARLY 1944</figcaption>
+      <span class="stamp" aria-hidden="true">TF2816</span>
+    </figure>
+  </section>
+
+  <section class="wrap block" aria-labelledby="record-h">
+    <div class="form">
+      <div class="form__head">
+        <h2 id="record-h" class="stencil">Service Record · Summary</h2>
+        <span class="typed muted">From the memoir and the official record</span>
+      </div>
+      <dl class="form__grid">
+        {record.map((r) => (
+          <div class="form__cell">
+            <dt class="label">{r.label}</dt>
+            <dd>{r.value.toUpperCase()}</dd>
+          </div>
+        ))}
+        <div class="form__cell form__cell--wide">
+          <dt class="label">Decorations</dt>
+          <dd>SILVER STAR · BRONZE STAR WITH OAK LEAF CLUSTER · PURPLE HEART WITH OAK LEAF CLUSTER</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap block note-row" aria-labelledby="note-h">
+    <div class="vmail note-row__letter notes" data-notes aria-roledescription="carousel" aria-labelledby="note-h">
+      <div class="vmail__head notes__head">
+        <span class="stencil">V—Mail</span>
+        <h2 id="note-h" class="typed note-row__from">MEMORIES OF JOE AND CAROLYN</h2>
+        {notes.length > 1 && (
+          <div class="notes__controls">
+            <span class="typed notes__count" aria-live="polite" data-notes-count>1 OF {notes.length}</span>
+            <button type="button" class="notes__btn" data-notes-step="-1" aria-label="Previous note">←</button>
+            <button type="button" class="notes__btn" data-notes-step="1" aria-label="Next note">→</button>
+          </div>
+        )}
+      </div>
+      {notes.map((n, i) => (
+        <div
+          class:list={['vmail__body', 'notes__slide', { 'notes__slide--placeholder': n.placeholder }]}
+          role="group"
+          aria-roledescription="note"
+          aria-label={`${i + 1} of ${notes.length}: from ${n.from}`}
+          data-note
+          hidden={i !== 0}
+        >
+          {n.photos && n.photos.length > 0 && (
+            <div class="notes__photos">
+              {n.photos.map((ph) => (
+                <figure class="notes__photo">
+                  <img src={url(ph.src)} alt={ph.alt} />
+                  {ph.caption && <figcaption class="typed">{ph.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
+          {n.paragraphs.map((p) => <p>{p}</p>)}
+          <p class="typed notes__sig">
+            {n.from} · {n.relation.toUpperCase()}
+            {n.source && <><br /><span class="notes__src">{n.link ? <a href={url(n.link)}>{n.source}</a> : n.source}</span></>}
+          </p>
+        </div>
+      ))}
+    </div>
+    <figure class="note-row__quote">
+      <blockquote>
+        “The identification TF2816 was stenciled on all our stuff. To this day I have a small laundry bag on which you
+        can still read ‘TF2816.’”
+      </blockquote>
+      <figcaption class="typed muted">CHAPTER 1, P. 14</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap block" aria-labelledby="files-h">
+    <h2 id="files-h" class="files__title">The Files</h2>
+    <ul class="files" role="list">
+      {files.map((f) => (
+        <li>
+          <a class="card file" href={f.href}>
+            <span class="typed file__n">FILE {f.n}</span>
+            <span class="stencil file__title">{f.title}</span>
+            <span class="file__text">{f.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band" aria-label="After the war">
+    <div class="wrap band__inner">
+      <p class="typed band__date">22 JUNE 1991<br />GREENVILLE, S.C.</p>
+      <p class="band__text">
+        At 70, he ran the 80 meter hurdles in 14.3 seconds, a world record for men 70 to 74.
+        <a href={url('after-the-war/')}>After the war</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Family notes carousel. The controls live in the V-mail header, so they stay
+  // in place whatever the length of the note below. No auto-advance.
+  const root = document.querySelector<HTMLElement>('[data-notes]');
+  if (root) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-note]'));
+    const count = root.querySelector('[data-notes-count]');
+    let current = 0;
+    const show = (i: number) => {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, j) => (s.hidden = j !== current));
+      if (count) count.textContent = `${current + 1} OF ${slides.length}`;
+    };
+    // Hold every note at the tallest note's height, so the page below does
+    // not jump when the note changes. Re-measured when the width changes.
+    const fit = () => {
+      slides.forEach((s) => (s.style.minHeight = ''));
+      let tallest = 0;
+      slides.forEach((s) => {
+        const was = s.hidden;
+        s.hidden = false;
+        tallest = Math.max(tallest, s.offsetHeight);
+        s.hidden = was;
+      });
+      slides.forEach((s) => (s.style.minHeight = `${tallest}px`));
+    };
+    document.fonts.ready.then(fit);
+    root.querySelectorAll('img').forEach((img) => img.addEventListener('load', fit));
+    new ResizeObserver(() => requestAnimationFrame(fit)).observe(root.parentElement!);
+    root.querySelectorAll<HTMLButtonElement>('[data-notes-step]').forEach((b) =>
+      b.addEventListener('click', () => show(current + Number(b.dataset.notesStep))),
+    );
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(current + 1);
+      else if (e.key === 'ArrowLeft') show(current - 1);
+    });
+  }
+</script>
+
+<style>
+  .notes__head {
+    gap: 8px 16px;
+  }
+  .notes__head .note-row__from {
+    flex: 1 1 auto;
+  }
+  .notes__controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  .notes__count {
+    font-size: 13px;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+  .notes__btn {
+    width: 44px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    font: inherit;
+    font-size: 18px;
+    color: var(--ink);
+    background: transparent;
+    border: 2px solid var(--ink);
+    cursor: pointer;
+  }
+  .notes__btn:hover {
+    background: var(--highlight);
+  }
+  .notes__slide[hidden] {
+    display: none;
+  }
+  /* Small snapshots pinned to the top of the letter, beside each other. */
+  .notes__photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 4px 0 18px;
+  }
+  /* Same height for every snapshot, each at its own shape. */
+  .notes__photo {
+    margin: 0;
+    padding: 6px 6px 4px;
+    background: var(--page);
+    border: 1px solid var(--rule);
+    box-shadow: 0 1px 2px rgba(42, 37, 25, 0.15);
+  }
+  .notes__photo img {
+    height: clamp(130px, 22vw, 190px);
+    width: auto;
+  }
+  .notes__photo figcaption {
+    /* Zero width with a full-width minimum: the caption wraps to the photo's
+       width instead of stretching the frame. */
+    width: 0;
+    min-width: 100%;
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .notes__sig {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .notes__src {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .notes__slide--placeholder p {
+    color: var(--muted);
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+    padding-block: 64px 56px;
+  }
+  .hero__text {
+    flex: 999 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .hero__title {
+    margin: 0;
+    font-size: clamp(36px, 5.4vw, 88px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+  }
+  .hero__sub {
+    margin: 0;
+    font-style: italic;
+    font-size: clamp(21px, 2.4vw, 28px);
+    line-height: 1.3;
+  }
+  .hero__intro {
+    margin: 0;
+    max-width: 580px;
+    font-size: 19px;
+    color: var(--ink-soft);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 4px;
+  }
+  .hero__photo {
+    flex: 1 1 280px;
+    max-width: 360px;
+    position: relative;
+  }
+  /* The task force number stenciled on all his gear (ch. 1, p. 14). */
+  .stamp {
+    position: absolute;
+    top: -20px;
+    right: -14px;
+    transform: rotate(7deg);
+    padding: 2px 12px;
+    font-family: var(--font-stencil);
+    font-weight: 700;
+    font-size: clamp(24px, 2.6vw, 32px);
+    letter-spacing: 0.06em;
+    color: var(--stamp);
+    border: 3px solid var(--stamp);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+  .block {
+    padding-bottom: 64px;
+  }
+  .note-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .note-row__letter {
+    flex: 999 1 540px;
+    min-width: 0;
+  }
+  .note-row__from {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .note-row__quote {
+    flex: 1 1 280px;
+    margin: 0;
+    padding-top: 8px;
+  }
+  .note-row__quote blockquote {
+    margin: 0 0 12px;
+    font-size: 24px;
+    line-height: 1.4;
+    font-style: italic;
+  }
+  .files__title {
+    margin: 0 0 24px;
+    font-size: 34px;
+    text-transform: uppercase;
+  }
+  .files {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 18px;
+  }
+  .file {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 22px 24px;
+    text-decoration: none;
+  }
+  .file:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .file__n {
+    font-size: 14px;
+    color: var(--stamp);
+  }
+  .file__title {
+    font-size: 26px;
+    letter-spacing: 0.04em;
+  }
+  .file__text {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .band {
+    background: var(--olive);
+    color: var(--olive-ink);
+  }
+  .band__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    align-items: baseline;
+    padding-block: 56px;
+  }
+  .band__date {
+    flex: 1 1 220px;
+    margin: 0;
+    font-size: 16px;
+  }
+  .band__text {
+    flex: 999 1 520px;
+    margin: 0;
+    font-size: clamp(24px, 2.8vw, 36px);
+    line-height: 1.3;
+  }
+  .band a {
+    display: inline-block;
+    margin-top: 12px;
+    font-family: var(--font-type);
+    font-size: 16px;
+    color: var(--olive-ink);
+  }
+</style>

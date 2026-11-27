@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="About this site" description="Sources, credits and permissions for the Joe Martin memoir site.">
+  <header class="wrap page-head">
+    <p class="kicker">ABOUT</p>
+    <h1>About this site</h1>
+    <p class="lede">
+      Joe Martin's family made this site. Below are the sources, credits and permissions for what is on it.
+    </p>
+  </header>
+
+  <div class="wrap prose">
+    <h2>The memoir</h2>
+    <p>
+      <em>From Casablanca to Berchtesgaden: A Memoir of World War II</em>, by Joseph Edgar Martin, was printed in 2003,
+      after his death. Joe wrote it by hand in 2002 and early 2003. His friend Louis Harlan transcribed
+      and edited it, and his son-in-law Charles F. Bryan, Jr. wrote the preface. The text on this site was transcribed from
+      the printed book and checked page by page against the scans. Joe's wording and spelling are kept as he wrote them.
+      Printed page numbers appear in the text so readers can find any passage in the <a href={url('archive/')}>original pages</a>.
+    </p>
+    <p>
+      Joe's text and the preface appear with the family's permission. Pages 49–51 of the book are a summary by Louis
+      Harlan of the months Joe did not write about. This site gives its own summary of those months in their place.
+    </p>
+
+    <h2>Other writings</h2>
+    <ul>
+      <li>Obituary, <em>Richmond Times-Dispatch</em>, 25 February 2003, written by Charles F. Bryan, Jr. Republished with his permission.</li>
+      <li>Charles F. Bryan, Jr., "Remembering My Three Fathers," <em>Richmond Times-Dispatch</em>, 19 June 2016, reprinted in <em>Imperfect Past, Volume II: More History in a New Light</em>. Republished with his permission.</li>
+      <li>Two wartime newspaper clippings kept by the family (1944 and 1945).</li>
+    </ul>
+
+    <h2>Historical sources</h2>
+    <ul>
+      <li>Donald G. Taggart, ed., <em>History of the Third Infantry Division in World War II</em> (Infantry Journal Press, 1947). <a href="https://archive.org/details/HistoryOfTheThirdID">Full text at the Internet Archive</a>.</li>
+      <li>U.S. Army Center of Military History, <em>Riviera to the Rhine</em> and <em>The Last Offensive</em>.</li>
+      <li><em>National Masters News</em>, 1977–2005, for Joe's masters track results. <a href="https://www.mastershistory.org/NMN/">Back issues at mastershistory.org</a>.</li>
+      <li><em>The Bomb</em>, the VMI yearbook, 1958, 1959, 1962 and 1966, at the Internet Archive.</li>
+    </ul>
+
+    <h2>Photographs and maps</h2>
+    <ul>
+      <li>Photographs of Joe and his belongings are from the family.</li>
+      <li>Photographs in the <a href={url('field-guide/')}>Field Guide</a> are U.S. government works in the public domain, mostly U.S. Army Signal Corps photographs, from Wikimedia Commons. Each card credits its photo.</li>
+      <li>The campaign map is drawn from Natural Earth coastline data, which is in the public domain. Stop locations are approximate.</li>
+    </ul>
+
+    <h2>Corrections and additions</h2>
+    <p>
+      If you knew Joe, served with the 7th Infantry, or have a photo, letter or story to add, the family would like to hear
+      from you. You can <a href="https://github.com/cfb3/casablanca-to-berchtesgaden/issues">leave a note on the site's
+      GitHub page</a>.
+    </p>
+  </div>
+</Base>

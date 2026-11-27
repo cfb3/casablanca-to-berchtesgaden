@@ -1,0 +1,2280 @@
+[
+  {
+    "id": "british-rations",
+    "term": "British Rations",
+    "aliases": [
+      "British rations"
+    ],
+    "category": "Food",
+    "definition": "The food the British army issued to its own troops. In the summer of 1943 the American food was loaded onto invasion ships, so Joe's cooks had to feed their men tea, canned sausage, and very hard biscuits.",
+    "quote": "our kitchens were issued British rations! Imagine a breakfast in the dark and cold of early morning of tea with leaves floating in it, Vienna sausage",
+    "quotePage": 22,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "c-ration",
+    "term": "C-Ration",
+    "aliases": [
+      "C-Rations",
+      "C-Ration",
+      "C-ration",
+      "C-rations",
+      "C rations"
+    ],
+    "category": "Food",
+    "definition": "The Army's canned meal for soldiers who could not reach a kitchen. A day's ration was three cans of meat, such as beans, stew, or hash, plus a small can of crackers, instant coffee, and sugar. Soldiers traded cans to get the ones they liked.",
+    "quote": "I tried to get all meat and beans, which I lived on for the next two years.",
+    "quotePage": 15,
+    "quoteChapter": 1,
+    "image": {
+      "file": "c-ration.jpg",
+      "alt": "A C-ration cracker unit laid out with its opening key, biscuits, fudge, sugar, and coffee",
+      "credit": "U.S. Army, 1941",
+      "source": "https://commons.wikimedia.org/wiki/File:C_Ration_B_unit_(1941)_with_contents.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov)"
+    }
+  },
+  {
+    "id": "d-ration",
+    "term": "D-Ration",
+    "aliases": [
+      "D-Rations"
+    ],
+    "category": "Food",
+    "definition": "An emergency ration shaped like a thick bar of chocolate. It was made very hard so that soldiers would not eat it all at once, and one bar was meant to keep a man going for a day.",
+    "quote": "These were concentrated chocolate bars that were designed to last for a day. You shaved a little off at a time with your teeth.",
+    "quotePage": 35,
+    "quoteChapter": 2,
+    "image": {
+      "file": "d-ration.jpg",
+      "alt": "Hands packing D-ration chocolate bars into a 105 mm shell case to be fired to cut-off troops in France",
+      "credit": "U.S. Army Signal Corps, 29 October 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_196056-S_-_D-ration_chocolate_bars_and_bottles_of_Halazone_pills_are_packed_into_105mm_howitzer_shells_to_be_fired_to_men_in_an_Infantry_battalion_that_is_cut_off_by_Germans_in_the_Belmont_sector,_France_(51993285672).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "field-rations",
+    "term": "Field Rations (B, C, D and K)",
+    "aliases": [
+      "field rations"
+    ],
+    "category": "Food",
+    "definition": "Field rations were packaged foods for days when no kitchen was nearby. The C ration came in cans and the K ration in a small box with crackers, cheese, and canned meat, and each could be carried by one man. A B ration was bulk food that cooks prepared for a whole unit.",
+    "quote": "The sudden change from field rations (B, C, D, and K) to cooked food was a minor disaster.",
+    "quotePage": 35,
+    "quoteChapter": 2,
+    "image": {
+      "file": "field-rations.jpg",
+      "alt": "Three American infantrymen eating K rations in a dugout in France on Thanksgiving Day 1944",
+      "credit": "U.S. Army Signal Corps, November 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_197157_-_Three_American_infantrymen_eat_K_Rations_on_Thanksgiving_day_in_a_dugout_somewhere_in_France,_November,_1944._(49538001441).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "bedroll",
+    "term": "Bedroll",
+    "aliases": [
+      "bedroll",
+      "bedrolls",
+      "bed roll"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "A heavy canvas bundle that held an officer's blankets, spare clothes, and small belongings. It worked as a sleeping bag but was too bulky for a man who had to walk.",
+    "quote": "I spread my bedroll on the canvas cot.",
+    "quotePage": 16,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "campaign-hat",
+    "term": "Campaign Hat",
+    "aliases": [
+      "campaign hat"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "A tan felt hat with a wide flat brim and a tall pointed crown, like the one a drill sergeant wears. It was part of the summer uniform at ROTC camp.",
+    "quote": "a campaign hat, and fatigues",
+    "quotePage": 7,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "dog-tags",
+    "term": "Dog Tags",
+    "aliases": [
+      "dog tags"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "Two small metal tags on a chain around a soldier's neck. They carry his name, serial number, and blood type so the Army can identify him if he is wounded or killed. Soldiers sometimes hung a can opener on the chain too.",
+    "quote": "since we hadn't collected enough can openers to attach to our dog tags",
+    "quotePage": 15,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "fatigues",
+    "term": "Fatigues",
+    "aliases": [
+      "fatigues"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "Loose cotton work clothes worn for dirty jobs and training. Joe's unit stopped wearing them once wool uniforms became the standard in the Mediterranean.",
+    "quote": "No more fatigues or cotton khaki uniforms, even though it was then hot summer.",
+    "quotePage": 23,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "gas-mask",
+    "term": "Gas Mask",
+    "aliases": [
+      "gas mask",
+      "gas masks"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "A rubber mask with a filter that cleans the air a soldier breathes. Armies carried them in case the enemy used poison gas, which had killed and blinded many soldiers in World War I.",
+    "quote": "Before leaving McClellan we were issued a helmet with liner, a gas mask, an officer's bed roll, a mattress cover, two blankets",
+    "quotePage": 13,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "helmet-liner",
+    "term": "Helmet and Liner",
+    "aliases": [
+      "helmet liner",
+      "helmet with liner",
+      "helmet and liner",
+      "helmets",
+      "helmet"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "The Army's steel helmet fit over a separate liner that sat on the head. Soldiers also used the steel shell as a washbasin, a bucket, and a cooking pot.",
+    "quote": "it soon warmed up enough to take a bath out of a helmet of cold water",
+    "quotePage": 15,
+    "quoteChapter": 1,
+    "image": {
+      "file": "helmet-liner.jpg",
+      "alt": "A soldier lets a mule eat from a steel GI helmet in Sicily",
+      "credit": "U.S. Army Signal Corps, 20 September 1943",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_180045_-_Even_an_Army_mule_finds_a_use_for_a_%22G.I.%22_helmet,_to_grab_a_bite_before_leaving_Sicily_for_Italy._20_September,_1943._(52616204162).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "impregnated-clothing",
+    "term": "Impregnated Clothing",
+    "aliases": [
+      "impregnated shirt and pants"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "Clothes soaked in a chemical that protected skin from poison gas. They were stiff and smelly, and soldiers carried them in case of a gas attack.",
+    "quote": "impregnated shirt and pants, decontaminating ointment",
+    "quotePage": 13,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "leggings",
+    "term": "Leggings",
+    "aliases": [
+      "leggings"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "Canvas coverings that laced around the lower leg over the top of the boot. They kept mud, stones, and water out of a soldier's boots.",
+    "quote": "if you exit your puptent feet first you must have your leggings on",
+    "quotePage": 21,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "musette-bag",
+    "term": "Musette Bag",
+    "aliases": [
+      "musette bag"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "A small canvas bag carried on the shoulder, used by officers as a pack for their personal things.",
+    "quote": "an officer's musette bag (equivalent of a pack)",
+    "quotePage": 13,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "olive-drab",
+    "term": "Olive Drab (OD)",
+    "aliases": [
+      "wool olive drab",
+      "olive drab",
+      "wool OD",
+      "wool ODs",
+      "ODs",
+      "OD"
+    ],
+    "matchCase": true,
+    "category": "Gear & Uniform",
+    "definition": "The dull brownish-green color of U.S. Army uniforms. Soldiers called their wool shirt and trousers their ODs, which were warm in the wet winters and hot in the summers.",
+    "quote": "our uniform for the next two years, as it turned out, would be wool OD shirt and trousers",
+    "quotePage": 23,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "overseas-cap",
+    "term": "Overseas Cap",
+    "aliases": [
+      "overseas caps"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "A soft cloth cap with no brim that folds flat and tucks into a belt. Soldiers wore it when they did not have to wear a helmet.",
+    "quote": "the government issued us wool olive drab pants and shirts and overseas caps",
+    "quotePage": 6,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "pinks",
+    "term": "\"Pinks\"",
+    "aliases": [
+      "dress \"pink\" pants"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "Dress trousers of a pinkish-tan color that officers wore with an olive green jacket. They made a smart uniform for a parade, which is why they looked so out of place on a dark African beach.",
+    "quote": "olive green dress blouse with maybe neckties, dress \"pink\" pants, and complete helmet and liner",
+    "quotePage": 14,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "pup-tent",
+    "term": "Pup Tent",
+    "aliases": [
+      "pup tents",
+      "puptent"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "A tiny two-man tent made by buttoning together two shelter halves. It was low and open at the ends, so a soldier had to crawl in.",
+    "quote": "The enlisted men had to pitch pup tents.",
+    "quotePage": 15,
+    "quoteChapter": 1,
+    "image": {
+      "file": "pup-tent.jpg",
+      "alt": "Rows of pup tents on Omaha Beach in Normandy, France",
+      "credit": "U.S. Army Signal Corps, 6 July 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_191437_-_Yanks_are_at_home_in_their_pup_tents_on_one_of_the_invasion_beaches,_where_just_30_days_before_they_were_landing_from_some_of_the_ships_and_assault_craft_now_anchored_peacefully_off_shore._Omaha_Beach,_France._(51483179828).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "shelter-half",
+    "term": "Shelter Half",
+    "aliases": [
+      "shelter halves"
+    ],
+    "category": "Gear & Uniform",
+    "definition": "One half of a two-man tent. Each soldier carried a canvas sheet, and two soldiers buttoned their sheets together to make a pup tent.",
+    "quote": "the officer's equivalent of a full pack, containing shelter halves, blanket, and a horseshoe roll over the top",
+    "quotePage": 14,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "springfield-03",
+    "term": "'03 Springfield Rifle",
+    "aliases": [
+      "'03 Rifle",
+      "U.S. Rifle, caliber 30, model 1903"
+    ],
+    "category": "Weapons",
+    "definition": "The Springfield Model 1903 was a bolt-action rifle, which means the shooter had to work a handle by hand to load each shot. It was the main American rifle in World War I and was still used for training in the 1930s and 1940s. Cosmoline was the thick grease that protected new rifles in storage.",
+    "quote": "right out of the cosmoline, a brand new U.S. Rifle, caliber 30, model 1903",
+    "quotePage": 6,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "chemical-mortar",
+    "term": "4.2-Inch Chemical Mortar",
+    "aliases": [
+      "4.2 inch \"chemical mortars\"",
+      "chemical mortar battalions"
+    ],
+    "category": "Weapons",
+    "definition": "A heavy mortar, 4.2 inches across, first designed to fire poison gas shells. In practice it fired high-explosive and smoke shells, and special chemical mortar battalions supported infantry divisions.",
+    "quote": "a battalion of 4.2 inch \"chemical mortars\" (probably thirty-six guns)",
+    "quotePage": 30,
+    "quoteChapter": 2,
+    "image": {
+      "file": "chemical-mortar.jpg",
+      "alt": "A 4.2-inch chemical mortar crew in the snow preparing a barrage near Wimmenau, France",
+      "credit": "U.S. Army Signal Corps, 25 January 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_364325_-_A_4.2_mortar_crew_prepares_to_hurl_a_harassing_barrage_of_white_phosphorous_shells_on_enemy_positions_to_protect_the_movement_of_infantrymen_(background)_moving_up_to_new_positions_above_Wimmenau,_France._(52109900450).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "m1911",
+    "term": ".45 Pistol (M1911)",
+    "aliases": [
+      "45-caliber Semi-Automatic pistol, Model 1911",
+      "45 caliber pistol"
+    ],
+    "category": "Weapons",
+    "definition": "The Army's standard sidearm, a heavy semiautomatic pistol that fires a large .45 caliber bullet. Officers carried it in a holster. The design dates from 1911, and the Army used it for most of a century.",
+    "quote": "I was \"expert\" with the 45-caliber Semi-Automatic pistol, Model 1911.",
+    "quotePage": 8,
+    "quoteChapter": 1,
+    "image": {
+      "file": "m1911.jpg",
+      "alt": "A soldier's hand holding a Colt .45 automatic pistol at Fort Knox, Kentucky",
+      "credit": "Office of War Information photograph (Alfred T. Palmer), June 1942",
+      "source": "https://commons.wikimedia.org/wiki/File:Fort_Knox_Colt_automatic_pistol.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-FSA)"
+    }
+  },
+  {
+    "id": "antitank-gun",
+    "term": "Antitank Gun (57 mm)",
+    "aliases": [
+      "57 mm antitank guns",
+      "antitank gun",
+      "anti-tank gun"
+    ],
+    "category": "Weapons",
+    "definition": "A cannon made to stop tanks by firing a solid shell at them. The 57 mm size, which is the width of the barrel, was too small to hurt the thick armor of most German tanks, so it was used mostly to guard roads.",
+    "quote": "These were not of much use against German tanks, but were useful in setting up road blocks",
+    "quotePage": 46,
+    "quoteChapter": 3,
+    "image": {
+      "file": "antitank-gun.jpg",
+      "alt": "American soldiers with a 57 mm antitank gun guarding a road intersection near Wingen, France",
+      "credit": "U.S. Army Signal Corps, 7 January 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_364316_-_Yanks_with_the_57mm_anti-tank_gun_guard_road_intersection_near_Wingen_after_Germans_were_surrounded._(52109478043).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "bangalore",
+    "term": "Bangalore Torpedo",
+    "aliases": [
+      "bangalore torpedoes"
+    ],
+    "category": "Weapons",
+    "definition": "A long metal pipe packed with explosive. Soldiers pushed it under barbed wire and set it off to blow a gap for the men behind them. The word torpedo here has nothing to do with ships.",
+    "quote": "bangalore torpedoes for breaching barbed wire",
+    "quotePage": 20,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "bar",
+    "term": "BAR (Browning Automatic Rifle)",
+    "aliases": [
+      "BAR"
+    ],
+    "matchCase": true,
+    "category": "Weapons",
+    "definition": "A heavy rifle that could fire in rapid bursts, which gave each squad extra firepower. One man in the squad carried it and another carried his extra ammunition.",
+    "quote": "three rifle platoons of three squads, each of which included a BAR man and his ammunition bearer",
+    "quotePage": 18,
+    "quoteChapter": 1,
+    "image": {
+      "file": "bar.jpg",
+      "alt": "An American soldier with a Browning Automatic Rifle covering riflemen as they dash across a village street in Germany",
+      "credit": "U.S. Army Signal Corps, 11 February 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_270808_-_American_soldier_with_B.A.R._silhouetted_between_shattered_walls_of_building_in_foreground_covers_riflemen_dashing_across_street_of_battle-scarred_German_village_(52290230686).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "bazooka",
+    "term": "Bazooka",
+    "aliases": [
+      "bazooka"
+    ],
+    "category": "Weapons",
+    "definition": "A tube that a soldier rests on his shoulder to fire a rocket at a tank or a strong building. A two-man team used it, one to aim and one to load.",
+    "quote": "a section of light machine guns, and a bazooka squad down to the river to find a place to cross",
+    "quotePage": 33,
+    "quoteChapter": 2,
+    "image": {
+      "file": "bazooka.jpg",
+      "alt": "Two soldiers cleaning the barrel of their bazooka before the push from St. Lo, France",
+      "credit": "U.S. Army Signal Corps, 23 July 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_192002_-_A_bazooka_team_swabs_out_the_bore_of_their_weapon,_readying_for_the_big_push_from_St._Lo.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "booby-trap",
+    "term": "Booby Trap",
+    "aliases": [
+      "Booby Trap",
+      "booby trap",
+      "Booby-trap"
+    ],
+    "category": "Weapons",
+    "definition": "A hidden bomb that goes off when someone touches or moves an ordinary object, such as a door, a bridge, or a souvenir. Retreating armies left them behind to hurt the soldiers who followed.",
+    "quote": "The \"Big Booby Trap\" blew up two spans of a long masonry bridge over a wide river",
+    "quotePage": 31,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "heavy-mg",
+    "term": "Heavy Machine Gun",
+    "aliases": [
+      "heavy machine guns",
+      "Heavy Machine Guns"
+    ],
+    "category": "Weapons",
+    "definition": "A machine gun cooled by a jacket of water, so it could fire for a long time without overheating. It sat on a tripod and was too heavy to move quickly, so its crew set it up in one place to cover a wide area.",
+    "quote": "A Company, our heavy weapons company, contained four water-cooled heavy machine guns and three 81 mm mortars.",
+    "quotePage": 18,
+    "quoteChapter": 1,
+    "image": {
+      "file": "heavy-mg.jpg",
+      "alt": "A .30 caliber heavy machine gun covering a road block in Niederbronn-les-Bains, France",
+      "credit": "U.S. Army Signal Corps, December 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_364301_-_An_American_road-block_is_set_up_with_.30_caliber_heavy_machine_gun,_and_a_tank_destroyer_is_ready_for_action_on_Adolph_Hitler_Strasse._(52099155835).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "light-mg",
+    "term": "Light Machine Gun",
+    "aliases": [
+      "light machine guns",
+      "light machine gun",
+      "LMG"
+    ],
+    "matchCase": true,
+    "category": "Weapons",
+    "definition": "A gun that fires many bullets quickly and is light enough for a small team to carry forward. Each rifle company had two of them in its weapons platoon.",
+    "quote": "Sergeant Matthew Lee told me he had a LMG (light machine gun) where it could keep the enemy crew away from its gun.",
+    "quotePage": 39,
+    "quoteChapter": 2,
+    "image": {
+      "file": "light-mg.jpg",
+      "alt": "Two GIs firing a .30 caliber light machine gun from under low trees near Vire, France",
+      "credit": "U.S. Army Signal Corps, 22 August 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_364299_-_Two_GIs_of_the_2nd_Infantry_Division_operate_a_.30_caliber_light_machine_gun_from_under_the_cover_of_low-hanging_trees._They_are_firing_at_a_hedgerow_across_a_clearing._Near_Vire,_France._22_August,_1944._(52108469117).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "long-tom",
+    "term": "Long Tom",
+    "aliases": [
+      "long toms"
+    ],
+    "category": "Weapons",
+    "definition": "The nickname of a big American 155 mm cannon with a very long barrel. It could hit targets many miles away.",
+    "quote": "a battalion of \"long toms\" (heavy guns)",
+    "quotePage": 30,
+    "quoteChapter": 2,
+    "image": {
+      "file": "long-tom.jpg",
+      "alt": "A 155 mm Long Tom gun firing, with its crew taking cover nearby, in the Nettuno area of Italy",
+      "credit": "U.S. Army, 13 February 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:Long_Tom_speaks._A_155mm_gun_(%22Long_Tom%22)_is_fired_by_american_troops._Nettuno_area,_Italy._-_NARA_-_531179.tif",
+      "license": "Public domain (U.S. government work, PD-USGov)"
+    }
+  },
+  {
+    "id": "m1-rifle",
+    "term": "M-1 Rifle (Garand)",
+    "aliases": [
+      "M-1 Rifle",
+      "M1 rifle",
+      "M1"
+    ],
+    "matchCase": true,
+    "category": "Weapons",
+    "definition": "The standard American infantry rifle of World War II. It was semiautomatic, so a soldier could fire a shot with each pull of the trigger without working a bolt by hand.",
+    "quote": "It is not easy to teach a recruit while you are under fire how to use his M1 rifle.",
+    "quotePage": 35,
+    "quoteChapter": 2,
+    "image": {
+      "file": "m1-rifle.jpg",
+      "alt": "An infantryman kneeling beside a half-track and aiming an M1 Garand rifle at Fort Knox, Kentucky",
+      "credit": "Office of War Information photograph (Alfred T. Palmer), June 1942",
+      "source": "https://commons.wikimedia.org/wiki/File:Infantryman_in_1942_with_M1_Garand,_Fort_Knox,_KY.jpg",
+      "license": "Public domain (U.S. government work, PD)"
+    }
+  },
+  {
+    "id": "carbine",
+    "term": "M1 Carbine",
+    "aliases": [
+      "carbines"
+    ],
+    "category": "Weapons",
+    "definition": "A short, light rifle that was easier to carry than the regular infantry rifle. Officers and soldiers with other main jobs, such as radio operators and drivers, often carried one.",
+    "quote": "these guns were replaced by 30 caliber carbines just before we landed in Sicily",
+    "quotePage": 20,
+    "quoteChapter": 1,
+    "image": {
+      "file": "carbine.jpg",
+      "alt": "A Marine holding an M1 carbine during the fight for Guam",
+      "credit": "U.S. Marine Corps, 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:USMC_M1_Carbine.JPEG",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Marines)"
+    }
+  },
+  {
+    "id": "mortars",
+    "term": "Mortars (60 mm and 81 mm)",
+    "aliases": [
+      "60 mm mortars",
+      "81 mm mortars",
+      "mortars",
+      "mortar"
+    ],
+    "category": "Weapons",
+    "definition": "A short tube that drops a shell in a high arc so it lands on enemy soldiers hiding behind hills or walls. The numbers 60 mm and 81 mm give the width of the tube, and the bigger one throws a heavier shell farther.",
+    "quote": "Our mortars wouldn't reach it, even with not-recommended extra charges",
+    "quotePage": 26,
+    "quoteChapter": 2,
+    "image": {
+      "file": "mortars.jpg",
+      "alt": "A mortar team of the 92nd Division firing 81 mm mortar shells across the Arno River in Italy",
+      "credit": "U.S. Army, 30 August 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:Mortar_team_of_the_92nd_Division_lobbing_81_mm_mortar_shells_at_German_positions_across_the_Arno_River._30_August,_1944._(49786329707).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "panzerfaust",
+    "term": "Panzerfaust",
+    "aliases": [
+      "panzerfausts"
+    ],
+    "category": "Weapons",
+    "definition": "A cheap German rocket launcher that one soldier fired once and threw away. Its warhead could destroy a tank at short range, and even an untrained person could use it.",
+    "quote": "civilians had been known to drop panzerfausts from upstairs windows into open tank and tank destroyer turrets",
+    "quotePage": 55,
+    "quoteChapter": 3,
+    "image": {
+      "file": "panzerfaust.jpg",
+      "alt": "An American soldier holding a captured German Panzerfaust in a plowed field",
+      "credit": "U.S. Army, 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:Captured_panzerfaust.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military)"
+    }
+  },
+  {
+    "id": "s-mine",
+    "term": "S-Mine (\"Bouncing Betty\")",
+    "aliases": [
+      "S-mine",
+      "S-mines",
+      "Bouncing Betty"
+    ],
+    "category": "Weapons",
+    "definition": "A German land mine that shot up into the air about waist high when someone stepped on it, then exploded and sprayed metal pieces in every direction. Soldiers were trained to drop flat when they heard it pop out of the ground.",
+    "quote": "If you accidentally stepped on an S-mine, it would fire itself several feet off the ground and then explode",
+    "quotePage": 21,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "satchel-pole",
+    "term": "Satchel and Pole Charges",
+    "aliases": [
+      "pole charges",
+      "satchel charges"
+    ],
+    "category": "Weapons",
+    "definition": "Bundles of explosive that soldiers delivered by hand. A satchel charge was a bag of explosive thrown or placed against a target, and a pole charge was explosive fixed to the end of a long pole so it could be pushed through an opening.",
+    "quote": "pole charges, and satchel charges for placing in pill box apertures",
+    "quotePage": 20,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "german-88",
+    "term": "The German 88",
+    "aliases": [
+      "88s",
+      "88mm",
+      "Flak Gun 18",
+      "the 88"
+    ],
+    "category": "Weapons",
+    "definition": "A German cannon 88 millimeters wide, first built to shoot down airplanes. It was so fast and accurate that the Germans also fired it at tanks, soldiers, and landing craft, and American infantrymen feared it. Flak is the German word for antiaircraft gun.",
+    "quote": "But 88s and the \"Bouncing Betty\" S-mines were the bugaboos of the war for those of us on the receiving end.",
+    "quotePage": 42,
+    "quoteChapter": 2,
+    "image": {
+      "file": "german-88.jpg",
+      "alt": "Captured German 88 mm guns in a dump at Hammam-Lif, Tunisia",
+      "credit": "U.S. Army Air Forces, May 1943",
+      "source": "https://commons.wikimedia.org/wiki/File:Captured_German_88_mm_guns_in_a_dump_at_Hammam-Lif,_Tunisia,_circa_in_May_1943_(342-FH-3A29258-67798AC).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Air Force)"
+    }
+  },
+  {
+    "id": "thompson",
+    "term": "Thompson Submachine Gun (\"Tommy Gun\")",
+    "aliases": [
+      "Thompson Submachine Guns",
+      "Tommy Guns",
+      "Tommy Gun"
+    ],
+    "category": "Weapons",
+    "definition": "A heavy automatic weapon that fires .45 caliber pistol bullets in rapid bursts for as long as the trigger is held. It was famous from gangster movies. Joe describes it as dangerous because it could fire if dropped.",
+    "quote": "all officers were armed with Thompson Submachine Guns (Tommy Guns)",
+    "quotePage": 19,
+    "quoteChapter": 1,
+    "image": {
+      "file": "thompson.jpg",
+      "alt": "A Marine firing a Thompson submachine gun on Okinawa while a companion ducks for cover",
+      "credit": "U.S. Marine Corps (SSgt. Walter F. Kleine), 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:USMC_Okinawa_Thompson.JPEG",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Marines)"
+    }
+  },
+  {
+    "id": "tnt-primer",
+    "term": "TNT and Primer Cord",
+    "aliases": [
+      "primer cord",
+      "TNT"
+    ],
+    "matchCase": true,
+    "category": "Weapons",
+    "definition": "TNT is a block of explosive that is safe to hit or burn and goes off only when another blast sets it off. Primer cord is a rope-like fuse filled with explosive that carries a blast from one charge to the next.",
+    "quote": "TNT is inert and explodes only when detonated with another explosion.",
+    "quotePage": 20,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "deuce-and-a-half",
+    "term": "2½-Ton Truck (\"Deuce-and-a-Half\")",
+    "aliases": [
+      "2 ½-ton",
+      "2 ½ ton"
+    ],
+    "category": "Vehicles & Boats",
+    "definition": "The Army's standard cargo truck, rated to carry two and a half tons. It had six wheels, all driven by the engine, and soldiers called it the deuce-and-a-half. It moved troops and supplies almost everywhere.",
+    "quote": "when a 2 ½-ton, 6x6 GI truck went down the road toward the city",
+    "quotePage": 60,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "assault-boat",
+    "term": "Assault Boat",
+    "aliases": [
+      "assault boats"
+    ],
+    "category": "Vehicles & Boats",
+    "definition": "A light boat of wood or rubber that infantrymen paddled across a river when no bridge was standing. They often crossed under enemy fire.",
+    "quote": "the 2nd Battalion used assault boats to cross the Saalach River and were the first 3rd Division troops in Austria",
+    "quotePage": 59,
+    "quoteChapter": 3,
+    "image": {
+      "file": "assault-boat.jpg",
+      "alt": "Infantrymen of the 7th Infantry Regiment in assault boats about to cross the Rhine",
+      "credit": "U.S. Army Signal Corps, 26 March 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_assault_boats_filled_with_infantrymen_of_the_7th_Infantry_Regiment,_3rd_Infantry_Division,_pushing_off_the_bank_of_the_Rhine._(49345603468).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "c-and-r-car",
+    "term": "C & R Car",
+    "aliases": [
+      "C & R car"
+    ],
+    "category": "Vehicles & Boats",
+    "definition": "A command and reconnaissance car, a roomy open Army car that officers used to travel to the front. Metal flags on the front fenders showed the rank of the general riding in it.",
+    "quote": "in his C & R car with the metal Major General's twister flags perpetually waving",
+    "quotePage": 17,
+    "quoteChapter": 1,
+    "image": {
+      "file": "c-and-r-car.jpg",
+      "alt": "Two American generals and their aides sitting in a Dodge command reconnaissance car in Bizerte, Tunisia",
+      "credit": "U.S. Army Signal Corps, 9 May 1943",
+      "source": "https://commons.wikimedia.org/wiki/File:Major_General_Manton_S._Eddy_%26_Donald_A._Stroh,_in_Dodge_Command_car,_1943_US_Signal_Corps_photo.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov)"
+    }
+  },
+  {
+    "id": "dukw",
+    "term": "DUKW (\"Duck\")",
+    "aliases": [
+      "DUKWs"
+    ],
+    "category": "Vehicles & Boats",
+    "definition": "A six-wheeled truck with a boat hull that could drive on land and swim in water. Soldiers called it a duck. It moved troops and supplies from ships to the shore.",
+    "quote": "went ashore from LSTs via DUKWs somewhere near Paestum",
+    "quotePage": 32,
+    "quoteChapter": 2,
+    "image": {
+      "file": "dukw.jpg",
+      "alt": "A DUKW amphibious truck on a road during World War II",
+      "credit": "U.S. Army, World War II",
+      "source": "https://commons.wikimedia.org/wiki/File:DUKW.image2.army.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "forty-and-eights",
+    "term": "Forty and Eights",
+    "aliases": [
+      "forty and eights",
+      "40 & 8's",
+      "40 & 8s"
+    ],
+    "category": "Vehicles & Boats",
+    "definition": "Small French boxcars marked to carry forty men or eight horses. American soldiers rode them in both world wars, with no seats and very little comfort.",
+    "quote": "three days and nights on 40 & 8s with none of the comforts of home or anyplace else",
+    "quotePage": 62,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "half-track",
+    "term": "Half-Track",
+    "aliases": [
+      "half tracks",
+      "halftracks",
+      "half-tracks",
+      "half-track"
+    ],
+    "category": "Vehicles & Boats",
+    "definition": "A truck with wheels in front and tank-style metal tracks in back, which let it cross rough ground. Some carried soldiers and some carried antiaircraft guns.",
+    "quote": "At least one multiple fifty-caliber (2 or 4 machine guns) antiaircraft halftracks began to fire at them",
+    "quotePage": 27,
+    "quoteChapter": 2,
+    "image": {
+      "file": "half-track.jpg",
+      "alt": "Infantry riding in a half-track through St. Sauveur-Lendelin, France, on the way to Coutances",
+      "credit": "U.S. Army Signal Corps, 30 July 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_411459_-_Infantry_travelling_by_half-track_passes_through_St._Sauveur_Lendelin_on_the_way_to_Coutances,_France,_to_follow_up_our_armored_thrust_through_that_city_to_the_sea._30_July,_1944._(49539093842).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "lcvp",
+    "term": "Higgins Boat (LCVP)",
+    "aliases": [
+      "Higgins Boats",
+      "LCVPs"
+    ],
+    "matchCase": true,
+    "category": "Vehicles & Boats",
+    "definition": "A small plywood landing boat with a ramp in front, named for its builder, Andrew Higgins. It carried about 36 soldiers from a larger ship to the beach. LCVP stands for Landing Craft, Vehicle and Personnel.",
+    "quote": "We loaded onto LCVPs between the cruisers and the battleships at 0500",
+    "quotePage": 48,
+    "quoteChapter": 3,
+    "image": {
+      "file": "lcvp.jpg",
+      "alt": "Landing craft from the transport Joseph T. Dickman unloading vehicles in the surf at Gela, Sicily",
+      "credit": "U.S. Coast Guard, 10-12 July 1943",
+      "source": "https://commons.wikimedia.org/wiki/File:26-G-1788_Sicily_Invasion,_July_1943.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Navy)"
+    }
+  },
+  {
+    "id": "jeep",
+    "term": "Jeep",
+    "aliases": [
+      "jeeps",
+      "jeep"
+    ],
+    "category": "Vehicles & Boats",
+    "definition": "A small, rugged four-wheel-drive car that carried officers, messages, and supplies. It could go almost anywhere and was one of the most common vehicles in the Army.",
+    "quote": "a seat cushion with pads and springs, we still called jeeps our \"pile drivers.\"",
+    "quotePage": 55,
+    "quoteChapter": 3,
+    "image": {
+      "file": "jeep.jpg",
+      "alt": "A soldier on guard behind a .50 caliber machine gun mounted on a jeep at Mayen, Germany",
+      "credit": "U.S. Army Signal Corps, 16 March 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeep_at_Mayen,_Germany,_16_March_1945_(176250400).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "lci",
+    "term": "LCI (Landing Craft, Infantry)",
+    "aliases": [
+      "LCIs",
+      "LCI"
+    ],
+    "matchCase": true,
+    "category": "Vehicles & Boats",
+    "definition": "A Navy ship that carried a company of about 180 soldiers across the sea and let them walk down ramps onto a beach. The letters stand for Landing Craft, Infantry.",
+    "quote": "we loaded on LCIs, the newly developed landing ships that could carry an infantry company",
+    "quotePage": 20,
+    "quoteChapter": 1,
+    "image": {
+      "file": "lci.jpg",
+      "alt": "Soldiers loading gear from a DUKW onto landing craft LCI(L)-196 on a Sicilian beach",
+      "credit": "U.S. Navy, 11 July 1943",
+      "source": "https://commons.wikimedia.org/wiki/File:Landing_Craft_Infantry-LCI(L)196.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Navy)"
+    }
+  },
+  {
+    "id": "liberty-ship",
+    "term": "Liberty Ship",
+    "aliases": [
+      "liberty ship",
+      "Liberty ship"
+    ],
+    "category": "Vehicles & Boats",
+    "definition": "A plain cargo ship that American shipyards built in huge numbers during the war. They carried supplies across the ocean, and near the end some carried soldiers home.",
+    "quote": "finally loaded on a Liberty ship that contained only about six or eight army officers and about a hundred enlisted men",
+    "quotePage": 62,
+    "quoteChapter": 3,
+    "image": {
+      "file": "liberty-ship.jpg",
+      "alt": "The Liberty ship Elihu Yale off the Anzio beachhead, her stern blown off by a German bomb",
+      "credit": "U.S. Army Signal Corps, 2 March 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_211818_S.S._ELIHU_YALE_(%22Liberty_Ship%22)_off_the_Anzio_Beachhead,_March_2,_1944.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Navy)"
+    }
+  },
+  {
+    "id": "lst",
+    "term": "LST (Landing Ship, Tank)",
+    "aliases": [
+      "LST's",
+      "LSTs",
+      "LST"
+    ],
+    "matchCase": true,
+    "category": "Vehicles & Boats",
+    "definition": "A large Navy ship with a wide door in the bow that could unload tanks and trucks directly onto a beach. Joe's regiment rode LSTs to the landing in southern France.",
+    "quote": "This landing was different in that we were transported on LSTs (Landing Ship, Tank)",
+    "quotePage": 48,
+    "quoteChapter": 3,
+    "image": {
+      "file": "lst.jpg",
+      "alt": "A beach signalman directing LST-314 to its landing place on a beach in Sicily",
+      "credit": "U.S. Navy, July-August 1943",
+      "source": "https://commons.wikimedia.org/wiki/File:80-G-54629_Sicily_Operation,_July-August_1943.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Navy)"
+    }
+  },
+  {
+    "id": "messerschmitt",
+    "term": "Messerschmitt",
+    "aliases": [
+      "Messerschmidt"
+    ],
+    "category": "Vehicles & Boats",
+    "definition": "A German aircraft company that built many of the Luftwaffe's fighter planes, including the Me 262, the first jet fighter to fight in a war. Joe spells the name with a d.",
+    "quote": "a Messerschmidt fighter jet flew over. We didn't get outside in time to see it, but its jet engine was a new and eerie sound to us.",
+    "quotePage": 51,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "pontoon-bridge",
+    "term": "Pontoon Bridge",
+    "aliases": [
+      "pontoon bridge"
+    ],
+    "category": "Vehicles & Boats",
+    "definition": "A temporary bridge made of floating boats or metal floats. Army engineers could build one across a river in hours so that trucks and tanks could cross after the Germans blew up the real bridges.",
+    "quote": "Somewhere, we recrossed the Rhine on a pontoon bridge built by American engineers.",
+    "quotePage": 61,
+    "quoteChapter": 3,
+    "image": {
+      "file": "pontoon-bridge.jpg",
+      "alt": "An American tank destroyer crossing a pontoon bridge over the Rhine at Worms, Germany",
+      "credit": "U.S. Army, March 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:US_Army_crossing_the_Rhine_on_heavy_ponton_bridge_at_Worms,_March,_1945.png",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "first-sergeant",
+    "term": "1st Sergeant",
+    "aliases": [
+      "1st Sergeant"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The senior sergeant of a company, who handled its daily orders, work details, and discipline for the captain. Soldiers relied on him and tried to stay out of his sight.",
+    "quote": "tried to avoid our 1st Sergeant and the work details he was trying to set up",
+    "quotePage": 7,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "ammunition-pioneer",
+    "term": "Ammunition and Pioneer (A & P) Platoon",
+    "aliases": [
+      "Ammunition and Pioneer (A & P) Platoon",
+      "A & P"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The part of a battalion headquarters company that carried ammunition and did simple engineering jobs, such as clearing mines and building crossings.",
+    "quote": "the closest thing to engineers in an infantry battalion",
+    "quotePage": 45,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "battalion",
+    "term": "Battalion",
+    "aliases": [
+      "battalion",
+      "Battalion",
+      "battalions"
+    ],
+    "generic": true,
+    "category": "Units & Ranks",
+    "definition": "A unit of about 800 soldiers, led by a lieutenant colonel. It had three rifle companies, a heavy-weapons company, and a headquarters company, and it was the unit that moved and fought together.",
+    "quote": "It evolved that the battalion was the basic maneuver unit.",
+    "quotePage": 19,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "battlefield-commission",
+    "term": "Battlefield Commission",
+    "aliases": [
+      "battlefield commission"
+    ],
+    "category": "Units & Ranks",
+    "definition": "A promotion from sergeant to officer, given for leadership in combat. The soldier became a second lieutenant on the spot.",
+    "quote": "Ellis got a battlefield commission just after the Sicily campaign was completed",
+    "quotePage": 22,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "cic",
+    "term": "CIC Targets",
+    "aliases": [
+      "CIC Targets"
+    ],
+    "category": "Units & Ranks",
+    "definition": "CIC was the Army's Counter Intelligence Corps, which guarded against spies. A CIC target was an important place, such as a bank or a telephone exchange, that soldiers had to protect.",
+    "quote": "we guarded \"CIC Targets\" which turned out to be banks, telephone exchanges, the electric company",
+    "quotePage": 18,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "command-post",
+    "term": "Command Post (CP)",
+    "aliases": [
+      "command post",
+      "Command Post"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The place where a unit's commander and staff direct a fight, often a house or a dugout with telephones and radios. The letters CP stand for command post.",
+    "quote": "Back at the house where the battalion command post was set up, the F Company commander was in tears",
+    "quotePage": 37,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "company",
+    "term": "Company (E, F, G, H, Headquarters)",
+    "aliases": [
+      "E Company",
+      "F Company",
+      "G Company",
+      "H Company",
+      "Headquarters Company",
+      "headquarters company",
+      "Headquarters company"
+    ],
+    "generic": true,
+    "category": "Units & Ranks",
+    "definition": "A unit of about 180 soldiers led by a captain. Companies in a battalion carry letters, so E, F, and G were rifle companies in Joe's 2nd Battalion, H was the heavy-weapons company, and Headquarters Company supported the battalion staff.",
+    "quote": "My company, E Company, 7th Regiment, 3rd Infantry Division (full strength about 180 men and 6 officers)",
+    "quotePage": 26,
+    "quoteChapter": 2,
+    "image": {
+      "file": "company.jpg",
+      "alt": "Infantrymen of G Company, 7th Infantry Regiment, 3rd Infantry Division, taking cover in a ruined town in Germany",
+      "credit": "U.S. Army Signal Corps, 20 April 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_270646_-_Infantrymen_of_%22G%22_Co.,_7th_Regiment,_3rd_Infantry_Division,_7th_U.S._Army,_take_cover_behind_a_wall_as_they_move_on_to_the_Old_City_of_Nuremberg._(52291082075).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "division",
+    "term": "Division",
+    "aliases": [
+      "division",
+      "Division",
+      "divisions"
+    ],
+    "generic": true,
+    "category": "Units & Ranks",
+    "definition": "An army unit of about 15,000 to 17,000 soldiers that could fight on its own. Joe's was the 3rd Infantry Division, which had three infantry regiments plus artillery, engineers, and support troops.",
+    "quote": "The 3rd Infantry Division, normally 17,000 men, was attached up to 35,000 and called Task Force Joss",
+    "quotePage": 26,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "executive-officer",
+    "term": "Executive Officer",
+    "aliases": [
+      "Executive Officer",
+      "executive officer"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The second in command of a company or battalion. He takes over if the commander is killed or away.",
+    "quote": "I became the Executive Officer (second in command) of E Company",
+    "quotePage": 32,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "mp",
+    "term": "MP (Military Police)",
+    "aliases": [
+      "MPs",
+      "MP"
+    ],
+    "matchCase": true,
+    "category": "Units & Ranks",
+    "definition": "A military policeman, a soldier assigned to keep order among other soldiers, direct traffic, and arrest those who broke the rules.",
+    "quote": "all equipped with MP armbands, which we put in our pockets when out of sight of battalion headquarters",
+    "quotePage": 41,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "nco",
+    "term": "NCO",
+    "aliases": [
+      "NCOs",
+      "NCO"
+    ],
+    "matchCase": true,
+    "category": "Units & Ranks",
+    "definition": "A noncommissioned officer, such as a corporal or a sergeant, who rose through the ranks instead of receiving an officer's commission. NCOs ran the daily work of a unit and trained its soldiers.",
+    "quote": "the NCOs and a few others had experienced three days of combat against the French in the landings at Casablanca",
+    "quotePage": 26,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "op-group",
+    "term": "OP Group",
+    "aliases": [
+      "OP Group"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The small group of battalion officers who moved up close behind the lead rifle companies to see the fight and give orders. OP usually stands for observation post, though Joe was not sure where the name came from.",
+    "quote": "Up close to the action behind the very lead companies, would be what we called the OP Group.",
+    "quotePage": 46,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "orc",
+    "term": "ORC (Officers Reserve Corps)",
+    "aliases": [
+      "ORC",
+      "Officers Reserve Corps"
+    ],
+    "matchCase": true,
+    "category": "Units & Ranks",
+    "definition": "A reserve force of trained civilians who held officer commissions and could be called to active duty if war came. Joe received his commission in it at age 21.",
+    "quote": "the goal in the back of my mind was to get a commission in the Army ORC (Officers Reserve Corps)",
+    "quotePage": 6,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "pbs",
+    "term": "PBS (Peninsula Base Section)",
+    "aliases": [
+      "PBS"
+    ],
+    "matchCase": true,
+    "category": "Units & Ranks",
+    "definition": "The Army's supply and service command for the area around Naples, far behind the fighting. Combat soldiers like Joe thought its officers cared too much about uniforms and salutes.",
+    "quote": "to do battle with the PBS (Peninsula Base Section), which couldn't have been any more rear-echelon-Johnny-ish if it had been in the USA",
+    "quotePage": 46,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "platoon",
+    "term": "Platoon",
+    "aliases": [
+      "platoon",
+      "platoons",
+      "Platoon"
+    ],
+    "generic": true,
+    "category": "Units & Ranks",
+    "definition": "A unit of about 40 soldiers led by a lieutenant and made up of three squads. Joe was a platoon leader when he first went overseas.",
+    "quote": "We replacement second lieutenants were platoon leaders",
+    "quotePage": 16,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "pms-t",
+    "term": "PMS&T",
+    "aliases": [
+      "PMS&T"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The Professor of Military Science and Tactics, an Army officer who ran the military training at a school or college. Joe's was Captain Farrin Hilliard at Castle Heights.",
+    "quote": "A new PMS&T (Professor of Military Science and Tactics) came to us from the Army",
+    "quotePage": 6,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "rear-echelon",
+    "term": "Rear Echelon",
+    "aliases": [
+      "rear echelon",
+      "rear-echelon"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The troops and headquarters far behind the front line who handle supplies, paperwork, and services. Front-line soldiers often used the term as a mild insult.",
+    "quote": "a rear-echelon captain had shown up and insisted on being given a rifle company to command",
+    "quotePage": 44,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "regiment",
+    "term": "Regiment",
+    "aliases": [
+      "regiment",
+      "Regiment",
+      "regiments"
+    ],
+    "generic": true,
+    "category": "Units & Ranks",
+    "definition": "A unit of about 3,000 soldiers made up of three battalions. Joe served in the 7th Infantry Regiment, one of the three regiments of the 3rd Division.",
+    "quote": "Each regiment had three battalions, the 1st, 2nd and 3rd.",
+    "quotePage": 17,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "remount",
+    "term": "Remount",
+    "aliases": [
+      "Remount",
+      "remount"
+    ],
+    "category": "Units & Ranks",
+    "definition": "An Army unit that supplied horses and mules. On the steep Italian mountains where trucks could not go, mules carried food and ammunition up to Joe's company.",
+    "quote": "It was a twelve-hour round trip from our perch down to a ration and ammo dump which our Remount unit had set up",
+    "quotePage": 35,
+    "quoteChapter": 2,
+    "image": {
+      "file": "remount.jpg",
+      "alt": "A pack mule train carrying ammunition through a ruined town in Italy",
+      "credit": "U.S. Army Signal Corps, 3 October 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_196078_-_Pack_mule_train_of_26th_Indian_Mule_Co._with_British_13th_Corps,_moving_through_town_of_Marradi._(51988802948).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "rock-of-the-marne",
+    "term": "\"Rock of the Marne\"",
+    "aliases": [
+      "Rock of the Marne"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The nickname of the 3rd Infantry Division. It was earned in July 1918, when the division held its ground against a big German attack along the Marne River in France.",
+    "quote": "My division, known as \"the Rock of the Marne\" from World War I, held again and lived up to its nickname.",
+    "quotePage": 38,
+    "quoteChapter": 2,
+    "image": {
+      "file": "rock-of-the-marne.jpg",
+      "alt": "Soldiers of the 3rd Infantry Division's 30th Infantry marching through Aix-en-Provence, France",
+      "credit": "U.S. Army Signal Corps, 21 August 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_339284_-_The_30th_Infantry,_3rd_Division,_march_through_the_main_street_of_Aix._The_city_fell_to_the_3rd_Division,_Seventh_Army._21_August,_1944._(50000948288).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "rotc",
+    "term": "ROTC",
+    "aliases": [
+      "ROTC"
+    ],
+    "matchCase": true,
+    "category": "Units & Ranks",
+    "definition": "The Reserve Officers' Training Corps, a program that trains students at schools and colleges to become Army officers while they study.",
+    "quote": "attended an ROTC (Reserve Officers Training Corps) camp in the summer after our junior year",
+    "quotePage": 6,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "s-1",
+    "term": "S-1 (Adjutant)",
+    "aliases": [
+      "S-1",
+      "adjutant",
+      "Adjutant"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The S-1 was the battalion staff officer in charge of personnel, which means the soldiers' records, pay, and replacements. He was also called the adjutant. Joe held the job from June 1944 until he went home.",
+    "quote": "I became the battalion S-1 or adjutant and the commanding officer of Battalion Headquarters Company",
+    "quotePage": 39,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "s-2",
+    "term": "S-2 (Intelligence)",
+    "aliases": [
+      "S-2"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The battalion staff officer who collected information about the enemy, such as where the Germans were and what weapons they had.",
+    "quote": "the battalion S-2 (intelligence officer and battalion commanding officer's messenger boy)",
+    "quotePage": 28,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "s-3",
+    "term": "S-3 (Operations)",
+    "aliases": [
+      "S-3"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The staff officer who planned operations and training and helped decide where and when a unit would move and attack.",
+    "quote": "Major William B. Rasson, the regimental S-3 (Operations and Training)",
+    "quotePage": 17,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "s-4",
+    "term": "S-4 (Supply)",
+    "aliases": [
+      "S-4"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The staff officer in charge of supply, who made sure the battalion had food, ammunition, and fuel.",
+    "quote": "the S-4, who kept in touch with the kitchen and who kept us in field rations and ammunition",
+    "quotePage": 46,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "scr-300",
+    "term": "SCR-300 Radio",
+    "aliases": [
+      "SCR (Signal Corps Radio) 300"
+    ],
+    "category": "Units & Ranks",
+    "definition": "A backpack radio that used FM signals, which gave a clearer sound than the older radios. It let a company commander talk to the battalion. SCR stands for Signal Corps Radio.",
+    "quote": "We were equipped (after Sicily) with SCR (Signal Corps Radio) 300 radios",
+    "quotePage": 45,
+    "quoteChapter": 3,
+    "image": {
+      "file": "scr-300.jpg",
+      "alt": "Two soldiers wearing the SCR-300 backpack radio, with its parts labeled",
+      "credit": "U.S. Army Signal Corps manual TM 11-242, 1943",
+      "source": "https://commons.wikimedia.org/wiki/File:Scr300.png",
+      "license": "Public domain (U.S. government work, PD-USGov)"
+    }
+  },
+  {
+    "id": "scr-536",
+    "term": "SCR-536 Radio (Walkie-Talkie)",
+    "aliases": [
+      "SCR 536",
+      "walkietalkie"
+    ],
+    "category": "Units & Ranks",
+    "definition": "A hand-held radio, the first walkie-talkie, that worked only over a short distance. SCR stands for Signal Corps Radio.",
+    "quote": "Sergeant Lee finally reached me by SCR 536 radio, a walkietalkie that would work whenever you could see the person you were talking to!",
+    "quotePage": 39,
+    "quoteChapter": 2,
+    "image": {
+      "file": "scr-536.jpg",
+      "alt": "A soldier sitting in the ruins of Aachen, Germany, talking on a hand-held radio",
+      "credit": "U.S. Army Signal Corps, 15 October 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_195637_-_In_Aachen,_Germany,_Pfc._Ragnel_Lundgren,_Jamestown,_New_York,_maintains_continuous_communications_with_his_headquarters_with_a_handie-talkie_radio._15_October,_1944._(52598916203).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "second-lieutenant",
+    "term": "Second Lieutenant",
+    "aliases": [
+      "second lieutenants",
+      "second lieutenant",
+      "Second Lieutenant",
+      "2nd Lieutenant"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The lowest officer rank, usually a platoon leader, marked by a single gold bar. Joe received his commission at age 21.",
+    "quote": "Here, Ellis, so you won't ever have to be a shiny new second lieutenant.",
+    "quotePage": 22,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "squad",
+    "term": "Squad",
+    "aliases": [
+      "squad",
+      "squads"
+    ],
+    "generic": true,
+    "category": "Units & Ranks",
+    "definition": "The smallest infantry unit, about a dozen soldiers led by a sergeant. Three squads made a platoon.",
+    "quote": "My squad was moving around the enemy's left flank, and all the yellow flags were up.",
+    "quotePage": 19,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "triangular-division",
+    "term": "Triangular Division",
+    "aliases": [
+      "triangular organization"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The way the Army built infantry divisions in World War II. A division had three regiments, a regiment had three battalions, and so on down to the squad, so every unit divided into threes.",
+    "quote": "Each battalion had three rifle companies, and each company had three rifle platoons, each of which had three rifle squads.",
+    "quotePage": 17,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "wire-section",
+    "term": "Wire Section",
+    "aliases": [
+      "wire section",
+      "wiremen"
+    ],
+    "category": "Units & Ranks",
+    "definition": "The communications soldiers who strung telephone wire from the battalion to its companies and fixed it when shells or vehicles cut it. They worked close to the fighting, so many were wounded or killed.",
+    "quote": "As we moved, wire communications had to keep up, thus exposing wiremen to much enemy fire.",
+    "quotePage": 45,
+    "quoteChapter": 3,
+    "image": {
+      "file": "wire-section.jpg",
+      "alt": "Two linemen splicing telephone wire among ruins in Saarlautern, Germany",
+      "credit": "U.S. Army Signal Corps, 27 February 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_337210_-_Two_linemen_of_the_101st_Infantry_Regt.,_26th_Division,_check_vital_communication_wires._(52202896717).jpg",
+      "license": "Public domain (U.S. government work, PD-USArmy)"
+    }
+  },
+  {
+    "id": "aid-station",
+    "term": "Aid Station",
+    "aliases": [
+      "aid station",
+      "aidmen",
+      "aid man"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "A first-aid post right behind the front line where medics treat the wounded before sending them on to a hospital.",
+    "quote": "I stopped by the aid station to get myself painted with iodine",
+    "quotePage": 35,
+    "quoteChapter": 2,
+    "image": {
+      "file": "aid-station.jpg",
+      "alt": "The hillside near Cisterna, Italy, where medics ran a front-line aid station in the shelter of a defilade",
+      "credit": "U.S. Army, May 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:At_this_front-line_first_aid_station_in_Cisterna,_sheltered_in_a_defilade,_US_medics_are_ready_to_attend_Fifth_Army_soldiers_wounded_during_fighting_in_the_town._May,_1944._(49348003857).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "amphibious",
+    "term": "Amphibious",
+    "aliases": [
+      "amphibious"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "Describes an attack that starts from ships, with soldiers wading or rowing ashore under fire. The 3rd Division trained for these landings and made several of them.",
+    "quote": "The 3rd Division was amphibious",
+    "quotePage": 19,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "apcs",
+    "term": "APCs",
+    "aliases": [
+      "APCs"
+    ],
+    "matchCase": true,
+    "category": "Army Life & Slang",
+    "definition": "Army slang for aspirin tablets, which medics handed out for nearly every complaint. The letters stand for the three ingredients, aspirin, phenacetin, and caffeine.",
+    "quote": "I discovered the docs really did give APCs (aspirin) for everything!",
+    "quotePage": 16,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "atabrine",
+    "term": "Atabrine",
+    "aliases": [
+      "Atabrine"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "A yellow pill that soldiers took every day to prevent malaria, a fever spread by mosquitoes. Soldiers who skipped it could be punished.",
+    "quote": "If he hadn't been taking his Atabrine, he should have been court-martialed.",
+    "quotePage": 43,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "fire-for-effect",
+    "term": "Bracket and Fire for Effect",
+    "aliases": [
+      "fire-for-effect",
+      "bracketed"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "Gunners find a target by firing one shell short and one shell long, which brackets it. They then split the difference and fire for effect, which means every gun shoots a full barrage at the target.",
+    "quote": "A split of the bracket and a fire-for-effect command could have made us very uncomfortable",
+    "quotePage": 48,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "chandelier-flares",
+    "term": "Chandelier Flares",
+    "aliases": [
+      "\"chandelier\" flares"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "Bright flares dropped by parachute from German airplanes at night. They hung in the sky for a long time and lit up the ground.",
+    "quote": "the strings of \"chandelier\" flares that the Germans hung out from high-flying aircraft",
+    "quotePage": 38,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "combat-fatigue",
+    "term": "Combat Fatigue",
+    "aliases": [
+      "combat fatigue"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "The World War II name for the stress and exhaustion that long fighting caused. Today doctors call related problems combat stress or post-traumatic stress.",
+    "quote": "our way to speed up recovery from combat fatigue",
+    "quotePage": 36,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "court-martial",
+    "term": "Court-Martial",
+    "aliases": [
+      "court-martialed",
+      "court-martial",
+      "courts-martial"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "A military trial for a soldier accused of breaking Army law.",
+    "quote": "An SIW was grounds for a court-martial",
+    "quotePage": 20,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "crack-thump",
+    "term": "Crack-Thump",
+    "aliases": [
+      "crack-thump"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "The sound of a bullet going past, followed by the sound of the gun that fired it. A fast bullet travels faster than sound, so the crack arrives before the thump. Soldiers used the gap to guess where the shooter was.",
+    "quote": "the \"crack-thump\" was much more deadly, as the crack usually exploded",
+    "quotePage": 42,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "defilade",
+    "term": "Defilade",
+    "aliases": [
+      "defilade"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "Cover from enemy fire given by a hill, a ditch, or a wall. A soldier in defilade cannot be seen or hit from the enemy's side.",
+    "quote": "so they had to find defilade or dig in to avoid detection",
+    "quotePage": 42,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "dogface-soldier",
+    "term": "Dogface Soldier",
+    "aliases": [
+      "Dogface Soldier",
+      "Dog Face Soldier"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "Dogface was slang for an infantry soldier. \"The Dogface Soldier\" became the song of the 3rd Infantry Division and is still its official song.",
+    "quote": "We have a new division song: 'Dogface Soldier,'",
+    "quotePage": 34,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "dogrobber",
+    "term": "Dogrobber",
+    "aliases": [
+      "dogrobber"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "Army slang for an officer's orderly, a soldier who looked after the officer's personal needs, such as carrying his gear and finding his meals. Joe compares it to the British word batman.",
+    "quote": "Krieger, my dogrobber (equivalent to British batman)",
+    "quotePage": 43,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "end-run",
+    "term": "End Run",
+    "aliases": [
+      "end runs",
+      "end run"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "A move that goes around the end of the enemy's line instead of straight at it. The term comes from football. Joe's division made landings behind the German lines in Sicily and at Anzio.",
+    "quote": "We tried three \"end runs\" along the north coast.",
+    "quotePage": 31,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "foxhole",
+    "term": "Foxhole",
+    "aliases": [
+      "foxholes",
+      "foxhole"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "A hole a soldier digs in the ground to hide in and shoot from. It protects against bullets and shell fragments.",
+    "quote": "The soil was very hard, not ideal for digging foxholes.",
+    "quotePage": 29,
+    "quoteChapter": 2,
+    "image": {
+      "file": "foxhole.jpg",
+      "alt": "Two infantrymen of the 30th Infantry Regiment, 3rd Infantry Division, in a foxhole in Germany",
+      "credit": "U.S. Army Signal Corps, 30 April 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_270648_-_Two_infantrymen_in_foreground_in_foxhole_and_lying_along_bank,_support_the_forward_elements_in_the_distance_as_they_move_into_small_burning_town,_a_strongpoint_on_the_march_to_Munich._(52293697136).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "gi",
+    "term": "GI",
+    "aliases": [
+      "GI"
+    ],
+    "matchCase": true,
+    "category": "Army Life & Slang",
+    "definition": "Slang for an American soldier or for anything the Army issued. The letters were first used for galvanized iron on supply lists and later were read as government issue.",
+    "quote": "Boy, were we ever GI!",
+    "quotePage": 21,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "hurry-up-and-wait",
+    "term": "Hurry Up and Wait",
+    "aliases": [
+      "hurry up and wait"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "Soldiers' joke about the Army rushing everyone to get ready and then leaving them standing around for hours.",
+    "quote": "we were in a \"hurry up and wait\" situation, sitting on trucks",
+    "quotePage": 33,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "kp",
+    "term": "K.P.",
+    "aliases": [
+      "K. P."
+    ],
+    "category": "Army Life & Slang",
+    "definition": "Kitchen Police, the chore of helping the cooks by peeling potatoes, washing pots, and scrubbing floors. It had nothing to do with law enforcement.",
+    "quote": "I served one day on K. P.",
+    "quotePage": 8,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "line-of-departure",
+    "term": "Line of Departure",
+    "aliases": [
+      "line of departure",
+      "LD"
+    ],
+    "matchCase": true,
+    "category": "Army Life & Slang",
+    "definition": "The line on the ground where an attack begins. Soldiers cross it at a set time, often as soon as the artillery barrage ends.",
+    "quote": "move up to our attack position just behind the road that was our LD (line of departure)",
+    "quotePage": 39,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "loose-lips",
+    "term": "Loose Lips",
+    "aliases": [
+      "loose lips"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "From a wartime poster that warned \"Loose lips sink ships.\" It told people that careless talk could give secrets to spies.",
+    "quote": "they may have prevented \"loose lips\" but our clothing spoke out loud",
+    "quotePage": 13,
+    "quoteChapter": 1,
+    "image": {
+      "file": "loose-lips.jpg",
+      "alt": "Wartime poster showing a ship breaking apart, with the words Loose Lips Might Sink Ships",
+      "credit": "U.S. government poster, 1941-1945",
+      "source": "https://commons.wikimedia.org/wiki/File:%22Loose_lips_might_sink_ships%22_-_NARA_-_513543.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Treasury)"
+    }
+  },
+  {
+    "id": "ninety-day-wonder",
+    "term": "Ninety-Day Wonder",
+    "aliases": [
+      "ninety-day wonder"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "A joking name for an officer trained in a short course of about three months, in place of years at West Point or college. Joe took the Infantry School's course at Fort Benning.",
+    "quote": "I was now to be a ninety-day wonder!",
+    "quotePage": 10,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "pillbox",
+    "term": "Pillbox",
+    "aliases": [
+      "pill box",
+      "pillbox"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "A small concrete fort with narrow openings to shoot through, built to guard a beach or a road.",
+    "quote": "Tracer bullets from an automatic weapon in a pill box on our left, just clearing the bow of our LCI",
+    "quotePage": 25,
+    "quoteChapter": 2,
+    "image": {
+      "file": "pillbox.jpg",
+      "alt": "An American flag flying over a captured German pillbox in Normandy that was used as an aid station",
+      "credit": "U.S. Army Signal Corps, 4 July 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_190949-S_-_S_Sgt._Joseph_Horvat,_of_Denver,_Colo.,_raises_a_flag_over_a_German_pillbox_in_Normandy_following_its_capture_by_Allied_forces._(50064151588).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "police-the-battlefield",
+    "term": "Police the Battlefield",
+    "aliases": [
+      "police the battlefield"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "Army slang for cleaning up. Soldiers walked across a battlefield in a line, picking up weapons, ammunition, and gear while watching for mines.",
+    "quote": "Our assignment in the Mateur area was to \"police the battlefield\" in the Mateur area.",
+    "quotePage": 21,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "px",
+    "term": "PX",
+    "aliases": [
+      "PX"
+    ],
+    "matchCase": true,
+    "category": "Army Life & Slang",
+    "definition": "The Post Exchange, a store on an Army base that sold soldiers snacks, toiletries, and uniform items.",
+    "quote": "We bought \"station complement\" patches at the PX",
+    "quotePage": 13,
+    "quoteChapter": 1,
+    "image": {
+      "file": "px.jpg",
+      "alt": "Tables and a counter inside an Army post exchange",
+      "credit": "Ed Westcott, U.S. Army Corps of Engineers (Oak Ridge), 1943",
+      "source": "https://commons.wikimedia.org/wiki/File:Interior_of_PX_(post_exchange)_Oak_Ridge_1943.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-DOE)"
+    }
+  },
+  {
+    "id": "r-and-r",
+    "term": "R & R",
+    "aliases": [
+      "R & R",
+      "R&R"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "Rest and recuperation, a break from duty to relax and recover. Some soldiers in Europe received thirty days at home.",
+    "quote": "By then Jarvis was on the way back from thirty days R & R in the States",
+    "quotePage": 17,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "repple-depple",
+    "term": "Repple Depple",
+    "aliases": [
+      "Repple Depple",
+      "Repple Depot"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "Soldiers' joking name for a replacement depot, the camp where new soldiers waited to be sent to units that had lost men.",
+    "quote": "the people who set up the 1st Replacement Depot (Repple Depple) a few miles up the coast were in our shipment",
+    "quotePage": 14,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "rtu",
+    "term": "RTU",
+    "aliases": [
+      "RTU"
+    ],
+    "matchCase": true,
+    "category": "Army Life & Slang",
+    "definition": "Return to unit, the order that sent a recovered soldier from the hospital back to his own outfit.",
+    "quote": "I was about to RTU (return to unit), but a doctor decided I needed a break",
+    "quotePage": 38,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "siw",
+    "term": "SIW",
+    "aliases": [
+      "SIW"
+    ],
+    "matchCase": true,
+    "category": "Army Life & Slang",
+    "definition": "Self-inflicted wound, an injury a soldier gave himself, sometimes to escape combat. It could lead to a court-martial.",
+    "quote": "the regiment experienced its first SIW (self-inflicted wound)",
+    "quotePage": 20,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "stateside-discipline",
+    "term": "Stateside Discipline Status",
+    "aliases": [
+      "stateside discipline status"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "The strict peacetime rules of saluting, inspections, and paperwork that came back when the fighting ended. Soldiers who had been in combat for years disliked them.",
+    "quote": "going stateside discipline status, with all its irritating paper work",
+    "quotePage": 61,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "trench-foot",
+    "term": "Trench Foot",
+    "aliases": [
+      "trench foot"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "A painful foot condition caused by standing for days in cold, wet boots. The skin goes numb and can rot, so soldiers tried hard to keep their feet dry.",
+    "quote": "This helped to keep trench foot and wet pants seats to a minimum, where possible.",
+    "quotePage": 38,
+    "quoteChapter": 2,
+    "image": {
+      "file": "trench-foot.jpg",
+      "alt": "Wartime poster showing a soldier rubbing his bare foot, with the words Trench Foot, Prevent It, Keep Feet Dry and Clean",
+      "credit": "U.S. government poster, 1941-1945",
+      "source": "https://commons.wikimedia.org/wiki/File:THIS_IS_TRENCH_FOOT._PREVENT_IT%5E_KEEP_FEET_DRY_AND_CLEAN_-_NARA_-_515785.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Treasury)"
+    }
+  },
+  {
+    "id": "troop-harasser",
+    "term": "Troop Harasser",
+    "aliases": [
+      "troop harasser"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "An officer who kept his soldiers busy with pointless orders and inspections, even in their free time.",
+    "quote": "He was what was known as a \"troop harasser\"",
+    "quotePage": 22,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "v-mail",
+    "term": "V-Mail",
+    "aliases": [
+      "V-mails"
+    ],
+    "category": "Army Life & Slang",
+    "definition": "Victory Mail, a system for sending letters overseas. The Army photographed each letter onto tiny film, flew the film across the ocean, and printed small copies, which saved cargo space and speeded delivery.",
+    "quote": "we could read our mail, especially the small V-mails which could reach us from the States in three or four days",
+    "quotePage": 38,
+    "quoteChapter": 2,
+    "image": {
+      "file": "v-mail.jpg",
+      "alt": "Wartime poster reading V-Mail is Speed Mail, with a soldier's face and a V-Mail letter form",
+      "credit": "U.S. government poster, 1941-1945",
+      "source": "https://commons.wikimedia.org/wiki/File:V-MAIL_IS_SPEED_MAIL._YOU_WRITE._HE'LL_FIGHT_-_NARA_-_515958.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Treasury)"
+    }
+  },
+  {
+    "id": "anzio-beachhead",
+    "term": "Anzio Beachhead",
+    "aliases": [
+      "Anzio Beachhead",
+      "Anzio beachhead"
+    ],
+    "category": "Places & Operations",
+    "definition": "The small strip of Italian coast around Anzio and Nettuno that Allied troops held from January to May 1944. German guns could hit every part of it, and soldiers lived in foxholes in wet, marshy ground.",
+    "quote": "this small beachhead from which there was no escape would be our home for the next four months",
+    "quotePage": 36,
+    "quoteChapter": 2,
+    "image": {
+      "file": "anzio-beachhead.jpg",
+      "alt": "Sherman tanks of the 1st Armored Division driving off a landing ship at the Anzio beachhead",
+      "credit": "U.S. Army, 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:1st_Armored_Division_tanks_land_on_the_Anzio_beachhead._1944.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov)"
+    }
+  },
+  {
+    "id": "autobahn",
+    "term": "Autobahn",
+    "aliases": [
+      "autobahn"
+    ],
+    "category": "Places & Operations",
+    "definition": "Germany's network of fast highways, built in the 1930s with few intersections. In 1945 they let armies move quickly, although the Germans blew up many of the bridges.",
+    "quote": "The autobahn itself was all concrete, including the median and the shoulders, which were painted green.",
+    "quotePage": 58,
+    "quoteChapter": 3,
+    "image": {
+      "file": "autobahn.jpg",
+      "alt": "An American convoy moving along a German autobahn",
+      "credit": "U.S. Army Signal Corps, 27 March 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:Autobahn_convoy,_27_March_1945_-_111-SC-202463.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov)"
+    }
+  },
+  {
+    "id": "berchtesgaden",
+    "term": "Berchtesgaden and Obersalzburg",
+    "aliases": [
+      "Berchtesgaden",
+      "Obersalzburg"
+    ],
+    "category": "Places & Operations",
+    "definition": "A mountain area in the Bavarian Alps where Hitler had his mountain home and a group of Nazi buildings. Joe's battalion reached it in May 1945, and he took photographs of the bombed house.",
+    "quote": "allowed it to steal Berchtesgaden and Hitler's hideaway at Obersalzburg from the 1st French Army and the 101st Airborne Division",
+    "quotePage": 59,
+    "quoteChapter": 3,
+    "image": {
+      "file": "berchtesgaden.jpg",
+      "alt": "Infantrymen of the 30th Infantry, 3rd Division, riding tanks into the square at Berchtesgaden",
+      "credit": "U.S. Army Signal Corps, 4 May 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_374710_-_Infantrymen_on_tanks_in_city_square_of_Berchtesgaden_looking_at_large_painting_on_wall_of_building_in_in_the_square_in_memory_of_World_War_I._(52119103452).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "camp-patrick-henry",
+    "term": "Camp Patrick Henry",
+    "aliases": [
+      "Camp Patrick Henry"
+    ],
+    "category": "Places & Operations",
+    "definition": "A large Army camp at Newport News, Virginia, where soldiers returning from Europe landed and were processed before going home on leave.",
+    "quote": "On 16 June, we landed at Newport News, Virginia, and went to Camp Patrick Henry.",
+    "quotePage": 63,
+    "quoteChapter": 3,
+    "image": {
+      "file": "camp-patrick-henry.jpg",
+      "alt": "The telephone center at Camp Patrick Henry, Virginia, a long wooden building among pine trees",
+      "credit": "Postcard view, c. 1943-1946",
+      "source": "https://commons.wikimedia.org/wiki/File:Telephone_Center,_Camp_Patrick_Henry,_VA.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "cisterna",
+    "term": "Cisterna",
+    "aliases": [
+      "Cisterna di Littoria",
+      "Cisterna"
+    ],
+    "category": "Places & Operations",
+    "definition": "A town on the Anzio front that the Germans held. American attacks on it failed in January 1944, and Joe's company helped capture it in the May breakout that ended the beachhead.",
+    "quote": "On January 30th we launched a night attack toward Cisterna di Littoria",
+    "quotePage": 37,
+    "quoteChapter": 2,
+    "image": {
+      "file": "cisterna.jpg",
+      "alt": "German prisoners raising their hands in the ruins of Cisterna, Italy, while American soldiers search them",
+      "credit": "U.S. Army, 27 May 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:Trapped_in_Cisterna_by_advancing_3rd_Division_infantry,_these_Germans_raise_their_hands_in_surrender_while_being_searched_for_hidden_weapons._27_May,_1944._(49347802336).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "d-day",
+    "term": "D-Day and H-Hour",
+    "aliases": [
+      "D-Day",
+      "H-Hour",
+      "D plus 10",
+      "H plus 15 minutes"
+    ],
+    "category": "Places & Operations",
+    "definition": "D-Day is the code name for the day an attack begins, and H-Hour is the hour it starts. Later times were counted from them, such as D plus 10 days or H plus 15 minutes, so everyone knew the schedule.",
+    "quote": "No, Normandy was eleven months later. This D-Day was July 10th, 1943.",
+    "quotePage": 25,
+    "quoteChapter": 2,
+    "image": {
+      "file": "d-day.jpg",
+      "alt": "American assault troops wading ashore from landing craft at Omaha Beach in Normandy",
+      "credit": "U.S. Army Signal Corps, 6 June 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_189900-S_-_American_assault_troops,_with_equipment_from_landing_craft,_wade_ashore_on_Omaha_Beach,_in_northern_France._(50065723687).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "dachau",
+    "term": "Dachau",
+    "aliases": [
+      "Dachau"
+    ],
+    "category": "Places & Operations",
+    "definition": "A Nazi concentration camp near Munich, where the Nazis held and killed prisoners. American troops of the 45th Division freed the survivors on 29 April 1945.",
+    "quote": "There went our chance to visit Dachau on the day after it was liberated by the 45th Division.",
+    "quotePage": 57,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "redoubt",
+    "term": "Hitler's Redoubt",
+    "aliases": [
+      "Redoubt",
+      "redoubt"
+    ],
+    "category": "Places & Operations",
+    "definition": "A fortress area in the Alps where the Allies feared the Nazi leaders would make a last stand. It turned out to be mostly a rumor.",
+    "quote": "Hitler's last stand in his so-called Redoubt somewhere in the Alps",
+    "quotePage": 56,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "kasserine-pass",
+    "term": "Kasserine Pass",
+    "aliases": [
+      "Kasserine Pass"
+    ],
+    "category": "Places & Operations",
+    "definition": "A mountain gap in Tunisia where German tanks defeated inexperienced American troops in February 1943. It was the first big battle between American and German armies.",
+    "quote": "We had never heard of Kasserine Pass, and we didn't care much for the rest of his news.",
+    "quotePage": 15,
+    "quoteChapter": 1,
+    "image": {
+      "file": "kasserine-pass.jpg",
+      "alt": "American infantrymen marching along the road through the Kasserine Pass in Tunisia",
+      "credit": "U.S. Army Signal Corps, 26 February 1943",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_170121_-_2nd_Bn._16th_Inf.,_marching_through_the_Kasserine_Pass,_on_to_Kasserine_and_Farriana._Visa_looking_out_east_toward_Kasserine_through_the_pass._(52232229304).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "million-dollar-hill",
+    "term": "Million Dollar Hill",
+    "aliases": [
+      "Million Dollar Hill"
+    ],
+    "category": "Places & Operations",
+    "definition": "The name Joe's soldiers gave to a hill in Sicily that American guns and ships blasted with a huge barrage, only to find that the Germans had already left.",
+    "quote": "Among all the hills, \"Million Dollar Hill\" was particularly memorable.",
+    "quotePage": 30,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "mt-comino",
+    "term": "Mt. Comino",
+    "aliases": [
+      "Mt. Comino"
+    ],
+    "category": "Places & Operations",
+    "definition": "A steep mountain in Italy, spelled Camino on modern maps, that German troops held in late 1943. Joe's company fought there, and he earned his first Purple Heart.",
+    "quote": "We headed up Mt. Comino first, as there was a good trail up a draw.",
+    "quotePage": 34,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "operation-dragoon",
+    "term": "Operation Dragoon",
+    "aliases": [
+      "Operation Dragoon"
+    ],
+    "category": "Places & Operations",
+    "definition": "The Allied invasion of southern France on 15 August 1944. Joe's regiment landed on the Riviera coast near St. Tropez.",
+    "quote": "This time the code name was Operation Dragoon.",
+    "quotePage": 47,
+    "quoteChapter": 3,
+    "image": {
+      "file": "operation-dragoon.jpg",
+      "alt": "Landing craft unloading troops on a beach in southern France on D-Day",
+      "credit": "U.S. Army Signal Corps, 15 August 1944",
+      "source": "https://commons.wikimedia.org/wiki/File:SC_192865_-_LCIs_unload_troops_on_'D_Day'_in_southern_France._15_August,_1944._(50154991787).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Army)"
+    }
+  },
+  {
+    "id": "operation-husky",
+    "term": "Operation Husky",
+    "aliases": [
+      "Operation Husky"
+    ],
+    "category": "Places & Operations",
+    "definition": "The Allied invasion of Sicily in July 1943. More than 150,000 soldiers landed from the sea and the air.",
+    "quote": "We were part of Operation Husky, which was the largest amphibious operation in the history of warfare up until that time",
+    "quotePage": 25,
+    "quoteChapter": 2,
+    "image": {
+      "file": "operation-husky.jpg",
+      "alt": "A sailor on a destroyer, framed by a gun barrel, watching the Sicilian coast near Licata during the invasion",
+      "credit": "U.S. Navy, July 1943",
+      "source": "https://commons.wikimedia.org/wiki/File:Lot-805-40_(34562)_(21995077153).jpg",
+      "license": "Public domain (U.S. government work, PD-USGov-Military-Navy)"
+    }
+  },
+  {
+    "id": "operation-shingle",
+    "term": "Operation Shingle",
+    "aliases": [
+      "Operation Shingle"
+    ],
+    "category": "Places & Operations",
+    "definition": "The Allied landing at Anzio and Nettuno, Italy, on 22 January 1944. It was meant to go around the German defenses and threaten Rome, but the troops stayed stuck on a small beachhead for four months.",
+    "quote": "D-Day (22 January 1944), H-Hour (0200) of Operation Shingle found us achieving complete surprise.",
+    "quotePage": 36,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "pontine-marshes",
+    "term": "Pontine Marshes",
+    "aliases": [
+      "Pontine Marshes"
+    ],
+    "category": "Places & Operations",
+    "definition": "A low, wet plain south of Rome that Mussolini drained with canals. At Anzio the ground was so wet that foxholes filled with water.",
+    "quote": "before Mussolini's time it was known as the Pontine Marshes",
+    "quotePage": 37,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "v-e-day",
+    "term": "V-E Day",
+    "aliases": [
+      "V-E Day"
+    ],
+    "category": "Places & Operations",
+    "definition": "Victory in Europe Day, 8 May 1945, when Germany's surrender took effect and the war in Europe ended.",
+    "quote": "That is how we got the news, so it must have been May 8th, V-E Day.",
+    "quotePage": 60,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "volturno",
+    "term": "Volturno River",
+    "aliases": [
+      "Volturno River",
+      "Volturno"
+    ],
+    "category": "Places & Operations",
+    "definition": "A river in southern Italy that the 3rd Division crossed in October 1943 with German troops on the far bank. Joe led patrols to find a crossing place and then guided the attack across it.",
+    "quote": "Just after we had waded, chest deep, across the Volturno, grazing fire by German machine guns pinned us down in a large field of cabbages.",
+    "quotePage": 33,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "zeppelin-stadium",
+    "term": "Zeppelin Stadium",
+    "aliases": [
+      "Zeppelin Stadium"
+    ],
+    "category": "Places & Operations",
+    "definition": "A huge stadium in Nuremberg where the Nazi Party held its biggest rallies. Soon after taking the city, American troops blew up the large swastika on the grandstand.",
+    "quote": "The division had planned a victory review in the Zeppelin Stadium, where Hitler had had his biggest rallies.",
+    "quotePage": 56,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "capacitance-certificate",
+    "term": "Capacitance Certificate",
+    "aliases": [
+      "capacitance certificate"
+    ],
+    "category": "Medals & Paperwork",
+    "definition": "A paper given at graduation to cadets at a military school such as Castle Heights. When it was mailed to the War Department at age 21, it brought a commission as a reserve second lieutenant.",
+    "quote": "my \"capacitance certificate,\" which, when mailed to the Adjutant General when I reached the age of twenty-one, would give me a commission",
+    "quotePage": 8,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "discharge-points",
+    "term": "Discharge Points",
+    "aliases": [
+      "discharge points",
+      "points toward discharge",
+      "high point men"
+    ],
+    "category": "Medals & Paperwork",
+    "definition": "The Army's scoring system for sending soldiers home after the war. A soldier earned points for months of service, time overseas, medals, and wounds, and the men with the most points went home first.",
+    "quote": "I didn't know then that the medal would be worth five points toward discharge after the war",
+    "quotePage": 29,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "dsc",
+    "term": "DSC (Distinguished Service Cross)",
+    "aliases": [
+      "DSC"
+    ],
+    "matchCase": true,
+    "category": "Medals & Paperwork",
+    "definition": "The Distinguished Service Cross, the Army's second-highest medal for bravery in combat.",
+    "quote": "he received the DSC, Silver Star, and Purple Heart all at the same ceremony",
+    "quotePage": 45,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "emt-tag",
+    "term": "EMT Tag",
+    "aliases": [
+      "EMT (Emergency Medical Treatment) tag"
+    ],
+    "category": "Medals & Paperwork",
+    "definition": "A tag that an Army medic filled out and attached to a wounded soldier to record his injury and treatment. It became the paperwork behind Joe's first Purple Heart.",
+    "quote": "one of the aidmen filled out an EMT (Emergency Medical Treatment) tag on me",
+    "quotePage": 35,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "eto-medal",
+    "term": "ETO Medal",
+    "aliases": [
+      "ETO medal"
+    ],
+    "category": "Medals & Paperwork",
+    "definition": "The ribbon and medal for service in the European Theater of Operations. A small bronze star on the ribbon marks each major campaign the soldier took part in.",
+    "quote": "Thus we got a free battle star for our ETO medal.",
+    "quotePage": 20,
+    "quoteChapter": 1,
+    "image": null
+  },
+  {
+    "id": "legion-of-merit",
+    "term": "Legion of Merit",
+    "aliases": [
+      "Legion of Merit"
+    ],
+    "category": "Medals & Paperwork",
+    "definition": "A medal for exceptional service, often given for good ideas or leadership that helped the war effort. A sergeant in Joe's regiment won it for an idea that let radio operators work from a safe hole.",
+    "quote": "Sergeant Willis F. Alder was awarded the Legion of Merit medal for this.",
+    "quotePage": 46,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "medal-of-honor",
+    "term": "Medal of Honor",
+    "aliases": [
+      "Medal of Honor"
+    ],
+    "category": "Medals & Paperwork",
+    "definition": "The highest American award for bravery in combat. Staff Sergeant Stanley Bender, who had served in Joe's platoon, earned it in southern France.",
+    "quote": "Staff Sergeant Stanley Bender of E Company won his Medal of Honor.",
+    "quotePage": 49,
+    "quoteChapter": 3,
+    "image": null
+  },
+  {
+    "id": "oak-leaf-cluster",
+    "term": "Oak Leaf Cluster",
+    "aliases": [
+      "oak leaf cluster"
+    ],
+    "category": "Medals & Paperwork",
+    "definition": "A small bronze pin shaped like oak leaves. It is attached to a medal ribbon to show the soldier earned the same medal a second time.",
+    "quote": "earning me an oak leaf cluster for the Purple Heart I got three months earlier",
+    "quotePage": 38,
+    "quoteChapter": 2,
+    "image": {
+      "file": "oak-leaf-cluster.jpg",
+      "alt": "Captain Herman Bottcher receiving an oak leaf cluster from Major General William Gill",
+      "credit": "U.S. Army, 1943",
+      "source": "https://commons.wikimedia.org/wiki/File:Herman_Bottcher_Distinguished_Service_Cross_1943.jpg",
+      "license": "Public domain (U.S. government work, PD-USGov)"
+    }
+  },
+  {
+    "id": "purple-heart",
+    "term": "Purple Heart",
+    "aliases": [
+      "Purple Heart",
+      "purple hearts"
+    ],
+    "category": "Medals & Paperwork",
+    "definition": "A medal given to soldiers wounded by the enemy. Joe earned two, the first at Mt. Comino and the second at Anzio.",
+    "quote": "\"Hey, Martin! Do you want this Purple Heart or not?\"",
+    "quotePage": 35,
+    "quoteChapter": 2,
+    "image": null
+  },
+  {
+    "id": "silver-star",
+    "term": "Silver Star",
+    "aliases": [
+      "Silver Star Medal",
+      "Silver Star"
+    ],
+    "category": "Medals & Paperwork",
+    "definition": "The Army's third-highest medal for bravery in combat. Joe received it for leading headquarters soldiers in a counterattack at Rodenbach, Germany.",
+    "quote": "I was given a choice of either being put in for promotion to 1st Lieutenant or being put in for the Silver Star.",
+    "quotePage": 29,
+    "quoteChapter": 2,
+    "image": null
+  }
+]

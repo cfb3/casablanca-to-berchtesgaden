@@ -1,0 +1,523 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const awards = [
+  {
+    name: 'Silver Star',
+    for: 'Gallantry in action at Rodenbach, Germany. He organized 25 headquarters men and led a counterattack against about 40 Germans threatening the battalion\'s rear.',
+    date: '2 April 1945',
+    source: '3rd Infantry Division General Orders 158 and 177, May 1945',
+    href: '#silver-star',
+  },
+  {
+    name: 'Bronze Star with "V"',
+    for: 'Leading a four-man patrol across the Volturno River under machine-gun fire to find a crossing point for his battalion.',
+    date: '12 October 1943',
+    source: 'Awarded 10 May 1944',
+    href: '#bronze-star',
+  },
+  {
+    name: 'Bronze Star, oak leaf cluster',
+    for: 'A second award of the Bronze Star. The action it honors has not yet been traced.',
+    date: 'Unknown',
+    source: 'His obituary and medals',
+    href: null,
+  },
+  {
+    name: 'Purple Heart',
+    for: 'Wounded on Monte Camino, Italy, by rock and shell fragments while his company clung to the mountainside under artillery fire.',
+    date: 'Fall 1943',
+    source: 'Memoir, ch. 2, pp. 34–35',
+    href: null,
+  },
+  {
+    name: 'Purple Heart, oak leaf cluster',
+    for: 'Wounded at Anzio, with four others of the company command post group, by a single shell.',
+    date: '1 February 1944',
+    source: 'Memoir, ch. 2, p. 38',
+    href: null,
+  },
+  {
+    name: 'Combat Infantryman Badge',
+    for: 'For infantrymen who fought in ground combat with an infantry unit.',
+    date: '—',
+    source: 'His medals and portrait',
+    href: '#proud-h',
+  },
+  {
+    name: 'Distinguished Unit Citation',
+    for: 'Worn by members of the 3rd Infantry Division, cited for the Colmar Pocket.',
+    date: 'Jan–Feb 1945',
+    source: 'His medals',
+    href: '#proud-h',
+  },
+];
+
+// U.S. Army WWII campaigns credited to the 7th Infantry. Joe joined the
+// regiment in early 1943, after Algeria–French Morocco.
+const campaigns = [
+  { name: 'Algeria–French Morocco', dates: '8–11 Nov 1942', joe: false, note: 'Before he arrived. The regiment landed at Fedala.', landing: 'Yes, for the regiment' },
+  { name: 'Tunisia', dates: '17 Nov 1942 – 13 May 1943', joe: true, note: 'In North Africa, arriving near Mateur as Tunis and Bizerte fell', landing: '—' },
+  { name: 'Sicily', dates: '9 Jul – 17 Aug 1943', joe: true, note: 'Platoon leader, E Company', landing: 'Yes · Licata, 10 Jul 1943' },
+  { name: 'Naples–Foggia', dates: '9 Sep 1943 – 21 Jan 1944', joe: true, note: 'Salerno, the Volturno, Monte Camino', landing: 'No · landed ten days after the assault' },
+  { name: 'Anzio', dates: '22 Jan – 24 May 1944', joe: true, note: 'E Company, then F Company', landing: 'Yes · Anzio, 22 Jan 1944' },
+  { name: 'Rome–Arno', dates: '22 Jan – 9 Sep 1944', joe: true, note: 'The breakout, Cisterna, Rome', landing: '—' },
+  { name: 'Southern France', dates: '15 Aug – 14 Sep 1944', joe: true, note: 'Headquarters Company, 2nd Battalion', landing: 'Yes · Cavalaire, 15 Aug 1944' },
+  { name: 'Rhineland', dates: '15 Sep 1944 – 21 Mar 1945', joe: true, note: 'The Moselle, the Vosges, Strasbourg', landing: '—' },
+  { name: 'Ardennes–Alsace', dates: '16 Dec 1944 – 25 Jan 1945', joe: true, note: 'The Colmar Pocket', landing: '—' },
+  { name: 'Central Europe', dates: '22 Mar – 11 May 1945', joe: true, note: 'The Rhine to Berchtesgaden', landing: '—' },
+];
+
+const ranks = [
+  { date: '21 May 1942', rank: '2nd Lieutenant', role: 'Commissioned, Infantry, Officers Reserve Corps' },
+  { date: 'Feb 1943', rank: '2nd Lieutenant', role: 'Replacement officer, Task Force 2816, to North Africa' },
+  { date: 'Spring 1943', rank: '2nd Lieutenant', role: 'Leader, 2nd Platoon, E Company, 7th Infantry' },
+  { date: '15 Sep 1943', rank: '1st Lieutenant', role: 'Executive officer, E Company' },
+  { date: 'Nov 1943', rank: '1st Lieutenant', role: 'Commanding E Company after Capt. Coy Morgan was killed on Monte Camino' },
+  { date: 'Mar 1944', rank: '1st Lieutenant', role: 'Commanding F Company, from Anzio through the breakout to Rome' },
+  { date: 'Summer 1944', rank: '1st Lieutenant', role: 'Battalion S-1 (personnel officer) and commander, 2nd Battalion Headquarters Company' },
+  { date: '1 Aug 1944', rank: 'Captain', role: 'Same post, held until he left for home on 13 May 1945' },
+  { date: 'Later', rank: 'Colonel', role: '32 years in the Army Reserve, retired as a colonel' },
+];
+---
+
+<Base title="The Record" section="record" description="Joe Martin's decorations, citations, wartime newspaper clippings, and what the official record adds to his memoir.">
+  <header class="wrap page-head">
+    <p class="kicker">FILE 04</p>
+    <h1>The Record</h1>
+    <p class="lede">
+      Joe did not boast about his medals, his son-in-law wrote in the book's preface. This page gives the action behind
+      each one, as the citations and hometown newspapers reported it, and the points where the Army's records add to or
+      correct the book.
+    </p>
+  </header>
+
+  <section class="wrap duo">
+    <figure class="photo">
+      <img src={url('images/record/captain-portrait.jpg')} width="800" height="1014" alt="Formal portrait of Captain Joe Martin in glasses and service uniform, with captain's bars, the 3rd Infantry Division patch, a braided shoulder cord, the Combat Infantryman Badge and a row of ribbons" />
+      <figcaption>CAPTAIN JOSEPH E. MARTIN, ABOUT 1945. He made captain on 1 August 1944, at 23.</figcaption>
+    </figure>
+    <figure class="photo">
+      <img src={url('images/record/medals.jpg')} width="900" height="741" alt="His medals mounted in the shadow box: the Combat Infantryman Badge, colonel's eagles, a unit citation, the Silver Star, Bronze Star and Purple Heart, campaign medals, and the Armed Forces Reserve Medal" />
+      <figcaption>
+        HIS MEDALS, from the family's shadow box. The colonel's eagles are from his 32 years in the Army Reserve. The
+        "V" on the Bronze Star's ribbon marks valor in combat, and the oak leaf clusters mark second awards of the Bronze
+        Star and Purple Heart.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap block proud" aria-labelledby="proud-h">
+    <h2 id="proud-h" class="section-title">The ones he valued most</h2>
+    <div class="proud__grid">
+      <article class="card proud__item proud__item--first">
+        <p class="typed proud__kicker">HIS PROUDEST · 3RD INFANTRY DIVISION</p>
+        <h3 class="proud__name">Distinguished Unit Citation</h3>
+        <div class="proud__ribbon" aria-hidden="true"><span></span></div>
+        <p>
+          The Army gave this award to whole units for extraordinary heroism in combat, and every man who served in the
+          action could wear it. Today it is called the Presidential Unit Citation.
+        </p>
+        <p>
+          The 3rd Infantry Division received it for the Colmar Pocket, the fight to clear the last German foothold in
+          Alsace in January and February 1945. The citation reads:
+        </p>
+        <blockquote class="typed">
+          “Driving forward in knee-deep snow, which masked acres of densely sown mines, the 3rd Infantry Division fought
+          from house to house and street to street in the fortress towns of the Alsatian plain.”
+        </blockquote>
+        <p>
+          The family remembers that Joe was prouder of this ribbon than of any medal he earned on his own. When he left
+          for home in May 1945, he wrote of leaving “my home-away-from-home for twenty-eight months, the 3rd Division.”
+        </p>
+      </article>
+      <article class="card proud__item">
+        <p class="typed proud__kicker">THE RIFLEMAN'S BADGE</p>
+        <h3 class="proud__name">Combat Infantryman Badge</h3>
+        <p>
+          The Army created it in late 1943 for infantrymen who had fought in ground combat with an infantry unit. No
+          other branch could earn it. Many infantry veterans valued it above any decoration, because it showed they had
+          served in the front line.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="awards-h">
+    <div class="form">
+      <div class="form__head">
+        <h2 id="awards-h" class="stencil">Decorations</h2>
+        <span class="typed muted">What each was for</span>
+      </div>
+      <ul class="awards" role="list">
+        {awards.map((a) => (
+          <li class="award">
+            <p class="typed award__name">{a.name.toUpperCase()}</p>
+            <p class="award__for">{a.for}</p>
+            <p class="award__meta"><span class="label">Date</span> <span class="typed">{a.date}</span></p>
+            <p class="award__meta"><span class="label">Source</span> {a.source}{a.href && <> · <a href={a.href}>Citation</a></>}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="clips-h">
+    <h2 id="clips-h" class="section-title">In the hometown papers</h2>
+    <p class="intro">Two clippings the family kept, from papers in and around Lebanon, Tennessee.</p>
+
+    <article class="clip" id="bronze-star" aria-labelledby="bs-h">
+      <figure class="photo clip__img">
+        <img src={url('images/clippings/1944-bronze-star-volturno.jpg')} alt="Newspaper clipping headlined Lt. Joseph E. Martin Decorated For Action on Volturno River, with a small photo of him" loading="lazy" />
+        <figcaption>JUNE 1944 · NEWSPAPER NAME NOT SHOWN</figcaption>
+      </figure>
+      <div class="clip__text">
+        <h3 id="bs-h">Lt. Joseph E. Martin Decorated For Action on Volturno River</h3>
+        <p>LEBANON, Tenn., June 8. First Lt. Joseph E. Martin of Lebanon has been awarded the Bronze Star for meritorious achievement in combat during a crossing of the Volturno River in Italy last November. The award was made May 10.</p>
+        <p>Lieutenant Martin, who is with a rifle company of the Third "Marne" Division, has more recently been on the Anzio beachhead where he was wounded in action for the second time.</p>
+        <p>Assigned to reconnoiter the Volturno River area, Martin took four men and led them to a crossing point. Just before midnight an enemy machine gun nest with supporting riflemen opened up on his patrol with intense fire 30 yards away.</p>
+        <p>Despite the hail of bullets which wounded two of his men and barely missed him, he continued to lead his depleted force across 30 yards of the bullet-swept water. He found the beaches on the opposite shore to be suitable for a heavy landing force.</p>
+        <p>"The courageous leadership of Lieutenant Martin," the citation said, "and his disregard for personal safety, enabled a dangerous and difficult mission to be completed, thereby giving his battalion a convenient crossing point for the successful assault of the river the following night."</p>
+        <p class="clip__note">The crossing was in October 1943, not November. Joe tells the same patrol in the memoir: <a href={url('memoir/chapter-2/#p-33')}>chapter 2, page 33</a>.</p>
+      </div>
+    </article>
+
+    <article class="clip" id="silver-star" aria-labelledby="ss-h">
+      <figure class="photo clip__img">
+        <img src={url('images/clippings/1945-silver-star-rodenbach.jpg')} alt="Newspaper clipping headlined Captain Joe Martin Wins Silver Star With Third Division" loading="lazy" />
+        <figcaption>MID-1945 · NEWSPAPER NAME NOT SHOWN</figcaption>
+      </figure>
+      <div class="clip__text">
+        <h3 id="ss-h">Captain Joe Martin Wins Silver Star With Third Division</h3>
+        <p>Captain Joseph E. Martin, 24, son of Mr. and Mrs. Edgar Martin and husband of Mrs. Carolyn Martin of Atlanta, Georgia, has been awarded the Silver Star for gallantry in action while fighting with the Third Infantry Division in Germany. This medal, third highest presented by the army, is worn by only four other Wilson countians.</p>
+        <p>When a force of approximately 40 Germans, reinforced with about nine machine guns, threatened the rear of his battalion, Captain Martin, headquarters company commandant, organized and led 25 of his men in a counterattack. Despite intense small arms fire that missed him by a foot, Captain Martin led his group aggressively against the larger enemy force. To augment his greatly inferior firepower, he enlisted the aid and directed the fire of a tank and two jeeps mounting .50 calibre machine guns. By his bold leadership he gained fire superiority, enabling him to inflict heavy casualties on the enemy, capture 20 of them plus five machine guns, and drive the rest off.</p>
+        <p>Captain Martin has been overseas since early in 1943, and has fought in North Africa, Sicily, Italy (at Salerno and Anzio), Southern France, Alsace, Southern Germany, and Austria. He has previously been awarded the Bronze Star and the Purple Heart with one Oak Leaf Cluster. Martin is a graduate of Castle Heights Military Academy and attended Davidson College.</p>
+        <p class="clip__note">Joe's own, more modest version of the fight is in <a href={url('memoir/chapter-3/#p-52')}>chapter 3, page 52</a>. The fight was on Easter Monday, 2 April 1945.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap block" aria-labelledby="ranks-h">
+    <h2 id="ranks-h" class="section-title">Rank and post</h2>
+    <ol class="ranks" role="list">
+      {ranks.map((r) => (
+        <li>
+          <span class="typed ranks__date">{r.date}</span>
+          <span class="typed ranks__rank">{r.rank.toUpperCase()}</span>
+          <span class="ranks__role">{r.role}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap block" aria-labelledby="camp-h">
+    <h2 id="camp-h" class="section-title">Campaign stars</h2>
+    <p class="intro">
+      Every soldier who served in Europe or North Africa received the European-African-Middle Eastern Campaign Medal. Small
+      metal devices on its ribbon record which campaigns he took part in. A bronze star stands for one campaign, and a
+      silver star stands for five. A single bronze arrowhead means he made at least one assault landing against an enemy
+      beach. Only one arrowhead is worn, however many landings a soldier made.
+    </p>
+    <div class="table-wrap">
+      <table class="camps">
+        <thead>
+          <tr><th scope="col">Campaign</th><th scope="col">Official dates</th><th scope="col">Joe</th><th scope="col">Assault landing</th></tr>
+        </thead>
+        <tbody>
+          {campaigns.map((c) => (
+            <tr class:list={{ 'is-out': !c.joe }}>
+              <th scope="row">{c.name}</th>
+              <td class="typed">{c.dates}</td>
+              <td>{c.note}</td>
+              <td>{c.landing}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="intro">
+      Nine campaigns add up to one silver star and four bronze stars, plus the arrowhead for his landings at Sicily, Anzio
+      and southern France. The 3rd Division came ashore at Salerno ten days after the first landings, so that landing does
+      not count as an assault. Joe called the Tunisia credit "a free battle star for our ETO medal," because the division
+      reached Tunisia on the day the fighting ended there.
+    </p>
+    <p class="intro small">
+      The devices on the medal in the shadow box are dark with age and hard to count in a photo through glass. A close-up
+      taken out of the frame would confirm them.
+    </p>
+  </section>
+
+  <section class="wrap block" aria-labelledby="units-h">
+    <h2 id="units-h" class="section-title">Unit honors</h2>
+    <ul class="plain" role="list">
+      <li><strong>Distinguished Unit Citation, Company F, 7th Infantry,</strong> for holding a hill near Ferdrupt on the Moselle, 25–30 September 1944, under Captain Robert D. Marsh.</li>
+      <li><strong>Distinguished Unit Citation, 3rd Infantry Division,</strong> for the Colmar Pocket, January–February 1945.</li>
+      <li>
+        <strong>The French Fourragère,</strong> a braided cord in the green and red of the French Croix de Guerre, awarded by
+        the French government to the division's men after the Colmar Pocket. France gave it to units it had decorated more
+        than once, and men who served in the cited fighting wore it for life. It is the braided cord on his left shoulder in
+        the portrait above.
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap block" aria-labelledby="diff-h">
+    <h2 id="diff-h" class="section-title">Where the record adds to the book</h2>
+    <p class="intro">
+      Joe wrote from memory nearly sixty years after the war. The 3rd Division's official history (Taggart, 1947) agrees
+      with him almost everywhere. It adds or corrects these points.
+    </p>
+    <dl class="diffs">
+      <div id="f-company">
+        <dt class="typed">F COMPANY AT THE MOSELLE</dt>
+        <dd>
+          The book's editor wrote that F Company, "commanded by Captain Joe Martin," won a unit citation on the Moselle. The
+          citation itself names Captain Robert D. Marsh. Joe's own account, his Silver Star orders, and the 1945 clipping all
+          place him in command of Headquarters Company by then, which is what he says himself.
+        </dd>
+      </div>
+      <div>
+        <dt class="typed">THE RODENBACH FIGHT</dt>
+        <dd>Joe dates it to "Easter Monday, which was also April Fool's Day." Easter Sunday was 1 April 1945, so the fight was on Monday, 2 April.</dd>
+      </div>
+      <div>
+        <dt class="typed">ANZIO DATES</dt>
+        <dd>The division history dates the big German attack from 29 February 1944 (Joe has the 28th) and the relief to 22–28 March (Joe has the 21st). The 67 days on the line match.</dd>
+      </div>
+      <div>
+        <dt class="typed">BERCHTESGADEN</dt>
+        <dd>Joe writes that "we who were there know the truth" about who got there first. The Army's official history agrees with him: the 7th Infantry reached Berchtesgaden about 4 p.m. on 4 May 1945, ahead of the French and the 101st Airborne.</dd>
+      </div>
+    </dl>
+  </section>
+</Base>
+
+<style>
+  .muted {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .block {
+    padding-bottom: 64px;
+  }
+  .duo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 32px;
+    align-items: start;
+    padding-bottom: 64px;
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 3vw, 34px);
+    text-transform: uppercase;
+  }
+  .intro {
+    margin: 0 0 24px;
+    max-width: 720px;
+    color: var(--ink-soft);
+  }
+  .awards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  }
+  .award {
+    padding: 16px 20px 18px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .award p {
+    margin: 0 0 6px;
+  }
+  .award__name {
+    font-size: 19px;
+  }
+  .award__for {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .award__meta {
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .clip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+    padding: 28px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .clip__img {
+    flex: 1 1 260px;
+    max-width: 360px;
+  }
+  .clip__text {
+    flex: 999 1 420px;
+    min-width: 0;
+    max-width: 700px;
+  }
+  .clip__text h3 {
+    margin: 0 0 16px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .clip__text p {
+    margin: 0 0 12px;
+    font-size: 17px;
+  }
+  .clip__note {
+    padding: 10px 14px;
+    background: var(--card);
+    border-left: 3px solid var(--stamp);
+  }
+  .proud__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .proud__grid {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+  .proud__item {
+    padding: 22px 24px 18px;
+  }
+  .proud__item--first {
+    border: 2px solid var(--ink);
+  }
+  .proud__item p {
+    margin: 0 0 12px;
+    font-size: 17px;
+  }
+  .proud__kicker {
+    font-size: 14px;
+    color: var(--stamp);
+  }
+  .proud__name {
+    margin: 0 0 14px;
+    font-size: clamp(24px, 2.6vw, 30px);
+    text-transform: uppercase;
+  }
+  .proud__ribbon {
+    width: 132px;
+    height: 40px;
+    margin: 0 0 16px;
+    padding: 4px;
+    background: linear-gradient(135deg, #e2c46a, #a98428 50%, #e2c46a);
+  }
+  .proud__ribbon span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #1c2d6b;
+  }
+  .proud blockquote {
+    margin: 0 0 12px;
+    padding: 12px 16px;
+    background: var(--page);
+    border-left: 3px solid var(--blue);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .small {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 20px;
+    border-top: 2px solid var(--ink);
+  }
+  .camps {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+  .camps th,
+  .camps td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .camps thead th {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .camps tbody th {
+    font-weight: 600;
+  }
+  .camps td.typed {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .camps .is-out {
+    color: var(--muted);
+  }
+  .ranks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .ranks li {
+    display: grid;
+    grid-template-columns: 130px 180px minmax(0, 1fr);
+    gap: 4px 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (max-width: 640px) {
+    .ranks li {
+      grid-template-columns: 1fr;
+    }
+  }
+  .ranks__date {
+    color: var(--stamp);
+    font-size: 15px;
+  }
+  .ranks__rank {
+    font-size: 15px;
+  }
+  .plain {
+    margin: 0;
+    padding-left: 20px;
+    max-width: 760px;
+  }
+  .plain li {
+    margin-bottom: 10px;
+  }
+  .diffs {
+    margin: 0;
+    max-width: 760px;
+  }
+  .diffs div {
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .diffs dt {
+    font-size: 15px;
+    color: var(--stamp);
+    margin-bottom: 4px;
+  }
+  .diffs dd {
+    margin: 0;
+  }
+  #f-company {
+    scroll-margin-top: 24px;
+  }
+</style>

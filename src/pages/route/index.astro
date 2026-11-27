@@ -1,0 +1,400 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+import { stops, chapterSlug } from '../../lib/data';
+import { buildMap, MAP_W, MAP_H } from '../../lib/map';
+
+const map = buildMap(stops);
+const campaigns = [...new Set(stops.map((s) => s.campaign))];
+const readHref = (s: (typeof stops)[number]) =>
+  s.chapter && s.pages?.length ? url(`memoir/${chapterSlug(s.chapter)}/#p-${s.pages[0]}`) : null;
+
+const cardData = Object.fromEntries(
+  map.points.map((p) => [
+    p.id,
+    {
+      n: p.index + 1,
+      name: p.name,
+      place: p.place,
+      date: p.dateLabel,
+      campaign: p.campaign,
+      rank: p.rank,
+      role: p.role,
+      summary: p.summary,
+      quote: p.quote ?? null,
+      quotePage: p.quotePage ?? null,
+      read: readHref(p),
+      square: p.square,
+      record: p.source === 'record',
+    },
+  ]),
+);
+const first = map.points.find((p) => p.visible) ?? map.points[0];
+---
+
+<Base title="The Route" section="route" description="Every stop on Joe Martin's war, from the Casablanca docks in February 1943 to Hitler's mountain at Berchtesgaden in May 1945.">
+  <header class="wrap page-head">
+    <p class="kicker">FILE 02</p>
+    <h1>The Route</h1>
+    <p class="lede">
+      Each stop gives the date, Joe's rank and post at the time, and a link to the page where he tells it. Grey stops come
+      from the Army's records, for the seven months in France he did not write about.
+    </p>
+  </header>
+
+  {stops.length === 0 ? (
+    <p class="wrap">The route is being prepared.</p>
+  ) : (
+    <div class="wrap route">
+      <figure class="map card" aria-labelledby="map-cap">
+        <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-labelledby="map-title" class="map__svg">
+          <title id="map-title">Map of Joe Martin's route through North Africa, Sicily, Italy, France, Germany and Austria</title>
+          <rect width={MAP_W} height={MAP_H} class="sea" />
+          <path d={map.grid} class="grid" />
+          <path d={map.land} class="land" />
+          <path d={map.borders} class="border" />
+          {map.colLabels.map((c) => <text x={c.x} y="14" class="gridlabel" text-anchor="middle">{c.label}</text>)}
+          {map.rowLabels.map((r) => <text x="8" y={r.y} class="gridlabel" dominant-baseline="middle">{r.label}</text>)}
+          {map.legs.map((l) => (
+            <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} class:list={['leg', { 'leg--sea': l.sea, 'leg--record': l.record }]} />
+          ))}
+          {map.points.filter((p) => p.visible || p.edge).map((p) => (
+            <a href={`#${p.id}`} class:list={['stop', { 'stop--edge': p.edge }]} data-stop={p.id} aria-label={`${p.index + 1}. ${p.name}, ${p.dateLabel}${p.edge ? ', off the map' : ''}`}>
+              <circle cx={p.x} cy={p.y} r="15" class="stop__hit" />
+              <circle cx={p.x} cy={p.y} r={p.edge ? 7 : 5.5} class:list={['stop__dot', { 'stop__dot--record': p.source === 'record', 'stop__dot--edge': p.edge }]} />
+              {p.edge && (
+                <text x={p.x + 13} y={p.y} class="edgelabel" dominant-baseline="middle">{p.name.split(' and ')[0]} ←</text>
+              )}
+            </a>
+          ))}
+        </svg>
+        <figcaption id="map-cap" class="map__legend typed">
+          <span><svg width="34" height="8" aria-hidden="true"><line x1="0" y1="4" x2="34" y2="4" class="leg" /></svg> Overland</span>
+          <span><svg width="34" height="8" aria-hidden="true"><line x1="0" y1="4" x2="34" y2="4" class="leg leg--sea" /></svg> By sea</span>
+          <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" class="stop__dot stop__dot--record" /></svg> Months Joe did not write about, from the official record</span>
+          <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" class="stop__dot stop__dot--edge" /></svg> Beyond the map edge</span>
+          <span>Schematic. Coastlines and today's borders from Natural Earth.</span>
+        </figcaption>
+      </figure>
+
+      <aside class="stopcard card" aria-live="polite" data-stopcard>
+        <div class="stopcard__top">
+          <p class="typed stopcard__n" data-f="n">STOP {first.index + 1} · GRID {first.square}</p>
+          <div class="stopcard__arrows">
+            <button type="button" class="button" data-step="-1" aria-label="Previous stop">←</button>
+            <button type="button" class="button" data-step="1" aria-label="Next stop">→</button>
+          </div>
+        </div>
+        <h2 class="stopcard__name" data-f="name">{first.name}</h2>
+        <p class="typed stopcard__date" data-f="date">{first.dateLabel} · {first.place}</p>
+        <p class="stopcard__rank"><span class="label">Rank · Role</span><br /><span class="typed" data-f="rank">{first.rank}, {first.role}</span></p>
+        <p class="stopcard__summary" data-f="summary">{first.summary}</p>
+        <blockquote class="stopcard__quote" data-f="quote" hidden={!first.quote}>{first.quote ? `“${first.quote}”` : ''}</blockquote>
+        <p class="stopcard__record typed" data-f="record" hidden={first.source !== 'record'}>From the official record. Joe did not write about these months.</p>
+        <a class="button button--solid" data-f="read" href={readHref(first) ?? url('memoir/')} hidden={!readHref(first)}>READ THIS PART</a>
+      </aside>
+    </div>
+  )}
+
+  {stops.length > 0 && (
+    <section class="wrap list" aria-labelledby="list-h">
+      <h2 id="list-h" class="section-title">All stops</h2>
+      {campaigns.map((c) => (
+        <section class="camp">
+          <h3 class="stencil camp__title">{c}</h3>
+          <ol class="camp__list" role="list">
+            {map.points.filter((p) => p.campaign === c).map((p) => (
+              <li id={`list-${p.id}`} class="camp__item">
+                <a href={`#${p.id}`} data-stop={p.id} class="camp__link">
+                  <span class="typed camp__n">{String(p.index + 1).padStart(2, '0')}</span>
+                  <span class="camp__name">{p.name}</span>
+                  <span class="typed camp__date">{p.dateLabel}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </section>
+  )}
+
+  <script is:inline type="application/json" id="stop-data" set:html={JSON.stringify(cardData)} />
+</Base>
+
+<script>
+  const data = JSON.parse(document.getElementById('stop-data')?.textContent || '{}');
+  const ids = Object.keys(data);
+  const card = document.querySelector<HTMLElement>('[data-stopcard]');
+
+  function select(id: string, scroll = false) {
+    const s = data[id];
+    if (!s || !card) return;
+    const f = (k: string) => card.querySelector<HTMLElement>(`[data-f="${k}"]`)!;
+    f('n').textContent = `STOP ${s.n}${s.square ? ` · GRID ${s.square}` : ''}`;
+    f('name').textContent = s.name;
+    f('date').textContent = `${s.date} · ${s.place}`;
+    f('rank').textContent = `${s.rank}, ${s.role}`;
+    f('summary').textContent = s.summary;
+    f('quote').textContent = s.quote ? `“${s.quote}”` : '';
+    f('quote').hidden = !s.quote;
+    f('record').hidden = !s.record;
+    const read = f('read') as HTMLAnchorElement;
+    if (s.read) read.href = s.read;
+    read.hidden = !s.read;
+    document.querySelectorAll('[data-stop]').forEach((el) => {
+      el.classList.toggle('is-current', (el as HTMLElement).dataset.stop === id);
+      if ((el as HTMLElement).dataset.stop === id) el.setAttribute('aria-current', 'true');
+      else el.removeAttribute('aria-current');
+    });
+    card.dataset.current = id;
+    if (scroll) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-stop]').forEach((el) =>
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = el.dataset.stop!;
+      history.replaceState(null, '', `#${id}`);
+      select(id, el.classList.contains('camp__link'));
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const cur = ids.indexOf(card?.dataset.current ?? ids[0]);
+      const next = ids[(cur + Number(b.dataset.step) + ids.length) % ids.length];
+      history.replaceState(null, '', `#${next}`);
+      select(next);
+    }),
+  );
+  // Left and right arrow keys step through the stops, unless focus is in a field.
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if ((e.target as HTMLElement).closest('input, textarea, select')) return;
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    document.querySelector<HTMLButtonElement>(`[data-step="${step}"]`)?.click();
+  });
+
+  const start = location.hash.slice(1);
+  select(data[start] ? start : (card?.dataset.current ?? ids.find((i) => data[i].square) ?? ids[0]));
+</script>
+
+<style>
+  .route {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  @media (min-width: 1000px) {
+    .route {
+      grid-template-columns: minmax(0, 1fr) 360px;
+    }
+  }
+  .map {
+    margin: 0;
+    padding: 10px;
+  }
+  .map__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .sea {
+    fill: #dfe1d6;
+  }
+  .grid {
+    fill: none;
+    stroke: rgba(42, 37, 25, 0.12);
+    stroke-width: 0.8;
+  }
+  .land {
+    fill: var(--page);
+    stroke: var(--ink-soft);
+    stroke-width: 0.9;
+  }
+  .border {
+    fill: none;
+    stroke: var(--rule-strong);
+    stroke-width: 0.6;
+    stroke-dasharray: 3 3;
+  }
+  .gridlabel {
+    font-family: var(--font-type);
+    font-size: 13px;
+    fill: var(--muted);
+  }
+  .leg {
+    stroke: var(--olive);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+  .leg--sea {
+    stroke: var(--blue);
+    stroke-width: 2;
+    stroke-dasharray: 7 6;
+  }
+  .leg--record {
+    stroke: var(--rule-strong);
+    stroke-dasharray: 2 5;
+  }
+  .stop__hit {
+    fill: transparent;
+  }
+  .stop__dot {
+    fill: var(--card);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  .stop__dot--record {
+    fill: var(--paper);
+    stroke: var(--rule-strong);
+  }
+  .stop__dot--edge {
+    stroke-dasharray: 3 2;
+  }
+  .edgelabel {
+    font-family: var(--font-type);
+    font-size: 15px;
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: #dfe1d6;
+    stroke-width: 4px;
+  }
+  .stop:hover .stop__dot,
+  .stop:focus-visible .stop__dot {
+    fill: var(--highlight);
+  }
+  .stop.is-current .stop__dot {
+    fill: var(--stamp);
+    stroke: var(--ink);
+    r: 8;
+  }
+  .stop:focus-visible {
+    outline: none;
+  }
+  .stop:focus-visible .stop__hit {
+    stroke: var(--blue);
+    stroke-width: 3;
+  }
+  .map__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    padding: 10px 6px 4px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .map__legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stopcard {
+    position: sticky;
+    top: 16px;
+    padding: 18px 20px 20px;
+  }
+  .stopcard p {
+    margin: 0 0 10px;
+  }
+  .stopcard__n {
+    font-size: 14px;
+    color: var(--stamp);
+  }
+  .stopcard__name {
+    margin: 0 0 8px;
+    font-size: 28px;
+    text-transform: uppercase;
+  }
+  .stopcard__date,
+  .stopcard__rank {
+    font-size: 15px;
+  }
+  .stopcard__summary {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .stopcard__quote {
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    background-color: var(--page);
+    border-left: 3px solid var(--olive);
+    font-style: italic;
+    font-size: 17px;
+  }
+  .stopcard__record {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  /* The arrows sit in the card's top row, above anything whose height
+     changes, so they stay put while a reader clicks through stops. */
+  .stopcard__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .stopcard__top .stopcard__n {
+    margin: 0;
+  }
+  .stopcard__arrows {
+    display: flex;
+    gap: 6px;
+    flex: none;
+  }
+  .stopcard__arrows .button {
+    min-width: 48px;
+    padding: 0 12px;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .stopcard [data-f='read'] {
+    margin-top: 6px;
+  }
+  .stopcard [data-f='read'][hidden] {
+    display: none;
+  }
+
+  .section-title {
+    margin: 56px 0 8px;
+    font-size: clamp(26px, 3vw, 34px);
+    text-transform: uppercase;
+  }
+  .camp__title {
+    margin: 28px 0 8px;
+    font-size: 18px;
+    color: var(--stamp);
+  }
+  .camp__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 0 24px;
+  }
+  .camp__item {
+    border-bottom: 1px solid var(--rule);
+  }
+  .camp__link {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: baseline;
+    min-height: 44px;
+    padding: 8px 2px;
+    text-decoration: none;
+  }
+  .camp__link.is-current {
+    background: var(--highlight);
+  }
+  .camp__n,
+  .camp__date {
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>
