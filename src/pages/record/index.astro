@@ -262,6 +262,53 @@ const ranks = [
     </ul>
   </section>
 
+  <section class="wrap block" id="pistol" aria-labelledby="pistol-h">
+    <h2 id="pistol-h" class="section-title">His .45</h2>
+    <div class="pistol">
+      <div class="prose pistol__text">
+        <p>
+          Officers carried the Colt .45 automatic, the Army's M1911A1. Joe had first qualified "expert" with the Model 1911
+          at ROTC camp in 1938 (<a href={url('memoir/chapter-1/#p-8')}>ch. 1, p. 8</a>). His own pistol came home with him
+          and is still in the family.
+        </p>
+        <p>
+          GIs often swapped a pistol's grips for clear plastic cut from a wrecked aircraft, with a photograph set behind
+          it. They called these sweetheart grips. Joe's hold two photographs of Carolyn.
+        </p>
+        <h3>A family story</h3>
+        <p>
+          Family tradition says Joe's sergeant made the grips from the windscreen of a Messerschmitt. In April 1945, near
+          Eschenau, the antiaircraft half-tracks attached to his battalion shot one down. Joe wrote that “the parachute, his
+          helmet and goggles, his Luger, and even the plexiglass from his windscreen were fair game”
+          (<a href={url('memoir/chapter-3/#p-54')}>ch. 3, p. 54</a>). He took the pilot's seat cushion for his jeep. He
+          does not say who took the plexiglass.
+        </p>
+        <p>
+          The family also remembers that after the war the pistol was fired once more, to put down a horse that had been
+          hit by a jeep.
+        </p>
+      </div>
+      <div class="pistol__photos">
+        <figure class="photo pistol__main">
+          <img src={url('images/pistol/colt-1911-right-side.jpg')} width="1000" height="1778" loading="lazy" alt="Joe Martin's Colt M1911A1 pistol, right side, with a clear grip holding a portrait of Carolyn" />
+          <figcaption>The Army's standard pistol from 1911 to 1985.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src={url('images/pistol/colt-1911-grip-carolyn-portrait.jpg')} width="1000" height="1778" loading="lazy" alt="Close-up of the right grip: a portrait of Carolyn, smiling, in a dark jacket with a white collar" />
+          <figcaption>Right grip.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src={url('images/pistol/colt-1911-grip-carolyn-full-length.jpg')} width="1000" height="1778" loading="lazy" alt="Close-up of the left grip: Carolyn standing in a long coat, holding a purse and gloves" />
+          <figcaption>Left grip. Serial number blurred.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src={url('images/pistol/colt-1911-left-side.jpg')} width="1000" height="1778" loading="lazy" alt="The pistol's left side, marked M1911A1 U.S. Army and United States Property, with the full-length photo of Carolyn in the grip" />
+          <figcaption>Left side, marked "M1911A1 U.S. ARMY." Serial number blurred.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap block" aria-labelledby="diff-h">
     <h2 id="diff-h" class="section-title">Where the record adds to the book</h2>
     <p class="intro">
@@ -428,6 +475,43 @@ const ranks = [
     border-left: 3px solid var(--blue);
     font-size: 16px;
     line-height: 1.6;
+  }
+  .pistol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .pistol__text {
+    flex: 1 1 100%;
+    max-width: 760px;
+    min-width: 0;
+  }
+  .pistol__text p {
+    margin: 0 0 1em;
+  }
+  .pistol__text h3 {
+    margin: 1.4em 0 0.5em;
+    font-size: 20px;
+    text-transform: uppercase;
+  }
+  /* Four tall phone photos in a row of equal-width cells. */
+  .pistol__photos {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pistol__photos .photo img {
+    padding: 4px;
+  }
+  .pistol__photos figcaption {
+    font-size: 12px;
+  }
+  @media (max-width: 560px) {
+    .pistol__photos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .small {
     font-size: 15px;
