@@ -267,6 +267,17 @@ const chapters = [
       grid-template-columns: 200px minmax(0, 720px) 290px;
       justify-content: center;
     }
+    /* Fixed columns, so a page without the location report (the preface)
+       keeps its text in the middle. */
+    .loc {
+      grid-column: 1;
+    }
+    .page {
+      grid-column: 2;
+    }
+    .term-card {
+      grid-column: 3;
+    }
   }
 
   /* Location report: a slim bar on phones, a sticky slip on wide screens. */
