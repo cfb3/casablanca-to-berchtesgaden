@@ -43,6 +43,7 @@ const cardData = Object.fromEntries(
       quote: p.quote ?? null,
       quotePage: p.quotePage ?? null,
       read: readHref(p),
+      pages: p.pages ?? [],
       square: p.square,
       record: p.source === 'record',
     },
@@ -170,53 +171,55 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
           </defs>
         </svg>
         <span class="panel__plate" aria-hidden="true">ROUTE MAP<br />FEB 1943<br />JUN 1945</span>
-      <button type="button" class="ctl ctl--toggle" data-view-toggle data-up="true" aria-label="View: map. Press for the list of stops">
+      <button type="button" class="ctl ctl--selector" data-view-sel aria-label="View: map. Turn for the list of stops">
         <svg viewBox="0 0 80 86" width="80" height="86" aria-hidden="true">
-          <!-- A pilot lamp beside each position; the one by the current view is lit. -->
-          <g class="lamp lamp--map">
-            <circle cx="22.5" cy="9.2" r="5" fill="#0b0a06" opacity="0.35" />
-            <circle cx="22" cy="8.6" r="4.9" fill="url(#hw-bushing)" />
-            <circle cx="22" cy="8.6" r="3.9" fill="#2a2620" />
-            <circle cx="22" cy="8.6" r="3.3" class="lamp__jewel" />
-            <ellipse cx="20.9" cy="7.5" rx="1.2" ry="0.8" fill="#ffffff" opacity="0.45" />
+          <!-- Three detents, engraved as ticks: the lamps on the next plate name them. -->
+          <path d="M20.5 34.9 L16.0 31.8" class="ctl__tick" />
+          <path d="M40.0 24.5 L40.0 19.0" class="ctl__tick" />
+          <path d="M59.5 34.9 L64.0 31.8" class="ctl__tick" />
+          <!-- A fluted bakelite knob with a skirt, an inlaid white pointer line, and a
+               gloss highlight that stays put while the knob turns. -->
+          <circle cx="40" cy="48" r="21" fill="url(#hw-skirt)" filter="url(#hw-shadow)" />
+          <g class="selector__knob" data-view-knob>
+            <circle cx="40" cy="48" r="17" fill="url(#hw-bakelite)" />
+            <circle cx="40" cy="48" r="16.3" fill="none" stroke="#000" stroke-width="2.2" stroke-dasharray="1.6 2.67" opacity="0.55" />
+            <circle cx="40" cy="48" r="16.3" fill="none" stroke="#6a6158" stroke-width="0.6" stroke-dasharray="0.6 3.67" stroke-dashoffset="-1.2" opacity="0.7" />
+            <circle cx="40" cy="48" r="11" fill="url(#hw-bakelite)" />
+            <path d="M40 33 L40 48" stroke="#efe9d6" stroke-width="2.4" stroke-linecap="round" />
           </g>
-          <g class="lamp lamp--list">
-            <circle cx="22.5" cy="78.19999999999999" r="5" fill="#0b0a06" opacity="0.35" />
-            <circle cx="22" cy="77.6" r="4.9" fill="url(#hw-bushing)" />
-            <circle cx="22" cy="77.6" r="3.9" fill="#2a2620" />
-            <circle cx="22" cy="77.6" r="3.3" class="lamp__jewel" />
-            <ellipse cx="20.9" cy="76.5" rx="1.2" ry="0.8" fill="#ffffff" opacity="0.45" />
-          </g>
-          <text x="46" y="13" class="ctl__mark ctl__on" filter="url(#hw-engrave)" text-anchor="middle">MAP</text>
-          <text x="46" y="82" class="ctl__mark ctl__off" filter="url(#hw-engrave)" text-anchor="middle">LIST</text>
-          <!-- Hex nut on a threaded bushing, lit from the upper left and seen from the
-               same slight angle as the plates: the nut's flats and the bushing's
-               side show below and to the right of their faces. -->
-          <g filter="url(#hw-shadow)">
-            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(2.4 3)" fill="#2c2d28" />
-            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(1.6 2)" fill="#3a3b35" />
-            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(0.8 1)" fill="#4a4c45" />
-            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" fill="url(#hw-steel-dark)" />
-            <polygon points="40,32.5 50.3,38.7 50.3,51.3 40,57.5 29.7,51.3 29.7,38.7" fill="url(#hw-steel)" />
-            <path d="M40 32.5 L50.3 38.7 L40 45 Z" fill="#ffffff" opacity="0.18" />
-            <path d="M29.7 51.3 L40 57.5 L40 45 Z" fill="#000000" opacity="0.16" />
-          </g>
-          <circle cx="42" cy="47.5" r="7.2" fill="#2c2d28" />
-          <circle cx="41.3" cy="46.6" r="7.2" fill="#4a4c45" />
-          <circle cx="40.6" cy="45.8" r="7.2" fill="#6b6d66" />
-          <circle cx="40" cy="45" r="7.2" fill="url(#hw-bushing)" />
-          <circle cx="40" cy="45" r="5.6" fill="none" stroke="#5d6058" stroke-width="0.5" opacity="0.8" />
-          <circle cx="40" cy="45" r="4.3" fill="none" stroke="#5d6058" stroke-width="0.5" opacity="0.7" />
-          <!-- The bat handle: a chrome lever that tapers from the pivot to a rounded tip. -->
-          <g class="ctl__lever">
-            <ellipse cx="41.5" cy="33" rx="4.2" ry="12" fill="#0b0a06" opacity="0.28" />
-            <path d="M38.2 45 L36.3 24.5 Q36.2 19.5 40 19.2 Q43.8 19.5 43.7 24.5 L41.8 45 Z" fill="url(#hw-chrome)" />
-            <ellipse cx="40" cy="21.6" rx="2.6" ry="1.6" fill="#ffffff" opacity="0.55" />
-            <circle cx="40" cy="45" r="2.6" fill="url(#hw-bushing)" />
-          </g>
+          <ellipse cx="34" cy="40" rx="7" ry="4.5" fill="url(#hw-gloss)" transform="rotate(-30 34 40)" pointer-events="none" />
         </svg>
         <span class="ctl__label">VIEW</span>
       </button>
+      <div class="ctl ctl--lamps" aria-hidden="true">
+        <svg viewBox="0 8 80 68" width="80" height="68">
+          <!-- One lamp for each view; the lit one is what the console is showing. -->
+          <g class="lamp lamp--itinerary">
+            <circle cx="17.6" cy="17.7" r="6.2" fill="#0b0a06" opacity="0.35" />
+            <circle cx="17" cy="17" r="6" fill="url(#hw-bushing)" />
+            <circle cx="17" cy="17" r="4.8" fill="#2a2620" />
+            <circle cx="17" cy="17" r="4.1" class="lamp__jewel" />
+            <ellipse cx="15.6" cy="15.6" rx="1.5" ry="1" fill="#ffffff" opacity="0.45" />
+          </g>
+          <text x="31" y="21.5" class="ctl__mark lamps__word" filter="url(#hw-engrave)">LIST</text>
+          <g class="lamp lamp--map">
+            <circle cx="17.6" cy="42.7" r="6.2" fill="#0b0a06" opacity="0.35" />
+            <circle cx="17" cy="42" r="6" fill="url(#hw-bushing)" />
+            <circle cx="17" cy="42" r="4.8" fill="#2a2620" />
+            <circle cx="17" cy="42" r="4.1" class="lamp__jewel" />
+            <ellipse cx="15.6" cy="40.6" rx="1.5" ry="1" fill="#ffffff" opacity="0.45" />
+          </g>
+          <text x="31" y="46.5" class="ctl__mark lamps__word" filter="url(#hw-engrave)">MAP</text>
+          <g class="lamp lamp--reader">
+            <circle cx="17.6" cy="67.7" r="6.2" fill="#0b0a06" opacity="0.35" />
+            <circle cx="17" cy="67" r="6" fill="url(#hw-bushing)" />
+            <circle cx="17" cy="67" r="4.8" fill="#2a2620" />
+            <circle cx="17" cy="67" r="4.1" class="lamp__jewel" />
+            <ellipse cx="15.6" cy="65.6" rx="1.5" ry="1" fill="#ffffff" opacity="0.45" />
+          </g>
+          <text x="31" y="71.5" class="ctl__mark lamps__word" filter="url(#hw-engrave)">TEXT</text>
+        </svg>
+      </div>
         {/* Spare plates, blank, filling the empty slots in the bar. The script shows as
             many as fit. */}
         {Array.from({ length: 8 }, () => <span class="panel__plate panel__plate--blank" data-blank aria-hidden="true" hidden></span>)}
@@ -287,6 +290,38 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
         </svg>
         <span class="ctl__label">GLASS</span>
       </button>
+        {/* PAGE takes the GLASS slot while the memoir is showing. */}
+        <div class="ctl ctl--nav ctl--page" role="group" aria-label="Turn the pages of the memoir" data-page-plate hidden>
+          <span class="counter" aria-hidden="true"><span class="counter__window" data-page-counter><span class="wheel"><span class="wheel__drum" style="--a: 0deg"><span class="wheel__face" style="--f: 0deg">0</span><span class="wheel__face" style="--f: -36deg">1</span><span class="wheel__face" style="--f: -72deg">2</span><span class="wheel__face" style="--f: -108deg">3</span><span class="wheel__face" style="--f: -144deg">4</span><span class="wheel__face" style="--f: -180deg">5</span><span class="wheel__face" style="--f: -216deg">6</span><span class="wheel__face" style="--f: -252deg">7</span><span class="wheel__face" style="--f: -288deg">8</span><span class="wheel__face" style="--f: -324deg">9</span></span></span><span class="wheel"><span class="wheel__drum" style="--a: 0deg"><span class="wheel__face" style="--f: 0deg">0</span><span class="wheel__face" style="--f: -36deg">1</span><span class="wheel__face" style="--f: -72deg">2</span><span class="wheel__face" style="--f: -108deg">3</span><span class="wheel__face" style="--f: -144deg">4</span><span class="wheel__face" style="--f: -180deg">5</span><span class="wheel__face" style="--f: -216deg">6</span><span class="wheel__face" style="--f: -252deg">7</span><span class="wheel__face" style="--f: -288deg">8</span><span class="wheel__face" style="--f: -324deg">9</span></span></span></span><span class="counter__of">PAGE</span></span>
+          <span class="pushbtns">
+            <button type="button" class="pushbtn" data-turn="-1" aria-label="Turn back a page">
+              <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+                <circle cx="21" cy="21.5" r="17" fill="#0b0a06" opacity="0.35" />
+                <circle cx="20" cy="20" r="17" fill="url(#hw-steel)" />
+                <circle cx="20" cy="20" r="17" fill="none" stroke="#3a3b35" stroke-width="2" stroke-dasharray="1 1.4" opacity="0.6" />
+                <circle cx="20" cy="20" r="12.5" fill="#0e0c0a" />
+                <circle cx="20" cy="20" r="11.5" fill="url(#hw-bakelite)" />
+                <circle cx="20" cy="20" r="7.5" fill="none" stroke="#000" stroke-width="1" opacity="0.5" />
+                <circle cx="20" cy="20.6" r="7.5" fill="none" stroke="#6a6158" stroke-width="0.6" opacity="0.5" />
+                <ellipse cx="16" cy="15" rx="5" ry="3" fill="url(#hw-gloss)" transform="rotate(-30 16 15)" />
+              </svg>
+              <span class="pushbtn__label">BACK</span>
+            </button>
+            <button type="button" class="pushbtn" data-turn="1" aria-label="Turn forward a page">
+              <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+                <circle cx="21" cy="21.5" r="17" fill="#0b0a06" opacity="0.35" />
+                <circle cx="20" cy="20" r="17" fill="url(#hw-steel)" />
+                <circle cx="20" cy="20" r="17" fill="none" stroke="#3a3b35" stroke-width="2" stroke-dasharray="1 1.4" opacity="0.6" />
+                <circle cx="20" cy="20" r="12.5" fill="#0e0c0a" />
+                <circle cx="20" cy="20" r="11.5" fill="url(#hw-bakelite)" />
+                <circle cx="20" cy="20" r="7.5" fill="none" stroke="#000" stroke-width="1" opacity="0.5" />
+                <circle cx="20" cy="20.6" r="7.5" fill="none" stroke="#6a6158" stroke-width="0.6" opacity="0.5" />
+                <ellipse cx="16" cy="15" rx="5" ry="3" fill="url(#hw-gloss)" transform="rotate(-30 16 15)" />
+              </svg>
+              <span class="pushbtn__label">FWD</span>
+            </button>
+          </span>
+        </div>
       <button type="button" class="ctl ctl--selector" data-selector aria-label="Magnification, step 1 of 3">
         <svg viewBox="0 0 80 86" width="80" height="86" aria-hidden="true">
           <text x="13" y="30" class="ctl__mark" data-mark="0" filter="url(#hw-engrave)" text-anchor="middle">I</text>
@@ -349,6 +384,31 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     <div class="route">
       <div class="stage" data-stage>
       <div class="strip" data-strip>
+    <section class="list tacked" aria-labelledby="list-h" data-pane="itinerary" inert>
+      <div class="list__scroll" tabindex="0" data-list-scroll>
+      <header class="itin__head">
+        <h2 id="list-h" class="itin__title">Itinerary</h2>
+        <p class="typed itin__meta">2nd Bn, 7th Infantry Regiment, 3rd Infantry Division<br />Feb 1943 – Jun 1945 · {map.points.length} stops</p>
+      </header>
+      {campaigns.map((c) => (
+        <section class="camp">
+          <h3 class="camp__title"><span class="camp__stamp">{c}</span> <span class="typed camp__dates">{campaignDates[c]}</span></h3>
+          <ol class="camp__list" role="list">
+            {map.points.filter((p) => p.campaign === c).map((p) => (
+              <li id={`list-${p.id}`} class="camp__item" data-list-stop={p.id}>
+                <a href={`#${p.id}`} data-stop={p.id} class="camp__link">
+                  <span class="typed camp__n">{String(p.index + 1).padStart(2, '0')}</span>
+                  <span class="typed camp__name">{p.name}</span>
+                  <span class="camp__leader" aria-hidden="true"></span>
+                  <span class="typed camp__date">{p.dateLabel}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+      </div>
+    </section>
       <figure class="map card tacked" data-pane="map" aria-labelledby="map-cap">
         <div class="sheet__title typed" aria-hidden="true"><span>North Africa · Sicily · Italy · France · Germany · Austria</span><span>1943–1945</span></div>
         <div class="sheet__body">
@@ -447,29 +507,11 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
           <span>Schematic. Coastlines and today's borders from Natural Earth.</span>
         </figcaption>
       </figure>
-    <section class="list tacked" aria-labelledby="list-h" data-pane="itinerary" inert>
-      <div class="list__scroll" tabindex="0" data-list-scroll>
-      <header class="itin__head">
-        <h2 id="list-h" class="itin__title">Itinerary</h2>
-        <p class="typed itin__meta">2nd Bn, 7th Infantry Regiment, 3rd Infantry Division<br />Feb 1943 – Jun 1945 · {map.points.length} stops</p>
-      </header>
-      {campaigns.map((c) => (
-        <section class="camp">
-          <h3 class="camp__title"><span class="camp__stamp">{c}</span> <span class="typed camp__dates">{campaignDates[c]}</span></h3>
-          <ol class="camp__list" role="list">
-            {map.points.filter((p) => p.campaign === c).map((p) => (
-              <li id={`list-${p.id}`} class="camp__item" data-list-stop={p.id}>
-                <a href={`#${p.id}`} data-stop={p.id} class="camp__link">
-                  <span class="typed camp__n">{String(p.index + 1).padStart(2, '0')}</span>
-                  <span class="typed camp__name">{p.name}</span>
-                  <span class="camp__leader" aria-hidden="true"></span>
-                  <span class="typed camp__date">{p.dateLabel}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
+    {/* Joe's own words for the stop: the memoir chapter, loaded when READ THIS PART
+        is pressed and opened at the stop's pages. */}
+    <section class="readsheet tacked" aria-label="Joe's memoir" data-pane="reader" inert>
+      <div class="readsheet__scroll" tabindex="0" data-reader-scroll>
+        <div class="readsheet__text" data-reader-text></div>
       </div>
     </section>
       </div>
@@ -490,7 +532,7 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
         <p class="stopcard__record typed" data-f="record" hidden={first.source !== 'record'}>From the official record. Joe did not write about these months.</p>
         </div>
         <div class="stopcard__foot">
-          <a class="stamp" data-f="read" href={readHref(first) ?? url('memoir/')} hidden={!readHref(first)}>READ THIS PART</a>
+          <a class="typed stopcard__open" data-f="read" href={readHref(first) ?? url('memoir/')} hidden={!readHref(first)}>Open this part in the memoir →</a>
         </div>
         </div>
       </aside>
@@ -523,6 +565,8 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     const read = f('read') as HTMLAnchorElement;
     if (s.read) read.href = s.read;
     read.hidden = !s.read;
+    // While the memoir is showing, the text follows the stop.
+    if (document.querySelector<HTMLElement>('.console')?.dataset.view === 'reader') showPassage(id);
     document.querySelectorAll('[data-stop]').forEach((el) => {
       el.classList.toggle('is-current', (el as HTMLElement).dataset.stop === id);
       if ((el as HTMLElement).dataset.stop === id) el.setAttribute('aria-current', 'true');
@@ -539,6 +583,274 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     // Stepping brings the stop to the top of the list. A stop picked in the list
     // stays where it is.
     if (!scroll) bringToTop(id);
+  }
+
+  // The reading pane. Each chapter page is fetched once and its text taken into the
+  // pane: the plate, the chapter title and the body, without the page's own controls.
+  const chapters = new Map<string, Promise<HTMLElement | null>>();
+  function loadChapter(href: string) {
+    if (!chapters.has(href)) {
+      chapters.set(
+        href,
+        fetch(href)
+          .then((r) => (r.ok ? r.text() : Promise.reject()))
+          .then((html) => {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const art = doc.querySelector<HTMLElement>('article.page');
+            if (!art) return null;
+            art.querySelectorAll('.page__hint, .page__nav').forEach((n) => n.remove());
+            // Field Guide terms open a card on the memoir page. Here they are plain words.
+            art.querySelectorAll('button.term').forEach((b) => b.replaceWith(b.textContent ?? ''));
+            art.querySelector('#chapter-title')?.removeAttribute('id');
+            return document.importNode(art, true) as HTMLElement;
+          })
+          .catch(() => null),
+      );
+    }
+    return chapters.get(href)!;
+  }
+
+  // Opens the pane at the stop's pages and brackets them in grease pencil: from the
+  // paragraph where the stop's first page starts to the one where its last page ends.
+  // A wide pane lays the chapter out as an open book, two pages to a spread, turned
+  // a spread at a time; a narrow one is a single column that scrolls.
+  const BOOK_MIN = 900; // pane width at which the text becomes a two-page spread
+  const BOOK_GAP = 96; // the gutter between the pages, where the crease runs
+  let passageFor = '';
+  let passage: { start: Element; end: Element } | null = null;
+  const readBox = () => document.querySelector<HTMLElement>('[data-reader-scroll]');
+  const readText = () => document.querySelector<HTMLElement>('[data-reader-text]');
+  const isBook = () => !!readBox()?.closest('.readsheet')?.classList.contains('is-book');
+  const spreadStep = () => (readText()?.clientWidth ?? 0) + BOOK_GAP;
+
+  function layoutBook() {
+    const box = readBox();
+    const sheet = box?.closest<HTMLElement>('.readsheet');
+    if (!box || !sheet) return;
+    const on = sheet.clientWidth >= BOOK_MIN;
+    sheet.classList.toggle('is-book', on);
+    sheet.style.setProperty('--book-h', `${sheet.clientHeight - 64}px`);
+  }
+
+  // Draws the bracket: one piece for each page (column) the passage runs across.
+  function placeBracket() {
+    const text = readText();
+    if (!text) return;
+    text.querySelectorAll('.readsheet__bracket').forEach((n) => n.remove());
+    if (!passage) return;
+    const range = document.createRange();
+    range.setStartBefore(passage.start);
+    range.setEndAfter(passage.end);
+    const tr = text.getBoundingClientRect();
+    const book = isBook();
+    const colStep = book ? (text.clientWidth + BOOK_GAP) / 2 : Infinity;
+    const cols = new Map<number, { top: number; bottom: number; left: number }>();
+    for (const r of range.getClientRects()) {
+      if (!r.width || !r.height) continue;
+      const k = book ? Math.round((r.left - tr.left) / colStep) : 0;
+      const c = cols.get(k);
+      if (!c) cols.set(k, { top: r.top, bottom: r.bottom, left: r.left });
+      else {
+        c.top = Math.min(c.top, r.top);
+        c.bottom = Math.max(c.bottom, r.bottom);
+        c.left = Math.min(c.left, r.left);
+      }
+    }
+    for (const [k, c] of cols) {
+      const piece = document.createElement('div');
+      piece.className = 'readsheet__bracket';
+      piece.setAttribute('aria-hidden', 'true');
+      const left = book ? k * colStep : 0;
+      piece.style.left = `${left - 28}px`;
+      piece.style.top = `${c.top - tr.top - 6}px`;
+      piece.style.height = `${c.bottom - c.top + 12}px`;
+      text.append(piece);
+    }
+  }
+
+  // The typescript page showing at the top of the view (single column) or at the top
+  // of the left-hand page (spread), for the PAGE counter.
+  function pageInView() {
+    const box = readBox();
+    const text = readText();
+    if (!box || !text) return 0;
+    const marks = [...text.querySelectorAll<HTMLElement>('.pg')];
+    if (!marks.length) return 0;
+    const br = box.getBoundingClientRect();
+    let page = Number(marks[0].dataset.page) - 1;
+    for (const m of marks) {
+      const r = m.getBoundingClientRect();
+      // In the book, a mark on an earlier spread; in the column, one above the view.
+      const passed = isBook() ? r.left < br.left + 20 : r.top < br.top + 60;
+      if (passed) page = Number(m.dataset.page);
+    }
+    return page;
+  }
+
+  function scrollToPassage(smooth: boolean) {
+    const box = readBox();
+    const text = readText();
+    if (!box || !text) return;
+    if (!passage) {
+      box.scrollTo(0, 0);
+      return;
+    }
+    const behavior = smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
+    const tr = text.getBoundingClientRect();
+    const r = passage.start.getBoundingClientRect();
+    if (isBook()) {
+      const step = spreadStep();
+      const spread = Math.floor((r.left - tr.left + 4) / step);
+      box.scrollTo({ left: spread * step, top: 0, behavior });
+    } else {
+      box.scrollTo({ top: r.top - tr.top - 28, left: 0, behavior });
+    }
+  }
+
+  async function showPassage(id: string) {
+    const s = data[id];
+    const box = readBox();
+    const text = readText();
+    if (!s || !box || !text) return;
+    passageFor = id;
+    if (!s.read) {
+      text.dataset.src = '';
+      passage = null;
+      const note = document.createElement('div');
+      note.className = 'readsheet__none';
+      const head = document.createElement('p');
+      head.className = 'stencil';
+      head.textContent = 'Joe did not write about these months';
+      const body = document.createElement('p');
+      body.textContent = s.summary;
+      note.append(head, body);
+      text.replaceChildren(note);
+      box.scrollTo(0, 0);
+      return;
+    }
+    const href = s.read.split('#')[0];
+    let fresh = false;
+    if (text.dataset.src !== href) {
+      const art = await loadChapter(href);
+      if (passageFor !== id) return;
+      if (!art) {
+        location.href = s.read;
+        return;
+      }
+      text.replaceChildren(art.cloneNode(true));
+      text.dataset.src = href;
+      fresh = true;
+    }
+    layoutBook();
+    const pages: number[] = s.pages ?? [];
+    const blockOf = (n: Element | null) => n?.closest('.page__body > *') ?? null;
+    // A chapter's first page has no page mark, so a stop on it starts the chapter.
+    const start =
+      blockOf(text.querySelector(`#p-${pages[0]}`)) ?? text.querySelector('.page__body > :first-child');
+    const after = text.querySelector(`#p-${pages[pages.length - 1] + 1}`);
+    const end = blockOf(after) ?? text.querySelector('.page__body > :last-child');
+    passage = start && end ? { start, end } : null;
+    placeBracket();
+    scrollToPassage(!fresh);
+    window.dispatchEvent(new Event('readerturn'));
+  }
+
+  // Turns a spread in the book, or a screenful in the single column. In the book the
+  // leaf is turned over at the crease: the right-hand page lifts and swings across to
+  // become the new left-hand page (or the left-hand page swings back), with the next
+  // pages showing underneath.
+  let flipping = false;
+  function turnPage(dir: number) {
+    const box = readBox();
+    if (!box || flipping) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isBook()) {
+      box.scrollBy({ top: dir * box.clientHeight * 0.85, behavior: still ? 'auto' : 'smooth' });
+      return;
+    }
+    const step = spreadStep();
+    const last = Math.max(0, Math.round((box.scrollWidth - box.clientWidth) / step));
+    const at = Math.round(box.scrollLeft / step);
+    const to = Math.min(last, Math.max(0, at + dir));
+    if (to === at) return;
+    if (still) {
+      box.scrollTo({ left: to * step });
+      return;
+    }
+    flipLeaf(at, to);
+  }
+
+  function flipLeaf(at: number, to: number) {
+    const box = readBox()!;
+    const text = readText()!;
+    const sheet = box.closest<HTMLElement>('.readsheet')!;
+    const fwd = to > at;
+    const cs = getComputedStyle(box);
+    const padL = parseFloat(cs.paddingLeft);
+    const padT = parseFloat(cs.paddingTop);
+    const W = text.clientWidth;
+    const H = text.clientHeight;
+    const colW = (W - BOOK_GAP) / 2;
+    const col = colW + BOOK_GAP;
+    const sheetW = sheet.clientWidth;
+    const crease = padL + colW + BOOK_GAP / 2;
+    // A face showing one page of the chapter: a copy of the text, shifted so that page
+    // (column k) sits where it would on the sheet, at screen column x.
+    const face = (left: number, width: number, k: number, x: number, cls: string) => {
+      const f = document.createElement('div');
+      f.className = `leaf__face ${cls}`;
+      f.style.left = `${left}px`;
+      f.style.width = `${width}px`;
+      const copy = text.cloneNode(true) as HTMLElement;
+      copy.removeAttribute('data-reader-text');
+      copy.classList.add('leaf__copy');
+      copy.style.width = `${W}px`;
+      copy.style.height = `${H}px`;
+      copy.style.left = `${x - k * col - left}px`;
+      copy.style.top = `${padT}px`;
+      f.append(copy);
+      return f;
+    };
+    const leftX = padL;
+    const rightX = padL + col;
+    const oldL = at * 2;
+    const oldR = at * 2 + 1;
+    const newL = to * 2;
+    const newR = to * 2 + 1;
+    // The page that stays put until the leaf lands on it.
+    const held = fwd ? face(0, crease, oldL, leftX, 'leaf__held') : face(crease, sheetW - crease, oldR, rightX, 'leaf__held');
+    // The turning leaf: front is the page being lifted, back the page it brings over.
+    const leaf = document.createElement('div');
+    leaf.className = `leaf ${fwd ? 'leaf--fwd' : 'leaf--back'}`;
+    const lw = fwd ? sheetW - crease : crease;
+    leaf.style.left = `${fwd ? crease : 0}px`;
+    leaf.style.width = `${lw}px`;
+    const front = fwd ? face(0, lw, oldR, rightX - crease, 'leaf__front') : face(0, lw, oldL, leftX, 'leaf__front');
+    const back = fwd ? face(0, lw, newL, leftX - (crease - lw), 'leaf__back') : face(0, lw, newR, rightX - crease, 'leaf__back');
+    leaf.append(front, back);
+    sheet.append(held, leaf);
+    flipping = true;
+    box.scrollTo({ left: to * step() });
+    const turn = leaf.animate(
+      [{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${fwd ? -180 : 180}deg)` }],
+      { duration: 700, easing: 'cubic-bezier(0.45, 0.05, 0.3, 1)' },
+    );
+    // The page darkens as it stands up off the sheet and lightens as it lies down.
+    for (const f of [front, back]) {
+      f.animate(
+        [{ filter: 'brightness(1)' }, { filter: 'brightness(0.82)', offset: 0.5 }, { filter: 'brightness(1)' }],
+        { duration: 700, easing: 'ease-in-out' },
+      );
+    }
+    turn.finished.finally(() => {
+      held.remove();
+      leaf.remove();
+      flipping = false;
+      window.dispatchEvent(new Event('readerturn'));
+    });
+    function step() {
+      return W + BOOK_GAP;
+    }
   }
 
   // In the list view, the current stop sits about 40% of the way down the list's
@@ -590,7 +902,8 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
       const cs = getComputedStyle(panel);
       const room = panel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const slots = Math.floor((room + MIN_GAP) / (PLATE + MIN_GAP));
-      const used = panel.children.length - blanks.length - 1; // less the defs svg
+      // Less the defs svg and the PAGE plate, which shares the GLASS slot.
+      const used = panel.children.length - blanks.length - 2;
       const spare = Math.max(0, slots - used);
       blanks.forEach((b, i) => (b.hidden = i >= spare));
       panel.classList.toggle('is-even', slots >= used);
@@ -849,7 +1162,7 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
   // side by side; VIEW slides one out and the other in. The stop card stays at the
   // right in both. The whole console is sized to the window, so nothing on the page
   // changes size when the view changes.
-  const viewSel = document.querySelector<HTMLButtonElement>('[data-view-toggle]');
+  const viewSel = document.querySelector<HTMLButtonElement>('[data-view-sel]');
   const consoleEl = document.querySelector<HTMLElement>('.console');
   if (viewSel && consoleEl) {
     const panelWrap = consoleEl.querySelector<HTMLElement>('.panel-wrap')!;
@@ -877,10 +1190,15 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
       const h = frameEl.clientHeight;
       if (!w || !h) return;
       const aspect = w / h;
-      let vw = MAP.w;
-      let vh = MAP.h;
-      if (aspect < MAP.w / MAP.h) vh = MAP.w / aspect;
-      else vw = MAP.h * aspect;
+      // A margin of land and sea around the map's own extent, so stops near its edges
+      // (Casablanca at the bottom, Austria at the top) sit inside the window, not on it.
+      const M = 36;
+      const bw = MAP.w + M * 2;
+      const bh = MAP.h + M * 2;
+      let vw = bw;
+      let vh = bh;
+      if (aspect < bw / bh) vh = bw / aspect;
+      else vw = bh * aspect;
       const vx = (MAP.w - vw) / 2;
       const vy = (MAP.h - vh) / 2;
       svgEl.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
@@ -893,28 +1211,107 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     window.addEventListener('resize', sizeFrame);
     new ResizeObserver(fitMap).observe(frameEl);
 
-    const setView = (key: 'map' | 'itinerary') => {
+    const readPane = consoleEl.querySelector<HTMLElement>('[data-pane="reader"]')!;
+    const knob = viewSel.querySelector<SVGGElement>('[data-view-knob]')!;
+    const VIEWS = [
+      { key: 'itinerary', angle: -56, label: 'list of stops' },
+      { key: 'map', angle: 0, label: 'map' },
+      { key: 'reader', angle: 56, label: "Joe's memoir" },
+    ] as const;
+    let v = 0;
+    const setView = (n: number, scroll = true) => {
+      v = n;
+      const key = VIEWS[n].key;
       const map = key === 'map';
       consoleEl.dataset.view = key;
       mapPane.inert = !map;
-      listPane.inert = map;
-      viewSel.dataset.up = String(map);
-      // The glass and its magnification work on the map only. In the list their
-      // plates go blank, staying in their slots.
+      listPane.inert = key !== 'itinerary';
+      readPane.inert = key !== 'reader';
+      knob.style.transform = `rotate(${VIEWS[n].angle}deg)`;
+      viewSel.setAttribute('aria-label', `View: ${VIEWS[n].label}. Turn for the ${VIEWS[(n + 1) % 3].label}`);
+      // The glass and its magnification work on the map only. Elsewhere their plates
+      // go blank, staying in their slots.
       consoleEl.querySelectorAll<HTMLElement>('[data-loupe-btn], [data-selector]').forEach((b) => {
         b.inert = !map;
         b.classList.toggle('is-idle', !map);
       });
-      viewSel.setAttribute('aria-label', map ? 'View: map. Press for the list of stops' : 'View: list of stops. Press for the map');
-      // The list arrives already showing the current stop.
-      if (!map && card?.dataset.current) bringToTop(card.dataset.current, true);
+      // While the memoir is showing, PAGE is bolted into the GLASS slot.
+      const pages = consoleEl.querySelector<HTMLElement>('[data-page-plate]');
+      const glass = consoleEl.querySelector<HTMLElement>('[data-loupe-btn]');
+      if (pages && glass) {
+        pages.hidden = key !== 'reader';
+        glass.hidden = key === 'reader';
+      }
+      const current = card?.dataset.current;
+      // The list arrives already showing the current stop, the memoir at its pages.
+      if (key === 'itinerary' && current) bringToTop(current, true);
+      if (key === 'reader' && current) showPassage(current);
       // Bring the console fully into view if part of it is off the top or bottom.
       const r = consoleEl.getBoundingClientRect();
-      if (wide.matches && (r.top < -1 || r.top > window.innerHeight - r.height + 1)) {
+      if (scroll && wide.matches && (r.top < -1 || r.top > window.innerHeight - r.height + 1)) {
         window.scrollBy({ top: r.top, behavior: still.matches ? 'auto' : 'smooth' });
       }
     };
-    viewSel.addEventListener('click', () => setView(consoleEl.dataset.view === 'map' ? 'itinerary' : 'map'));
+    viewSel.addEventListener('click', () => setView((v + 1) % VIEWS.length));
+
+    // PAGE: turns the memoir's pages, and its drums show the typescript page in view.
+    const pagePlate = consoleEl.querySelector<HTMLElement>('[data-page-plate]')!;
+    const pageDrums = [...pagePlate.querySelectorAll<HTMLElement>('.wheel__drum')];
+    let shownPage = -1;
+    const showPage = () => {
+      const n = pageInView();
+      if (n === shownPage) return;
+      shownPage = n;
+      String(Math.max(0, Math.min(99, n))).padStart(2, '0').split('').forEach((d, i) =>
+        pageDrums[i].style.setProperty('--a', `${Number(d) * 36}deg`),
+      );
+    };
+    pagePlate.querySelectorAll<HTMLButtonElement>('[data-turn]').forEach((b) =>
+      b.addEventListener('click', () => turnPage(Number(b.dataset.turn))),
+    );
+    const box = readPane.querySelector<HTMLElement>('[data-reader-scroll]')!;
+    let settle = 0;
+    box.addEventListener('scroll', () => {
+      clearTimeout(settle);
+      settle = window.setTimeout(showPage, 120);
+    });
+    window.addEventListener('readerturn', () => setTimeout(showPage, 50));
+    // In the book, the wheel or trackpad turns a spread at a time.
+    let wheelSum = 0;
+    let wheelLock = 0;
+    box.addEventListener(
+      'wheel',
+      (e) => {
+        if (!isBook()) return;
+        e.preventDefault();
+        if (Date.now() < wheelLock) return;
+        wheelSum += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (Math.abs(wheelSum) > 60) {
+          turnPage(Math.sign(wheelSum));
+          wheelSum = 0;
+          wheelLock = Date.now() + 550;
+        }
+      },
+      { passive: false },
+    );
+    document.addEventListener('keydown', (e) => {
+      if (consoleEl.dataset.view !== 'reader') return;
+      if ((e.target as HTMLElement).closest('button, a, input, textarea, select')) return;
+      const dir = e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'PageUp' || (e.key === ' ' && e.shiftKey) ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      turnPage(dir);
+    });
+    // A new size can change one column to two or back: lay out again and return to the
+    // stop's passage.
+    new ResizeObserver(() => {
+      if (consoleEl.dataset.view !== 'reader' || !readText()?.childElementCount) return;
+      layoutBook();
+      placeBracket();
+      scrollToPassage(false);
+    }).observe(readPane);
+
+    setView(1, false);
   }
 </script>
 
@@ -963,8 +1360,228 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     min-width: 0;
     height: 100%;
   }
-  .console[data-view='itinerary'] .strip {
+  /* The strip holds the list, the map and the memoir in that order. */
+  .strip {
     transform: translateX(calc(-100% - 40px));
+  }
+  .console[data-view='itinerary'] .strip {
+    transform: translateX(0);
+  }
+  .console[data-view='reader'] .strip {
+    transform: translateX(calc(-200% - 80px));
+  }
+  /* The lamp plate beside VIEW: a lamp lit beside the view on screen. It is an indicator,
+     not a control. */
+  .ctl--lamps,
+  .ctl--lamps:hover {
+    cursor: default;
+    background-color: #52573e;
+  }
+  .ctl--lamps .lamps__word {
+    font-size: 14px;
+  }
+  .console[data-view='map'] .lamp--map .lamp__jewel,
+  .console[data-view='itinerary'] .lamp--itinerary .lamp__jewel,
+  .console[data-view='reader'] .lamp--reader .lamp__jewel {
+    fill: url(#hw-lamp-on);
+    filter: url(#hw-glow);
+  }
+  .ctl__tick {
+    stroke: #e0cf92;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  /* The link to the chapter page, typed at the foot of the stop card. */
+  .stopcard__open {
+    font-size: 14px;
+    color: var(--stamp);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* The reading sheet: the memoir's own page, type and paper, scrolling inside the
+     window. The stop's pages are bracketed in red grease pencil in the margin. */
+  .readsheet {
+    background: var(--page);
+  }
+  .readsheet__scroll {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    padding: 30px 44px 30px 52px;
+    scrollbar-color: #6b6f52 transparent;
+  }
+  .readsheet__scroll:focus-visible {
+    outline: 3px solid var(--stamp);
+    outline-offset: -3px;
+  }
+  .readsheet__text {
+    position: relative;
+    max-width: 68ch;
+    margin: 0 auto;
+  }
+  .readsheet__text :global(.plate) {
+    margin: 0 0 22px;
+  }
+  .readsheet__text :global(.plate img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+  .readsheet__text :global(.plate figcaption) {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .readsheet__text :global(.plate__credit) {
+    display: block;
+    font-size: 12px;
+  }
+  .readsheet__text :global(h1) {
+    margin: 6px 0 18px;
+    font-size: 34px;
+    text-transform: uppercase;
+  }
+  .readsheet__text :global(.page__body) {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  .readsheet__text :global(.page__body p) {
+    margin: 0 0 1.1em;
+    text-wrap: pretty;
+  }
+  .readsheet__text :global(.pg) {
+    display: inline-block;
+    margin: 0 4px;
+    padding: 0 5px;
+    font-family: var(--font-type);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--stamp);
+    border: 1px solid currentColor;
+    vertical-align: 3px;
+  }
+  .readsheet__text :global(.photo-note),
+  .readsheet__text :global(.editor-gap) {
+    margin: 1.4em 0;
+    padding: 12px 16px;
+    border-left: 3px solid var(--rule-strong);
+    background: var(--card);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .readsheet__text :global(.photo-note__label),
+  .readsheet__text :global(.editor-gap__label) {
+    display: block;
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  /* The open book: two pages side by side, each the height of the window, with the
+     crease down the middle. The text flows down one page and on to the next, and
+     the spread is turned sideways. */
+  .readsheet.is-book .readsheet__scroll {
+    overflow: hidden;
+    padding: 32px 48px;
+  }
+  .readsheet.is-book .readsheet__text {
+    max-width: none;
+    height: var(--book-h);
+    columns: 2;
+    column-gap: 96px;
+    column-fill: auto;
+  }
+  .readsheet.is-book .readsheet__text :global(.plate) {
+    break-inside: avoid;
+  }
+  /* The turning leaf and the page held under it while it turns. */
+  .readsheet.is-book {
+    perspective: 2600px;
+  }
+  .readsheet__text.leaf__copy {
+    position: absolute;
+    margin: 0;
+  }
+  :global(.leaf__face) {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+    background: var(--page);
+  }
+  :global(.leaf__held) {
+    z-index: 4;
+  }
+  :global(.leaf) {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 7;
+    transform-style: preserve-3d;
+  }
+  :global(.leaf--fwd) {
+    transform-origin: 0 50%;
+  }
+  :global(.leaf--back) {
+    transform-origin: 100% 50%;
+  }
+  :global(.leaf .leaf__face) {
+    backface-visibility: hidden;
+    box-shadow: 0 0 18px rgb(40 30 15 / 0.25);
+  }
+  :global(.leaf .leaf__back) {
+    transform: rotateY(180deg);
+  }
+  .readsheet.is-book::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: 5;
+    width: 90px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(80 66 40 / 0.035) 30%,
+      rgb(80 66 40 / 0.09) 46%,
+      rgb(60 48 28 / 0.2) 49.4%,
+      rgb(255 252 240 / 0.75) 50.2%,
+      rgb(255 252 240 / 0.28) 53%,
+      rgb(255 252 240 / 0.08) 62%,
+      transparent 100%
+    );
+  }
+  .readsheet__text :global(.readsheet__bracket) {
+    position: absolute;
+    left: -28px;
+    width: 10px;
+    border: 3px solid rgb(178 34 34 / 0.8);
+    border-right: 0;
+    border-radius: 3px 0 0 3px;
+    transform: rotate(-0.4deg);
+    pointer-events: none;
+    transition: top 260ms ease, height 260ms ease;
+  }
+  .readsheet__text :global(.readsheet__none) {
+    padding: 40px 0;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  .readsheet__text :global(.readsheet__none .stencil) {
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--olive);
   }
   @media (prefers-reduced-motion: reduce) {
     .strip {
@@ -1028,10 +1645,10 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     transform: translateY(-50%);
   }
   .map .map__frame {
+    position: relative;
     flex: 1;
     min-width: 0;
     min-height: 0;
-    overflow: hidden;
     background: #dfe1d6;
     /* The neat line: a heavy rule with a fine one inside it. */
     border: 1.5px solid var(--ink);
@@ -1067,7 +1684,9 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     transition: opacity 240ms ease;
   }
   .ctl.is-idle svg,
-  .ctl.is-idle .ctl__label {
+  .ctl.is-idle .ctl__label,
+  .ctl.is-idle .counter,
+  .ctl.is-idle .pushbtn__label {
     opacity: 0;
   }
   .ctl.is-idle {
@@ -1768,9 +2387,7 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     fill: url(#hw-lamp-off);
     transition: fill 120ms ease;
   }
-  .ctl--toggle[aria-checked='true'] .lamp__jewel,
-  .ctl--toggle[data-up='true'] .lamp--map .lamp__jewel,
-  .ctl--toggle[data-up='false'] .lamp--list .lamp__jewel {
+  .ctl--toggle[aria-checked='true'] .lamp__jewel {
     fill: url(#hw-lamp-on);
     filter: url(#hw-glow);
   }
@@ -1853,13 +2470,16 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
   }
   /* VIEW sits beside the nameplate; the working controls stay at the right. When a
      whole row of plates fits, blanks fill the slots between and every gap is equal. */
-  [data-view-toggle] {
+  .ctl--lamps {
     margin-right: auto;
+  }
+  .ctl[hidden] {
+    display: none;
   }
   .panel.is-even {
     justify-content: space-between;
   }
-  .panel.is-even [data-view-toggle] {
+  .panel.is-even .ctl--lamps {
     margin-right: 0;
   }
   .panel__plate--blank[hidden] {
