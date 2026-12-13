@@ -86,7 +86,11 @@
     "quote": "I spread my bedroll on the canvas cot.",
     "quotePage": 16,
     "quoteChapter": 1,
-    "image": null
+    "image": {
+      "file": "illus-bedroll.jpg",
+      "alt": "Illustration of an officer's canvas bedroll unstrapped on a folding cot inside a tent, with a second rolled bedroll, a musette bag, and boots on the floor",
+      "credit": "Illustration, made with AI (Recraft)"
+    }
   },
   {
     "id": "campaign-hat",
@@ -279,7 +283,11 @@
     "quote": "the officer's equivalent of a full pack, containing shelter halves, blanket, and a horseshoe roll over the top",
     "quotePage": 14,
     "quoteChapter": 1,
-    "image": null
+    "image": {
+      "file": "illus-shelter-half.jpg",
+      "alt": "Illustration of a pup tent made from two buttoned shelter halves, with a single folded half, a blanket roll, and a helmet beside it",
+      "credit": "Illustration, made with AI (Recraft)"
+    }
   },
   {
     "id": "springfield-03",
@@ -737,7 +745,11 @@
     "quote": "three days and nights on 40 & 8s with none of the comforts of home or anyplace else",
     "quotePage": 62,
     "quoteChapter": 3,
-    "image": null
+    "image": {
+      "file": "illus-forty-and-eights.jpg",
+      "alt": "Illustration of American soldiers crowded on straw in a small French boxcar, sitting in its open side door",
+      "credit": "Illustration, made with AI (Recraft)"
+    }
   },
   {
     "id": "half-track",
@@ -1463,7 +1475,11 @@
     "quote": "the strings of \"chandelier\" flares that the Germans hung out from high-flying aircraft",
     "quotePage": 38,
     "quoteChapter": 2,
-    "image": null
+    "image": {
+      "file": "illus-chandelier-flares.jpg",
+      "alt": "Illustration of parachute flares burning in the night sky over a flat plain while two soldiers in a foxhole read letters by their light",
+      "credit": "Illustration, made with AI (Recraft)"
+    }
   },
   {
     "id": "combat-fatigue",
@@ -1517,7 +1533,11 @@
     "quote": "so they had to find defilade or dig in to avoid detection",
     "quotePage": 42,
     "quoteChapter": 2,
-    "image": null
+    "image": {
+      "file": "diagram-defilade.jpg",
+      "alt": "Side-view diagram: an enemy machine gun on a far hill fires along a straight line that clears the crest of a nearer hill and passes over soldiers lying on its back slope, out of sight",
+      "credit": "Diagram drawn for this site"
+    }
   },
   {
     "id": "dogface-soldier",
@@ -1605,7 +1625,11 @@
     "quote": "we were in a \"hurry up and wait\" situation, sitting on trucks",
     "quotePage": 33,
     "quoteChapter": 2,
-    "image": null
+    "image": {
+      "file": "illus-hurry-up-and-wait.jpg",
+      "alt": "Illustration of a column of Army trucks full of seated soldiers, stopped on a dusty road in the Italian hills",
+      "credit": "Illustration, made with AI (Recraft)"
+    }
   },
   {
     "id": "kp",
@@ -1618,7 +1642,11 @@
     "quote": "I served one day on K. P.",
     "quotePage": 8,
     "quoteChapter": 1,
-    "image": null
+    "image": {
+      "file": "illus-kp.jpg",
+      "alt": "Illustration of two soldiers on wooden crates peeling potatoes behind a mess hall, with stacked pots and a steaming washtub",
+      "credit": "Illustration, made with AI (Recraft)"
+    }
   },
   {
     "id": "line-of-departure",

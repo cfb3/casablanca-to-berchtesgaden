@@ -43,6 +43,30 @@ const chapters = [
   { slug: 'chapter-2', label: 'Ch. 2 · Italy at Close Range' },
   { slug: 'chapter-3', label: 'Ch. 3 · A Whole New Year' },
 ];
+
+// Opening plate for each chapter. Kept here, not in the chapter files, because
+// scripts/import-content.mjs regenerates those.
+const plates: Record<string, { file: string; alt: string; caption: string; credit: string }> = {
+  'chapter-1': {
+    file: 'plate-chapter-1.jpg',
+    alt: 'Illustration of American soldiers at a troopship rail looking across Casablanca harbor at a wrecked French battleship moored at the quay, with the white city and a minaret behind',
+    caption: 'Casablanca harbor, February 1943. The French battleship Jean Bart lay wrecked at her quay, sunk at the stern by American shells and bombs three months earlier.',
+    credit: 'Illustration, made with AI (Gemini) from a U.S. Navy photograph',
+  },
+  'chapter-2': {
+    file: 'plate-chapter-2.jpg',
+    alt: 'Illustration of a string of pack mules loaded with supplies climbing a rocky switchback trail up a bare mountain, led by soldiers',
+    caption: 'Monte Camino, November 1943. Mules carried water, rations, and ammunition up trails too steep for trucks, a twelve-hour round trip.',
+    credit: 'Illustration, made with AI (Recraft)',
+  },
+  'chapter-3': {
+    file: 'plate-chapter-3.jpg',
+    alt: 'Illustration of assault boats full of soldiers paddling across a wide river under drifting smoke',
+    caption: 'The Rhine, March 1945. The 7th Infantry crossed in small assault boats on 26 and 27 March.',
+    credit: 'Illustration, made with AI (Recraft)',
+  },
+};
+const plate = plates[entry.id];
 ---
 
 <Base title={isChapter ? `${entry.data.label}: ${entry.data.title}` : entry.data.title} section="memoir">
@@ -67,6 +91,12 @@ const chapters = [
     )}
 
     <article class="page" aria-labelledby="chapter-title">
+      {plate && (
+        <figure class="plate">
+          <img src={url(`images/memoir/${plate.file}`)} alt={plate.alt} width="1400" height="700" />
+          <figcaption>{plate.caption} <span class="plate__credit">{plate.credit}</span></figcaption>
+        </figure>
+      )}
       <p class="kicker">{isChapter ? `${entry.data.label.toUpperCase()} · BEGINS ON PAGE ${entry.data.firstPage}` : 'BY CHARLES F. BRYAN, JR.'}</p>
       <h1 id="chapter-title">{entry.data.title}</h1>
       {isChapter && (
@@ -345,6 +375,25 @@ const chapters = [
     box-shadow: var(--shadow);
     padding: clamp(22px, 5vw, 56px);
     min-width: 0;
+  }
+  .plate {
+    margin: 0 0 28px;
+  }
+  .plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+  .plate figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .plate__credit {
+    display: block;
+    font-size: 12px;
   }
   .page h1 {
     margin: 8px 0 12px;
