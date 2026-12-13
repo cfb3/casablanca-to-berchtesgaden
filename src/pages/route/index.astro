@@ -3,9 +3,28 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 import { stops, chapterSlug } from '../../lib/data';
 import { buildMap, MAP_W, MAP_H } from '../../lib/map';
+import { buildDetail } from '../../lib/map-detail';
 
 const map = buildMap(stops);
+const detail = buildDetail();
 const campaigns = [...new Set(stops.map((s) => s.campaign))];
+// Each campaign's dates, from the first and last of Joe's stops in it, typed the way
+// an Army form would: "FEB – JUL 1943", or "SEP 1943 – AUG 1944" across a new year.
+const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const campaignDates = Object.fromEntries(
+  campaigns.map((c) => {
+    const inC = stops.filter((s) => s.campaign === c);
+    const [y0, m0] = inC[0].dateStart.split('-').map(Number);
+    const [y1, m1] = inC[inC.length - 1].dateEnd.split('-').map(Number);
+    const text =
+      y0 === y1 && m0 === m1
+        ? `${MON[m0 - 1]} ${y0}`
+        : y0 === y1
+          ? `${MON[m0 - 1]} – ${MON[m1 - 1]} ${y0}`
+          : `${MON[m0 - 1]} ${y0} – ${MON[m1 - 1]} ${y1}`;
+    return [c, text];
+  }),
+);
 const readHref = (s: (typeof stops)[number]) =>
   s.chapter && s.pages?.length ? url(`memoir/${chapterSlug(s.chapter)}/#p-${s.pages[0]}`) : null;
 
@@ -45,19 +64,365 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
   {stops.length === 0 ? (
     <p class="wrap">The route is being prepared.</p>
   ) : (
-    <div class="wrap route">
-      <figure class="map card" aria-labelledby="map-cap">
-        <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-labelledby="map-title" class="map__svg">
+    <div class="wrap">
+    <div class="console" data-view="map">
+    <div class="panel-wrap">
+      {/* The master switch: set apart from the plates in the bar's corner, with a pilot
+          lamp that lights while the console fills the screen. */}
+      <div class="master">
+        <span class="master__lamp" aria-hidden="true"></span>
+        <button type="button" class="master__switch" role="switch" aria-checked="false" aria-label="Full screen" data-full-btn>
+          <svg viewBox="22 14 36 50" width="34" height="47" aria-hidden="true">
+          <!-- Hex nut on a threaded bushing, lit from the upper left and seen from the
+               same slight angle as the plates: the nut's flats and the bushing's
+               side show below and to the right of their faces. -->
+          <g filter="url(#hw-shadow)">
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(2.4 3)" fill="#2c2d28" />
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(1.6 2)" fill="#3a3b35" />
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(0.8 1)" fill="#4a4c45" />
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" fill="url(#hw-steel-dark)" />
+            <polygon points="40,32.5 50.3,38.7 50.3,51.3 40,57.5 29.7,51.3 29.7,38.7" fill="url(#hw-steel)" />
+            <path d="M40 32.5 L50.3 38.7 L40 45 Z" fill="#ffffff" opacity="0.18" />
+            <path d="M29.7 51.3 L40 57.5 L40 45 Z" fill="#000000" opacity="0.16" />
+          </g>
+          <circle cx="42" cy="47.5" r="7.2" fill="#2c2d28" />
+          <circle cx="41.3" cy="46.6" r="7.2" fill="#4a4c45" />
+          <circle cx="40.6" cy="45.8" r="7.2" fill="#6b6d66" />
+          <circle cx="40" cy="45" r="7.2" fill="url(#hw-bushing)" />
+          <circle cx="40" cy="45" r="5.6" fill="none" stroke="#5d6058" stroke-width="0.5" opacity="0.8" />
+          <circle cx="40" cy="45" r="4.3" fill="none" stroke="#5d6058" stroke-width="0.5" opacity="0.7" />
+          <!-- The bat handle: a chrome lever that tapers from the pivot to a rounded tip. -->
+          <g class="ctl__lever">
+            <ellipse cx="41.5" cy="33" rx="4.2" ry="12" fill="#0b0a06" opacity="0.28" />
+            <path d="M38.2 45 L36.3 24.5 Q36.2 19.5 40 19.2 Q43.8 19.5 43.7 24.5 L41.8 45 Z" fill="url(#hw-chrome)" />
+            <ellipse cx="40" cy="21.6" rx="2.6" ry="1.6" fill="#ffffff" opacity="0.55" />
+            <circle cx="40" cy="45" r="2.6" fill="url(#hw-bushing)" />
+          </g>
+          </svg>
+        </button>
+        <span class="master__label" aria-hidden="true">FULL<br />SCREEN</span>
+      </div>
+      <div class="panel" role="group" aria-label="Map controls">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="hw-steel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#eef0ea" />
+              <stop offset="0.45" stop-color="#a9aca4" />
+              <stop offset="1" stop-color="#55574f" />
+            </linearGradient>
+            <linearGradient id="hw-steel-dark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#b9bcb3" />
+              <stop offset="1" stop-color="#3f413b" />
+            </linearGradient>
+            <radialGradient id="hw-bushing" cx="0.4" cy="0.35" r="0.7">
+              <stop offset="0" stop-color="#f4f5f0" />
+              <stop offset="0.6" stop-color="#9c9f97" />
+              <stop offset="1" stop-color="#4c4e47" />
+            </radialGradient>
+            <linearGradient id="hw-chrome" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5d605a" />
+              <stop offset="0.28" stop-color="#d9dcd5" />
+              <stop offset="0.42" stop-color="#ffffff" />
+              <stop offset="0.6" stop-color="#b8bbb3" />
+              <stop offset="1" stop-color="#4a4c46" />
+            </linearGradient>
+            <radialGradient id="hw-bakelite" cx="0.36" cy="0.3" r="0.8">
+              <stop offset="0" stop-color="#5a524a" />
+              <stop offset="0.35" stop-color="#2a2520" />
+              <stop offset="1" stop-color="#0b0a08" />
+            </radialGradient>
+            <radialGradient id="hw-skirt" cx="0.5" cy="0.4" r="0.6">
+              <stop offset="0.7" stop-color="#1b1814" />
+              <stop offset="1" stop-color="#3a352f" />
+            </radialGradient>
+            <radialGradient id="hw-gloss" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.55" />
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+            <!-- Engraved lettering: a dark lip along the top edge of each cut, light below. -->
+            <filter id="hw-engrave" x="-10%" y="-30%" width="120%" height="160%">
+              <feFlood flood-color="#0e0d09" flood-opacity="0.7" result="dark" />
+              <feComposite in="dark" in2="SourceAlpha" operator="in" result="darkShape" />
+              <feOffset in="darkShape" dy="-0.9" result="lip" />
+              <feFlood flood-color="#fffbe8" flood-opacity="0.16" result="light" />
+              <feComposite in="light" in2="SourceAlpha" operator="in" result="lightShape" />
+              <feOffset in="lightShape" dy="0.8" result="glint" />
+              <feMerge><feMergeNode in="lip" /><feMergeNode in="glint" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+            <radialGradient id="hw-lamp-off" cx="0.38" cy="0.32" r="0.75">
+              <stop offset="0" stop-color="#8a6a3a" />
+              <stop offset="0.55" stop-color="#4a3315" />
+              <stop offset="1" stop-color="#2a1c0a" />
+            </radialGradient>
+            <radialGradient id="hw-lamp-on" cx="0.38" cy="0.32" r="0.75">
+              <stop offset="0" stop-color="#fff4c9" />
+              <stop offset="0.35" stop-color="#ffbf3f" />
+              <stop offset="0.75" stop-color="#e07a10" />
+              <stop offset="1" stop-color="#8a3d05" />
+            </radialGradient>
+            <filter id="hw-glow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+            <filter id="hw-shadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="1.6" dy="2.2" stdDeviation="1.6" flood-color="#0b0a06" flood-opacity="0.55" />
+            </filter>
+          </defs>
+        </svg>
+        <span class="panel__plate" aria-hidden="true">ROUTE MAP<br />FEB 1943<br />JUN 1945</span>
+      <button type="button" class="ctl ctl--toggle" data-view-toggle data-up="true" aria-label="View: map. Press for the list of stops">
+        <svg viewBox="0 0 80 86" width="80" height="86" aria-hidden="true">
+          <!-- A pilot lamp beside each position; the one by the current view is lit. -->
+          <g class="lamp lamp--map">
+            <circle cx="22.5" cy="9.2" r="5" fill="#0b0a06" opacity="0.35" />
+            <circle cx="22" cy="8.6" r="4.9" fill="url(#hw-bushing)" />
+            <circle cx="22" cy="8.6" r="3.9" fill="#2a2620" />
+            <circle cx="22" cy="8.6" r="3.3" class="lamp__jewel" />
+            <ellipse cx="20.9" cy="7.5" rx="1.2" ry="0.8" fill="#ffffff" opacity="0.45" />
+          </g>
+          <g class="lamp lamp--list">
+            <circle cx="22.5" cy="78.19999999999999" r="5" fill="#0b0a06" opacity="0.35" />
+            <circle cx="22" cy="77.6" r="4.9" fill="url(#hw-bushing)" />
+            <circle cx="22" cy="77.6" r="3.9" fill="#2a2620" />
+            <circle cx="22" cy="77.6" r="3.3" class="lamp__jewel" />
+            <ellipse cx="20.9" cy="76.5" rx="1.2" ry="0.8" fill="#ffffff" opacity="0.45" />
+          </g>
+          <text x="46" y="13" class="ctl__mark ctl__on" filter="url(#hw-engrave)" text-anchor="middle">MAP</text>
+          <text x="46" y="82" class="ctl__mark ctl__off" filter="url(#hw-engrave)" text-anchor="middle">LIST</text>
+          <!-- Hex nut on a threaded bushing, lit from the upper left and seen from the
+               same slight angle as the plates: the nut's flats and the bushing's
+               side show below and to the right of their faces. -->
+          <g filter="url(#hw-shadow)">
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(2.4 3)" fill="#2c2d28" />
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(1.6 2)" fill="#3a3b35" />
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(0.8 1)" fill="#4a4c45" />
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" fill="url(#hw-steel-dark)" />
+            <polygon points="40,32.5 50.3,38.7 50.3,51.3 40,57.5 29.7,51.3 29.7,38.7" fill="url(#hw-steel)" />
+            <path d="M40 32.5 L50.3 38.7 L40 45 Z" fill="#ffffff" opacity="0.18" />
+            <path d="M29.7 51.3 L40 57.5 L40 45 Z" fill="#000000" opacity="0.16" />
+          </g>
+          <circle cx="42" cy="47.5" r="7.2" fill="#2c2d28" />
+          <circle cx="41.3" cy="46.6" r="7.2" fill="#4a4c45" />
+          <circle cx="40.6" cy="45.8" r="7.2" fill="#6b6d66" />
+          <circle cx="40" cy="45" r="7.2" fill="url(#hw-bushing)" />
+          <circle cx="40" cy="45" r="5.6" fill="none" stroke="#5d6058" stroke-width="0.5" opacity="0.8" />
+          <circle cx="40" cy="45" r="4.3" fill="none" stroke="#5d6058" stroke-width="0.5" opacity="0.7" />
+          <!-- The bat handle: a chrome lever that tapers from the pivot to a rounded tip. -->
+          <g class="ctl__lever">
+            <ellipse cx="41.5" cy="33" rx="4.2" ry="12" fill="#0b0a06" opacity="0.28" />
+            <path d="M38.2 45 L36.3 24.5 Q36.2 19.5 40 19.2 Q43.8 19.5 43.7 24.5 L41.8 45 Z" fill="url(#hw-chrome)" />
+            <ellipse cx="40" cy="21.6" rx="2.6" ry="1.6" fill="#ffffff" opacity="0.55" />
+            <circle cx="40" cy="45" r="2.6" fill="url(#hw-bushing)" />
+          </g>
+        </svg>
+        <span class="ctl__label">VIEW</span>
+      </button>
+        {/* Spare plates, blank, filling the empty slots in the bar. The script shows as
+            many as fit. */}
+        {Array.from({ length: 8 }, () => <span class="panel__plate panel__plate--blank" data-blank aria-hidden="true" hidden></span>)}
+        <div class="ctl ctl--nav" role="group" aria-label="Step through the stops">
+          <span class="counter" aria-hidden="true"><span class="counter__window" data-counter>{String(first.index + 1).padStart(2, '0').split('').map((d) => <span class="wheel"><span class="wheel__drum" style={`--a: ${Number(d) * 36}deg`}>{[0,1,2,3,4,5,6,7,8,9].map((f) => <span class="wheel__face" style={`--f: ${f * -36}deg`}>{f}</span>)}</span></span>)}</span><span class="counter__of">/ {map.points.length}</span></span>
+          <span class="pushbtns">
+            <button type="button" class="pushbtn" data-step="-1" aria-label="Previous stop">
+              <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+                <circle cx="21" cy="21.5" r="17" fill="#0b0a06" opacity="0.35" />
+                <circle cx="20" cy="20" r="17" fill="url(#hw-steel)" />
+                <circle cx="20" cy="20" r="17" fill="none" stroke="#3a3b35" stroke-width="2" stroke-dasharray="1 1.4" opacity="0.6" />
+                <circle cx="20" cy="20" r="12.5" fill="#0e0c0a" />
+                <circle cx="20" cy="20" r="11.5" fill="url(#hw-bakelite)" />
+                <circle cx="20" cy="20" r="7.5" fill="none" stroke="#000" stroke-width="1" opacity="0.5" />
+                <circle cx="20" cy="20.6" r="7.5" fill="none" stroke="#6a6158" stroke-width="0.6" opacity="0.5" />
+                <ellipse cx="16" cy="15" rx="5" ry="3" fill="url(#hw-gloss)" transform="rotate(-30 16 15)" />
+              </svg>
+              <span class="pushbtn__label">BACK</span>
+            </button>
+            <button type="button" class="pushbtn" data-step="1" aria-label="Next stop">
+              <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+                <circle cx="21" cy="21.5" r="17" fill="#0b0a06" opacity="0.35" />
+                <circle cx="20" cy="20" r="17" fill="url(#hw-steel)" />
+                <circle cx="20" cy="20" r="17" fill="none" stroke="#3a3b35" stroke-width="2" stroke-dasharray="1 1.4" opacity="0.6" />
+                <circle cx="20" cy="20" r="12.5" fill="#0e0c0a" />
+                <circle cx="20" cy="20" r="11.5" fill="url(#hw-bakelite)" />
+                <circle cx="20" cy="20" r="7.5" fill="none" stroke="#000" stroke-width="1" opacity="0.5" />
+                <circle cx="20" cy="20.6" r="7.5" fill="none" stroke="#6a6158" stroke-width="0.6" opacity="0.5" />
+                <ellipse cx="16" cy="15" rx="5" ry="3" fill="url(#hw-gloss)" transform="rotate(-30 16 15)" />
+              </svg>
+              <span class="pushbtn__label">NEXT</span>
+            </button>
+          </span>
+        </div>
+      <button type="button" class="ctl ctl--toggle" role="switch" aria-checked="false" aria-label="Magnifying glass" data-loupe-btn>
+        <svg viewBox="0 0 80 86" width="80" height="86" aria-hidden="true">
+          <!-- A pilot lamp: an amber jewel in a chrome bezel, lit while the switch is on. -->
+          <circle cx="40.6" cy="12.8" r="7.2" fill="#0b0a06" opacity="0.35" />
+          <circle cx="40" cy="12" r="7" fill="url(#hw-bushing)" />
+          <circle cx="40" cy="12" r="5.6" fill="#2a2620" />
+          <circle cx="40" cy="12" r="4.8" class="lamp__jewel" />
+          <ellipse cx="38.4" cy="10.4" rx="1.8" ry="1.2" fill="#ffffff" opacity="0.45" />
+          <!-- Hex nut on a threaded bushing, lit from the upper left and seen from the
+               same slight angle as the plates: the nut's flats and the bushing's
+               side show below and to the right of their faces. -->
+          <g filter="url(#hw-shadow)">
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(2.4 3)" fill="#2c2d28" />
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(1.6 2)" fill="#3a3b35" />
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(0.8 1)" fill="#4a4c45" />
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" fill="url(#hw-steel-dark)" />
+            <polygon points="40,32.5 50.3,38.7 50.3,51.3 40,57.5 29.7,51.3 29.7,38.7" fill="url(#hw-steel)" />
+            <path d="M40 32.5 L50.3 38.7 L40 45 Z" fill="#ffffff" opacity="0.18" />
+            <path d="M29.7 51.3 L40 57.5 L40 45 Z" fill="#000000" opacity="0.16" />
+          </g>
+          <circle cx="42" cy="47.5" r="7.2" fill="#2c2d28" />
+          <circle cx="41.3" cy="46.6" r="7.2" fill="#4a4c45" />
+          <circle cx="40.6" cy="45.8" r="7.2" fill="#6b6d66" />
+          <circle cx="40" cy="45" r="7.2" fill="url(#hw-bushing)" />
+          <circle cx="40" cy="45" r="5.6" fill="none" stroke="#5d6058" stroke-width="0.5" opacity="0.8" />
+          <circle cx="40" cy="45" r="4.3" fill="none" stroke="#5d6058" stroke-width="0.5" opacity="0.7" />
+          <!-- The bat handle: a chrome lever that tapers from the pivot to a rounded tip. -->
+          <g class="ctl__lever">
+            <ellipse cx="41.5" cy="33" rx="4.2" ry="12" fill="#0b0a06" opacity="0.28" />
+            <path d="M38.2 45 L36.3 24.5 Q36.2 19.5 40 19.2 Q43.8 19.5 43.7 24.5 L41.8 45 Z" fill="url(#hw-chrome)" />
+            <ellipse cx="40" cy="21.6" rx="2.6" ry="1.6" fill="#ffffff" opacity="0.55" />
+            <circle cx="40" cy="45" r="2.6" fill="url(#hw-bushing)" />
+          </g>
+        </svg>
+        <span class="ctl__label">GLASS</span>
+      </button>
+      <button type="button" class="ctl ctl--selector" data-selector aria-label="Magnification, step 1 of 3">
+        <svg viewBox="0 0 80 86" width="80" height="86" aria-hidden="true">
+          <text x="13" y="30" class="ctl__mark" data-mark="0" filter="url(#hw-engrave)" text-anchor="middle">I</text>
+          <text x="40" y="13" class="ctl__mark" data-mark="1" filter="url(#hw-engrave)" text-anchor="middle">II</text>
+          <text x="67" y="30" class="ctl__mark" data-mark="2" filter="url(#hw-engrave)" text-anchor="middle">III</text>
+          <!-- A fluted bakelite knob with a skirt, an inlaid white pointer line, and a
+               gloss highlight that stays put while the knob turns. -->
+          <circle cx="40" cy="48" r="21" fill="url(#hw-skirt)" filter="url(#hw-shadow)" />
+          <g class="selector__knob" data-knob>
+            <circle cx="40" cy="48" r="17" fill="url(#hw-bakelite)" />
+            <circle cx="40" cy="48" r="16.3" fill="none" stroke="#000" stroke-width="2.2" stroke-dasharray="1.6 2.67" opacity="0.55" />
+            <circle cx="40" cy="48" r="16.3" fill="none" stroke="#6a6158" stroke-width="0.6" stroke-dasharray="0.6 3.67" stroke-dashoffset="-1.2" opacity="0.7" />
+            <circle cx="40" cy="48" r="11" fill="url(#hw-bakelite)" />
+            <path d="M40 33 L40 48" stroke="#efe9d6" stroke-width="2.4" stroke-linecap="round" />
+          </g>
+          <ellipse cx="34" cy="40" rx="7" ry="4.5" fill="url(#hw-gloss)" transform="rotate(-30 34 40)" pointer-events="none" />
+        </svg>
+        <span class="ctl__label">MAGNIFY</span>
+      </button>
+      <button type="button" class="ctl ctl--toggle" role="switch" aria-checked="true" aria-label="Show the route ahead" data-fog-btn>
+        <svg viewBox="0 0 80 86" width="80" height="86" aria-hidden="true">
+          <!-- A pilot lamp: an amber jewel in a chrome bezel, lit while the switch is on. -->
+          <circle cx="40.6" cy="12.8" r="7.2" fill="#0b0a06" opacity="0.35" />
+          <circle cx="40" cy="12" r="7" fill="url(#hw-bushing)" />
+          <circle cx="40" cy="12" r="5.6" fill="#2a2620" />
+          <circle cx="40" cy="12" r="4.8" class="lamp__jewel" />
+          <ellipse cx="38.4" cy="10.4" rx="1.8" ry="1.2" fill="#ffffff" opacity="0.45" />
+          <!-- Hex nut on a threaded bushing, lit from the upper left and seen from the
+               same slight angle as the plates: the nut's flats and the bushing's
+               side show below and to the right of their faces. -->
+          <g filter="url(#hw-shadow)">
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(2.4 3)" fill="#2c2d28" />
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(1.6 2)" fill="#3a3b35" />
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" transform="translate(0.8 1)" fill="#4a4c45" />
+            <polygon points="40,30 52.5,37.5 52.5,52.5 40,60 27.5,52.5 27.5,37.5" fill="url(#hw-steel-dark)" />
+            <polygon points="40,32.5 50.3,38.7 50.3,51.3 40,57.5 29.7,51.3 29.7,38.7" fill="url(#hw-steel)" />
+            <path d="M40 32.5 L50.3 38.7 L40 45 Z" fill="#ffffff" opacity="0.18" />
+            <path d="M29.7 51.3 L40 57.5 L40 45 Z" fill="#000000" opacity="0.16" />
+          </g>
+          <circle cx="42" cy="47.5" r="7.2" fill="#2c2d28" />
+          <circle cx="41.3" cy="46.6" r="7.2" fill="#4a4c45" />
+          <circle cx="40.6" cy="45.8" r="7.2" fill="#6b6d66" />
+          <circle cx="40" cy="45" r="7.2" fill="url(#hw-bushing)" />
+          <circle cx="40" cy="45" r="5.6" fill="none" stroke="#5d6058" stroke-width="0.5" opacity="0.8" />
+          <circle cx="40" cy="45" r="4.3" fill="none" stroke="#5d6058" stroke-width="0.5" opacity="0.7" />
+          <!-- The bat handle: a chrome lever that tapers from the pivot to a rounded tip. -->
+          <g class="ctl__lever">
+            <ellipse cx="41.5" cy="33" rx="4.2" ry="12" fill="#0b0a06" opacity="0.28" />
+            <path d="M38.2 45 L36.3 24.5 Q36.2 19.5 40 19.2 Q43.8 19.5 43.7 24.5 L41.8 45 Z" fill="url(#hw-chrome)" />
+            <ellipse cx="40" cy="21.6" rx="2.6" ry="1.6" fill="#ffffff" opacity="0.55" />
+            <circle cx="40" cy="45" r="2.6" fill="url(#hw-bushing)" />
+          </g>
+        </svg>
+        <span class="ctl__label">ROUTE</span>
+      </button>
+
+      </div>
+    </div>
+    <div class="sheets" data-sheets>
+    <div class="route">
+      <div class="stage" data-stage>
+      <div class="strip" data-strip>
+      <figure class="map card tacked" data-pane="map" aria-labelledby="map-cap">
+        <div class="sheet__title typed" aria-hidden="true"><span>North Africa · Sicily · Italy · France · Germany · Austria</span><span>1943–1945</span></div>
+        <div class="sheet__body">
+        <div class="sheet__cols" aria-hidden="true" data-cols>{map.colLabels.map((c) => <span data-x={c.x}>{c.label}</span>)}</div>
+        <div class="sheet__rows" aria-hidden="true" data-rows>{map.rowLabels.map((r) => <span data-y={r.y}>{r.label}</span>)}</div>
+        <div class="map__frame" data-frame>
+        <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-labelledby="map-title" class="map__svg" data-map>
           <title id="map-title">Map of Joe Martin's route through North Africa, Sicily, Italy, France, Germany and Austria</title>
-          <rect width={MAP_W} height={MAP_H} class="sea" />
+          <g id="map-art">
+          {/* The sea runs well past the map's own extent, so the map can be drawn out to
+              fill a window of any shape. */}
+          <rect x={-MAP_W * 2} y={-MAP_H * 2} width={MAP_W * 5} height={MAP_H * 5} class="sea" />
           <path d={map.grid} class="grid" />
           <path d={map.land} class="land" />
           <path d={map.borders} class="border" />
-          {map.colLabels.map((c) => <text x={c.x} y="14" class="gridlabel" text-anchor="middle">{c.label}</text>)}
-          {map.rowLabels.map((r) => <text x="8" y={r.y} class="gridlabel" dominant-baseline="middle">{r.label}</text>)}
+          {/* Map detail, shown only under the magnifying glass. Each label hangs from its
+              place on the map and is scaled by --k, so it reads at the same size at every
+              magnification and stays beside its place instead of drifting out of the glass. */}
+          <g class="detail" aria-hidden="true">
+            {detail.rivers.map((r) => <path d={r.d} class="detail__river" />)}
+            {detail.lines.map((l) => <path d={l.d} class:list={['detail__linepath', `detail__line--${l.kind}`]} />)}
+            {detail.seas.map((r) => (
+              <g transform={`translate(${r.x} ${r.y})`}><g class="k"><text class="detail__sea" text-anchor="middle">{r.name}</text></g></g>
+            ))}
+            {detail.regions.map((r) => (
+              <g transform={`translate(${r.x} ${r.y})`}><g class="k"><text class="detail__region" text-anchor="middle">{r.name}</text></g></g>
+            ))}
+            {detail.rivers.map((r) => (
+              <g transform={`translate(${r.x} ${r.y}) rotate(${r.angle})`}><g class="k"><text class="detail__rivername" y="-3">{r.name}</text></g></g>
+            ))}
+            {detail.lines.map((l) => (
+              <g transform={`translate(${l.lx} ${l.ly}) rotate(${l.label.rotate})`}>
+                <g class="k"><text class:list={['detail__linename', `detail__line--${l.kind}`]} text-anchor="middle">{l.name}</text></g>
+              </g>
+            ))}
+            {detail.cities.map((c) => (
+              <g transform={`translate(${c.x} ${c.y})`}>
+                <g class="k detail__city">
+                  <rect x="-1.8" y="-1.8" width="3.6" height="3.6" />
+                  <text x="4.5" y="-3.5">{c.name}</text>
+                </g>
+              </g>
+            ))}
+          </g>
           {map.legs.map((l) => (
-            <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} class:list={['leg', { 'leg--sea': l.sea, 'leg--record': l.record }]} />
+            <g class:list={['leg', { 'leg--sea': l.sea, 'leg--record': l.record }]} data-leg={l.to}>
+              <path d={l.d} class="leg__line" data-leg-line={l.to} />
+              <path d={l.arrow} class="leg__arrow" />
+            </g>
           ))}
+          <g class="detail" aria-hidden="true">
+            {detail.landings.map((l) => (
+              <g transform={`translate(${l.x} ${l.y})`}>
+                <g class="k detail__landing">
+                  <text x={l.dx} y={l.dy} class="detail__op" text-anchor={l.anchor}>{l.op}</text>
+                  <text x={l.dx} y={l.dy + 9} class="detail__date" text-anchor={l.anchor}>D-DAY {l.date}</text>
+                </g>
+              </g>
+            ))}
+            <g class="detail__scale" transform={`translate(${detail.scale.x} ${detail.scale.y})`}>
+              <rect width={detail.scale.w / 2} height="4" class="fill" />
+              <rect x={detail.scale.w / 2} width={detail.scale.w / 2} height="4" class="open" />
+              <text x="0" y="-4" text-anchor="middle">0</text>
+              <text x={detail.scale.w / 2} y="-4" text-anchor="middle">50</text>
+              <text x={detail.scale.w} y="-4" text-anchor="middle">100</text>
+              <text x={detail.scale.w / 2} y="15" text-anchor="middle">STATUTE MILES</text>
+            </g>
+            <g transform={`translate(${detail.north.x} ${detail.north.y}) rotate(${detail.north.angle})`}>
+              <g class="k detail__north">
+                <path d="M0 -20 L6 6 L0 1 L-6 6 Z" />
+                <text x="0" y="18" text-anchor="middle">N</text>
+              </g>
+            </g>
+          </g>
           {map.points.filter((p) => p.visible || p.edge).map((p) => (
             <a href={`#${p.id}`} class:list={['stop', { 'stop--edge': p.edge }]} data-stop={p.id} aria-label={`${p.index + 1}. ${p.name}, ${p.dateLabel}${p.edge ? ', off the map' : ''}`}>
               <circle cx={p.x} cy={p.y} r="15" class="stop__hit" />
@@ -67,47 +432,37 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
               )}
             </a>
           ))}
+          </g>
         </svg>
+        <div class="loupe" aria-hidden="true" hidden data-loupe>
+          <svg class="loupe__view" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" data-loupe-view></svg>
+        </div>
+        </div>
+        </div>
         <figcaption id="map-cap" class="map__legend typed">
-          <span><svg width="34" height="8" aria-hidden="true"><line x1="0" y1="4" x2="34" y2="4" class="leg" /></svg> Overland</span>
-          <span><svg width="34" height="8" aria-hidden="true"><line x1="0" y1="4" x2="34" y2="4" class="leg leg--sea" /></svg> By sea</span>
+          <span><svg width="34" height="8" aria-hidden="true"><g class="leg"><path d="M1 3.4 L24 2.2 L24 0.5 L33 4 L24 7.5 L24 5.8 L1 4.6 Z" class="leg__arrow" /></g></svg> Overland</span>
+          <span><svg width="34" height="8" aria-hidden="true"><g class="leg leg--sea"><path d="M1 3.4 L24 2.2 L24 0.5 L33 4 L24 7.5 L24 5.8 L1 4.6 Z" class="leg__arrow" /></g></svg> By sea</span>
           <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" class="stop__dot stop__dot--record" /></svg> Months Joe did not write about, from the official record</span>
           <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" class="stop__dot stop__dot--edge" /></svg> Beyond the map edge</span>
           <span>Schematic. Coastlines and today's borders from Natural Earth.</span>
         </figcaption>
       </figure>
-
-      <aside class="stopcard card" aria-live="polite" data-stopcard>
-        <div class="stopcard__top">
-          <p class="typed stopcard__n" data-f="n">STOP {first.index + 1} · GRID {first.square}</p>
-          <div class="stopcard__arrows">
-            <button type="button" class="button" data-step="-1" aria-label="Previous stop">←</button>
-            <button type="button" class="button" data-step="1" aria-label="Next stop">→</button>
-          </div>
-        </div>
-        <h2 class="stopcard__name" data-f="name">{first.name}</h2>
-        <p class="typed stopcard__date" data-f="date">{first.dateLabel} · {first.place}</p>
-        <p class="stopcard__rank"><span class="label">Rank · Role</span><br /><span class="typed" data-f="rank">{first.rank}, {first.role}</span></p>
-        <p class="stopcard__summary" data-f="summary">{first.summary}</p>
-        <blockquote class="stopcard__quote" data-f="quote" hidden={!first.quote}>{first.quote ? `“${first.quote}”` : ''}</blockquote>
-        <p class="stopcard__record typed" data-f="record" hidden={first.source !== 'record'}>From the official record. Joe did not write about these months.</p>
-        <a class="button button--solid" data-f="read" href={readHref(first) ?? url('memoir/')} hidden={!readHref(first)}>READ THIS PART</a>
-      </aside>
-    </div>
-  )}
-
-  {stops.length > 0 && (
-    <section class="wrap list" aria-labelledby="list-h">
-      <h2 id="list-h" class="section-title">All stops</h2>
+    <section class="list tacked" aria-labelledby="list-h" data-pane="itinerary" inert>
+      <div class="list__scroll" tabindex="0" data-list-scroll>
+      <header class="itin__head">
+        <h2 id="list-h" class="itin__title">Itinerary</h2>
+        <p class="typed itin__meta">2nd Bn, 7th Infantry Regiment, 3rd Infantry Division<br />Feb 1943 – Jun 1945 · {map.points.length} stops</p>
+      </header>
       {campaigns.map((c) => (
         <section class="camp">
-          <h3 class="stencil camp__title">{c}</h3>
+          <h3 class="camp__title"><span class="camp__stamp">{c}</span> <span class="typed camp__dates">{campaignDates[c]}</span></h3>
           <ol class="camp__list" role="list">
             {map.points.filter((p) => p.campaign === c).map((p) => (
-              <li id={`list-${p.id}`} class="camp__item">
+              <li id={`list-${p.id}`} class="camp__item" data-list-stop={p.id}>
                 <a href={`#${p.id}`} data-stop={p.id} class="camp__link">
                   <span class="typed camp__n">{String(p.index + 1).padStart(2, '0')}</span>
-                  <span class="camp__name">{p.name}</span>
+                  <span class="typed camp__name">{p.name}</span>
+                  <span class="camp__leader" aria-hidden="true"></span>
                   <span class="typed camp__date">{p.dateLabel}</span>
                 </a>
               </li>
@@ -115,7 +470,34 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
           </ol>
         </section>
       ))}
+      </div>
     </section>
+      </div>
+      </div>
+      <aside class="stopcard card tacked" data-stopcard>
+        <div class="stopcard__body" aria-live="polite">
+        <div class="stopcard__head">
+        <div class="stopcard__top">
+          <p class="typed stopcard__n" data-f="n">STOP {first.index + 1} · GRID {first.square}</p>
+        </div>
+        <h2 class="stopcard__name" data-f="name">{first.name}</h2>
+        <p class="typed stopcard__date" data-f="date">{first.dateLabel} · {first.place}</p>
+        </div>
+        <div class="stopcard__scroll" tabindex="0" aria-label="About this stop">
+        <p class="stopcard__rank"><span class="label">Rank · Role</span><br /><span class="typed" data-f="rank">{first.rank}, {first.role}</span></p>
+        <p class="stopcard__summary" data-f="summary">{first.summary}</p>
+        <blockquote class="stopcard__quote" data-f="quote" hidden={!first.quote}>{first.quote ? `“${first.quote}”` : ''}</blockquote>
+        <p class="stopcard__record typed" data-f="record" hidden={first.source !== 'record'}>From the official record. Joe did not write about these months.</p>
+        </div>
+        <div class="stopcard__foot">
+          <a class="stamp" data-f="read" href={readHref(first) ?? url('memoir/')} hidden={!readHref(first)}>READ THIS PART</a>
+        </div>
+        </div>
+      </aside>
+    </div>
+    </div>
+    </div>
+    </div>
   )}
 
   <script is:inline type="application/json" id="stop-data" set:html={JSON.stringify(cardData)} />
@@ -147,7 +529,28 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
       else el.removeAttribute('aria-current');
     });
     card.dataset.current = id;
-    if (scroll) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // Stops already passed get a pencil tick in the itinerary.
+    const here = ids.indexOf(id);
+    document.querySelectorAll<HTMLElement>('[data-list-stop]').forEach((li) =>
+      li.classList.toggle('is-passed', ids.indexOf(li.dataset.listStop!) < here),
+    );
+    // A new stop starts at the top of the card's scrolling text.
+    card.querySelector('.stopcard__scroll')?.scrollTo(0, 0);
+    // Stepping brings the stop to the top of the list. A stop picked in the list
+    // stays where it is.
+    if (!scroll) bringToTop(id);
+  }
+
+  // In the list view, the current stop sits about 40% of the way down the list's
+  // window, so the stops before it stay in sight above it.
+  function bringToTop(id: string, instant = false) {
+    if (document.querySelector<HTMLElement>('.console')?.dataset.view !== 'itinerary') return;
+    const box = document.querySelector<HTMLElement>('[data-list-scroll]');
+    const li = document.getElementById(`list-${id}`);
+    if (!box || !li) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const top = li.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight * 0.4;
+    box.scrollTo({ top, behavior: instant || still ? 'auto' : 'smooth' });
   }
 
   document.querySelectorAll<HTMLElement>('[data-stop]').forEach((el) =>
@@ -176,25 +579,1066 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     document.querySelector<HTMLButtonElement>(`[data-step="${step}"]`)?.click();
   });
 
+  // The bar holds a row of equal plates spaced evenly. Count how many 128 px slots
+  // fit at the smallest gap, and fill the slots the controls don't use with blanks.
+  const panel = document.querySelector<HTMLElement>('.panel');
+  if (panel) {
+    const blanks = [...panel.querySelectorAll<HTMLElement>('[data-blank]')];
+    const PLATE = 128;
+    const MIN_GAP = 14;
+    const fill = () => {
+      const cs = getComputedStyle(panel);
+      const room = panel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const slots = Math.floor((room + MIN_GAP) / (PLATE + MIN_GAP));
+      const used = panel.children.length - blanks.length - 1; // less the defs svg
+      const spare = Math.max(0, slots - used);
+      blanks.forEach((b, i) => (b.hidden = i >= spare));
+      panel.classList.toggle('is-even', slots >= used);
+    };
+    fill();
+    new ResizeObserver(fill).observe(panel);
+  }
+
+  // FULL SCREEN: the console alone fills the screen, sized to it like the window.
+  const fullBtn = document.querySelector<HTMLButtonElement>('[data-full-btn]');
+  const consoleBox = document.querySelector<HTMLElement>('.console');
+  if (fullBtn && consoleBox) {
+    if (!document.fullscreenEnabled) fullBtn.closest<HTMLElement>('.master')!.hidden = true;
+    fullBtn.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else consoleBox.requestFullscreen().catch(() => {});
+    });
+    document.addEventListener('fullscreenchange', () =>
+      fullBtn.setAttribute('aria-checked', String(document.fullscreenElement === consoleBox)),
+    );
+  }
+
+  // The STOP plate's counter: number wheels turning behind a window, the drum
+  // counter found on wartime gear. Going forward the new digit rolls up from below,
+  // going back it rolls down from above, and the tens wheel turns only on a carry.
+  const counter = document.querySelector<HTMLElement>('[data-counter]');
+  if (counter && card) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let shown = ids.indexOf(card.dataset.current ?? '') + 1;
+    const drums = [...counter.querySelectorAll<HTMLElement>('.wheel__drum')];
+    // Each drum keeps a running angle, so it always turns the way the count went and
+    // never spins back through zero to reach a digit.
+    const angle = drums.map((_, i) => Number(String(shown).padStart(2, '0')[i]) * 36);
+    new MutationObserver(() => {
+      const value = ids.indexOf(card.dataset.current ?? '') + 1;
+      if (value === shown) return;
+      const up = value > shown;
+      const was = String(shown).padStart(2, '0');
+      const now = String(value).padStart(2, '0');
+      shown = value;
+      drums.forEach((drum, i) => {
+        const from = Number(was[i]);
+        const to = Number(now[i]);
+        if (from === to) return;
+        const steps = up ? (to - from + 10) % 10 : -((from - to + 10) % 10);
+        angle[i] += steps * 36;
+        drum.style.transitionDuration = still.matches ? '0ms' : `${Math.min(220 + 60 * (Math.abs(steps) - 1), 600)}ms`;
+        drum.style.setProperty('--a', `${angle[i]}deg`);
+      });
+    }).observe(card, { attributeFilter: ['data-current'] });
+  }
+
   const start = location.hash.slice(1);
   select(data[start] ? start : (card?.dataset.current ?? ids.find((i) => data[i].square) ?? ids[0]));
+
+  // The magnifying glass. A round lens shows the map at 1.9 times and rides the route:
+  // stepping to another stop carries it along the route line, through every stop in
+  // between, to the new one. It holds its own copy of the map art, so it stays sharp.
+  const svg = document.querySelector<SVGSVGElement>('[data-map]');
+  const frame = document.querySelector<HTMLElement>('[data-frame]');
+  const loupe = document.querySelector<HTMLElement>('[data-loupe]');
+  const loupeView = document.querySelector<SVGSVGElement>('[data-loupe-view]');
+  const loupeBtn = document.querySelector<HTMLButtonElement>('[data-loupe-btn]');
+  if (svg && frame && loupe && loupeView && loupeBtn && card) {
+    // Three steps on the selector switch.
+    const LEVELS = [1.9, 3, 4.5];
+    let step = 0;
+    let ZOOM = LEVELS[0];
+    const SPEED = 260; // map units per second
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let on = false;
+    const art = svg.querySelector<SVGGElement>('#map-art')!.cloneNode(true) as SVGGElement;
+    art.removeAttribute('id');
+    art.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    art.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+    // Under the glass the land grows but the dots and lines keep their size, so
+    // stops that crowd together on the full map pull apart.
+    const circles = Array.from(art.querySelectorAll<SVGCircleElement>('circle'));
+    circles.forEach((c) => (c.dataset.r = c.getAttribute('r') ?? '0'));
+    function fitArt() {
+      circles.forEach((c) => c.setAttribute('r', String((Number(c.dataset.r) / ZOOM) * 1.4)));
+      // Map text under the glass keeps the size it has at the first step.
+      loupeView!.style.setProperty('--k', String(LEVELS[0] / ZOOM));
+      loupeView!.style.setProperty('--inv', String(1.15 / ZOOM));
+    }
+    fitArt();
+    loupeView.appendChild(art);
+
+    // Every stop drawn on the map, in route order, with its position.
+    const route = ids
+      .map((id) => {
+        const dot = svg.querySelector<SVGCircleElement>(`[data-stop="${id}"] .stop__dot`);
+        return dot ? { id, x: Number(dot.getAttribute('cx')), y: Number(dot.getAttribute('cy')) } : null;
+      })
+      .filter((p): p is { id: string; x: number; y: number } => p !== null);
+    // The points along each leg's line, keyed by the stop it leads to, so the lens
+    // follows the route's bends.
+    const legPts = new Map<string, { x: number; y: number }[]>();
+    svg.querySelectorAll<SVGPathElement>('path[data-leg-line]').forEach((l) => {
+      const len = l.getTotalLength();
+      const n = Math.max(2, Math.ceil(len / 4));
+      const pts = Array.from({ length: n + 1 }, (_, k) => l.getPointAtLength((len * k) / n)).map((q) => ({ x: q.x, y: q.y }));
+      legPts.set(ids[Number(l.dataset.legLine)], pts);
+    });
+    const indexOf = (id: string) => route.findIndex((p) => p.id === id);
+
+    let pos = { x: 0, y: 0 };
+    let at = -1; // index in route of the stop the lens rests on
+    let raf = 0;
+
+    function show(x: number, y: number) {
+      pos = { x, y };
+      const scale = svg!.clientWidth / svg!.viewBox.baseVal.width; // screen px per map unit
+      const size = loupe!.offsetWidth;
+      const span = size / (scale * ZOOM);
+      loupeView!.setAttribute('viewBox', `${x - span / 2} ${y - span / 2} ${span} ${span}`);
+      // Always centered on the point, even when that carries the lens past the map's edge,
+      // so stops near the edge are seen in the middle of the glass.
+      const sr = svg!.getBoundingClientRect();
+      const fr = frame!.getBoundingClientRect();
+      const vb = svg!.viewBox.baseVal;
+      const left = sr.left - fr.left + (x - vb.x) * scale - size / 2;
+      const top = sr.top - fr.top + (y - vb.y) * scale - size / 2;
+      loupe!.style.transform = `translate(${left}px, ${top}px)`;
+    }
+
+    // Travel from the current spot through the stops between, to stop `to`.
+    function travel(to: number) {
+      cancelAnimationFrame(raf);
+      if (at < 0 || reduced.matches || Math.abs(to - at) > 12) {
+        at = to;
+        show(route[to].x, route[to].y);
+        return;
+      }
+      const dir = Math.sign(to - at);
+      const pts = [pos];
+      for (let i = at + dir; dir !== 0 && i !== to + dir; i += dir) {
+        // Going forward, walk the leg into stop i. Going back, walk the leg out of the
+        // stop just passed, backwards.
+        const leg = dir > 0 ? legPts.get(route[i].id) : legPts.get(route[i - dir].id)?.slice().reverse();
+        if (leg) pts.push(...leg.slice(1));
+        else pts.push(route[i]);
+      }
+      const lens: number[] = [0];
+      for (let i = 1; i < pts.length; i++) lens.push(lens[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+      const total = lens[lens.length - 1];
+      at = to;
+      if (total < 1) return show(route[to].x, route[to].y);
+      const ms = Math.min(2600, Math.max(450, (total / SPEED) * 1000));
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - t0) / ms);
+        const d = total * (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2); // ease in and out
+        let i = 1;
+        while (i < lens.length - 1 && lens[i] < d) i++;
+        const f = (d - lens[i - 1]) / Math.max(1e-6, lens[i] - lens[i - 1]);
+        show(pts[i - 1].x + (pts[i].x - pts[i - 1].x) * f, pts[i - 1].y + (pts[i].y - pts[i - 1].y) * f);
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+
+    function goToCurrent() {
+      const i = indexOf(card!.dataset.current ?? '');
+      if (on && i >= 0) travel(i);
+    }
+    function setOn(v: boolean) {
+      on = v;
+      loupe!.hidden = !v;
+      loupeBtn!.setAttribute('aria-checked', String(v));
+      at = -1; // turning it on places the lens straight on the current stop
+      goToCurrent();
+    }
+    loupeBtn.addEventListener('click', () => setOn(!on));
+
+    // The selector: each click turns the knob to the next step, I, II, III, then back to I.
+    const selector = document.querySelector<HTMLButtonElement>('[data-selector]')!;
+    const knob = selector.querySelector<SVGGElement>('[data-knob]')!;
+    const ANGLES = [-56, 0, 56];
+    function setStep(n: number) {
+      step = n;
+      ZOOM = LEVELS[n];
+      knob.style.transform = `rotate(${ANGLES[n]}deg)`;
+      selector.querySelectorAll<SVGTextElement>('[data-mark]').forEach((m) =>
+        m.classList.toggle('is-on', Number(m.dataset.mark) === n),
+      );
+      selector.setAttribute('aria-label', `Magnification, step ${n + 1} of 3`);
+      fitArt();
+      if (on) show(pos.x, pos.y);
+    }
+    selector.addEventListener('click', () => {
+      if (!on) return setOn(true);
+      setStep((step + 1) % LEVELS.length);
+    });
+    setStep(0);
+    new MutationObserver(goToCurrent).observe(card, { attributeFilter: ['data-current'] });
+    window.addEventListener('resize', () => on && show(pos.x, pos.y));
+    window.addEventListener('mapfit', () => on && show(pos.x, pos.y));
+  }
+
+  // The fog of war. With it down, the map shows Joe's war only as far as the
+  // current stop. The route ahead is hidden, and the stops ahead in the list are blacked
+  // out like a censored letter. Stepping forward draws the next leg as he travels it.
+  const fogBtn = document.querySelector<HTMLButtonElement>('[data-fog-btn]');
+  if (fogBtn && card) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let fog = false;
+    let last = ids.indexOf(card.dataset.current ?? '');
+    function drawLeg(l: SVGGElement) {
+      if (reducedMotion.matches) return;
+      // The newly reached leg fades in.
+      l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 650, easing: 'ease-out' });
+    }
+    function applyFog() {
+      const cur = ids.indexOf(card!.dataset.current ?? '');
+      const stepped = cur === last + 1;
+      document.querySelectorAll<SVGGElement>('g[data-leg]').forEach((l) => {
+        const to = Number(l.dataset.leg);
+        const wasHidden = l.classList.contains('is-fogged');
+        l.classList.toggle('is-fogged', fog && to > cur);
+        if (fog && stepped && to === cur && wasHidden) drawLeg(l);
+      });
+      document.querySelectorAll<SVGElement>('.stop[data-stop]').forEach((st) => {
+        st.classList.toggle('is-fogged', fog && ids.indexOf(st.dataset.stop!) > cur);
+      });
+      document.querySelectorAll<HTMLElement>('[data-list-stop]').forEach((li) => {
+        const i = ids.indexOf(li.dataset.listStop!);
+        const censored = fog && i > cur;
+        li.classList.toggle('is-censored', censored);
+        const link = li.querySelector('a');
+        if (censored) link?.setAttribute('aria-label', `Stop ${i + 1}, not reached yet`);
+        else link?.removeAttribute('aria-label');
+      });
+      // A campaign he hasn't reached at all has its name and dates blacked out too, so
+      // the headings don't give away where he goes next.
+      document.querySelectorAll<HTMLElement>('.camp').forEach((camp) => {
+        const items = camp.querySelectorAll('[data-list-stop]');
+        const hidden = fog && items.length > 0 && [...items].every((li) => li.classList.contains('is-censored'));
+        camp.classList.toggle('is-censored', hidden);
+        const h = camp.querySelector('h3');
+        if (hidden) h?.setAttribute('aria-label', 'Campaign not reached yet');
+        else h?.removeAttribute('aria-label');
+      });
+      last = cur;
+    }
+    // The switch reads ROUTE: on shows the whole route, off brings the fog down.
+    fogBtn.addEventListener('click', () => {
+      fog = !fog;
+      fogBtn.setAttribute('aria-checked', String(!fog));
+      applyFog();
+    });
+    new MutationObserver(applyFog).observe(card, { attributeFilter: ['data-current'] });
+  }
+
+  // VIEW: the left of the console is a fixed window holding the map and the list
+  // side by side; VIEW slides one out and the other in. The stop card stays at the
+  // right in both. The whole console is sized to the window, so nothing on the page
+  // changes size when the view changes.
+  const viewSel = document.querySelector<HTMLButtonElement>('[data-view-toggle]');
+  const consoleEl = document.querySelector<HTMLElement>('.console');
+  if (viewSel && consoleEl) {
+    const panelWrap = consoleEl.querySelector<HTMLElement>('.panel-wrap')!;
+    const mapPane = consoleEl.querySelector<HTMLElement>('[data-pane="map"]')!;
+    const listPane = consoleEl.querySelector<HTMLElement>('[data-pane="itinerary"]')!;
+    const frameEl = mapPane.querySelector<HTMLElement>('.map__frame')!;
+    const svgEl = mapPane.querySelector<SVGSVGElement>('.map__svg')!;
+    const wide = window.matchMedia('(min-width: 1000px)');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const MIN_FRAME = 520;
+
+    // The console fills the window below the control bar.
+    const sizeFrame = () => {
+      const h = window.innerHeight - panelWrap.offsetHeight - 20 - 20 - 8;
+      consoleEl.style.setProperty('--frame-h', `${Math.max(MIN_FRAME, Math.round(h))}px`);
+    };
+    // The map is drawn out to fill its window. Its own extent stays centered, and
+    // the window shows more of the land and sea around it on whichever sides it has
+    // room. The grid letters in the margin follow the squares.
+    const MAP = { w: svgEl.viewBox.baseVal.width, h: svgEl.viewBox.baseVal.height };
+    const cols = [...mapPane.querySelectorAll<HTMLElement>('[data-cols] > span')];
+    const rows = [...mapPane.querySelectorAll<HTMLElement>('[data-rows] > span')];
+    const fitMap = () => {
+      const w = frameEl.clientWidth;
+      const h = frameEl.clientHeight;
+      if (!w || !h) return;
+      const aspect = w / h;
+      let vw = MAP.w;
+      let vh = MAP.h;
+      if (aspect < MAP.w / MAP.h) vh = MAP.w / aspect;
+      else vw = MAP.h * aspect;
+      const vx = (MAP.w - vw) / 2;
+      const vy = (MAP.h - vh) / 2;
+      svgEl.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
+      cols.forEach((c) => (c.style.left = `${((Number(c.dataset.x) - vx) / vw) * 100}%`));
+      rows.forEach((r) => (r.style.top = `${((Number(r.dataset.y) - vy) / vh) * 100}%`));
+      window.dispatchEvent(new Event('mapfit'));
+    };
+    sizeFrame();
+    fitMap();
+    window.addEventListener('resize', sizeFrame);
+    new ResizeObserver(fitMap).observe(frameEl);
+
+    const setView = (key: 'map' | 'itinerary') => {
+      const map = key === 'map';
+      consoleEl.dataset.view = key;
+      mapPane.inert = !map;
+      listPane.inert = map;
+      viewSel.dataset.up = String(map);
+      // The glass and its magnification work on the map only. In the list their
+      // plates go blank, staying in their slots.
+      consoleEl.querySelectorAll<HTMLElement>('[data-loupe-btn], [data-selector]').forEach((b) => {
+        b.inert = !map;
+        b.classList.toggle('is-idle', !map);
+      });
+      viewSel.setAttribute('aria-label', map ? 'View: map. Press for the list of stops' : 'View: list of stops. Press for the map');
+      // The list arrives already showing the current stop.
+      if (!map && card?.dataset.current) bringToTop(card.dataset.current, true);
+      // Bring the console fully into view if part of it is off the top or bottom.
+      const r = consoleEl.getBoundingClientRect();
+      if (wide.matches && (r.top < -1 || r.top > window.innerHeight - r.height + 1)) {
+        window.scrollBy({ top: r.top, behavior: still.matches ? 'auto' : 'smooth' });
+      }
+    };
+    viewSel.addEventListener('click', () => setView(consoleEl.dataset.view === 'map' ? 'itinerary' : 'map'));
+  }
 </script>
 
 <style>
   .route {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 20px; /* the same gap as above, below and beside every sheet in the console */
     align-items: start;
   }
   @media (min-width: 1000px) {
     .route {
       grid-template-columns: minmax(0, 1fr) 360px;
+      }
+    /* The console's working area is one fixed size, filling the window below the
+       control bar (set by the script). */
+    .route {
+      height: var(--frame-h, 640px);
+    }
+  }
+  /* The left window: the map and the list side by side on one strip, one of them in
+     view. The window clips the strip a little outside the sheets so their edges and
+     shadows still show. */
+  .stage {
+    position: relative;
+    min-width: 0;
+    height: 70vh;
+    margin: -5px;
+    padding: 5px;
+    overflow: hidden;
+  }
+  @media (min-width: 1000px) {
+    .stage {
+      height: auto;
+    }
+  }
+  .strip {
+    display: flex;
+    gap: 40px;
+    height: 100%;
+    transition: transform 560ms cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .strip > * {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 100%;
+  }
+  .console[data-view='itinerary'] .strip {
+    transform: translateX(calc(-100% - 40px));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .strip {
+      transition: none;
+    }
+  }
+  /* The map is printed as a sheet: a title line across the top, the map inside a
+     double neat line with its grid letters and numbers in the margin, and the legend
+     in the margin below. */
+  .map {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 16px 10px;
+  }
+  .sheet__title {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 0 6px 18px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .sheet__body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    padding: 16px 0 0 18px;
+  }
+  .sheet__cols,
+  .sheet__rows {
+    position: absolute;
+    font-family: var(--font-type);
+    font-size: 12px;
+    line-height: 1;
+    color: var(--muted);
+  }
+  .sheet__cols {
+    top: 0;
+    left: 22px;
+    right: 4px;
+    height: 14px;
+  }
+  .sheet__rows {
+    top: 20px;
+    bottom: 4px;
+    left: 0;
+    width: 14px;
+  }
+  .sheet__cols span,
+  .sheet__rows span {
+    position: absolute;
+  }
+  .sheet__cols span {
+    transform: translateX(-50%);
+  }
+  .sheet__rows span {
+    left: 2px;
+    transform: translateY(-50%);
+  }
+  .map .map__frame {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #dfe1d6;
+    /* The neat line: a heavy rule with a fine one inside it. */
+    border: 1.5px solid var(--ink);
+    box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 2.6px var(--ink);
+  }
+  .map .map__svg {
+    width: 100%;
+    height: 100%;
+  }
+  .map .map__legend {
+    margin: 8px 0 0 18px;
+    padding: 6px 2px 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+  /* The list scrolls inside its window, under the fold and the acetate, which stay
+     put. Scrolling stops at its ends and does not carry on into the page. */
+  .list__scroll {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 26px 18px;
+    box-sizing: border-box;
+    scrollbar-color: #6b6f52 transparent;
+  }
+  .list__scroll:focus-visible {
+    outline: 3px solid var(--stamp);
+    outline-offset: -3px;
+  }
+  /* Controls that do nothing in the current view become blank plates: the plate
+     stays in its slot and only its switch and lettering go. */
+  .ctl svg,
+  .ctl .ctl__label {
+    transition: opacity 240ms ease;
+  }
+  .ctl.is-idle svg,
+  .ctl.is-idle .ctl__label {
+    opacity: 0;
+  }
+  .ctl.is-idle {
+    cursor: default;
+  }
+  .ctl.is-idle:hover {
+    background-color: #52573e;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ctl svg,
+    .ctl .ctl__label {
+      transition: none;
     }
   }
   .map {
     margin: 0;
-    padding: 10px;
+  }
+  .map__frame {
+    position: relative;
+  }
+  /* Map controls: an olive panel in the style of a field radio's front panel. Each
+     switch and the nameplate is its own plate bolted to it. The panel sits above the
+     map and sticks to the top of the window, so the switches stay in reach while the
+     stop list scrolls under them. */
+  .panel-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    /* Shifted left by the depth of its own edge, so the edge it shows below and to
+       the right ends at the console's right side. */
+    margin: -1.5px 5.5px 0 -8.5px;
+  }
+  .panel {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: stretch;
+    gap: 14px;
+    padding: 14px 28px 18px 86px;
+    /* The holder plate: painted like the plates bolted to it, in a darker, greener
+       olive, with its own corner screws and a few scratches. Its texture is one large
+       image covering the whole plate, so it never repeats. */
+    background-color: #3c4330;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='120' preserveAspectRatio='none'%3E%3Cg stroke='%23cfc8a8' stroke-linecap='round' fill='none'%3E%3Cpath d='M118 34 L201 22' stroke-width='0.7' opacity='0.35'/%3E%3Cpath d='M126 38 L170 32' stroke-width='0.5' opacity='0.25'/%3E%3Cpath d='M612 88 L690 97' stroke-width='0.7' opacity='0.3'/%3E%3Cpath d='M402 18 L431 31' stroke-width='0.6' opacity='0.25'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3CradialGradient id='d1' cx='0.38' cy='0.32' r='0.75'%3E%3Cstop offset='0' stop-color='%23a39d8c'/%3E%3Cstop offset='0.55' stop-color='%235b574c'/%3E%3Cstop offset='1' stop-color='%232b2822'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='7.6' r='5.6' fill='%2314120d' opacity='0.45'/%3E%3Ccircle cx='7' cy='7' r='5.4' fill='url%28%23d1%29'/%3E%3Cg transform='rotate%2818 7 7%29'%3E%3Crect x='1.9' y='6.35' width='10.2' height='1.3' rx='0.5' fill='%2317150f'/%3E%3Crect x='1.9' y='7.55' width='10.2' height='0.45' fill='%23c4bea9' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3CradialGradient id='d2' cx='0.38' cy='0.32' r='0.75'%3E%3Cstop offset='0' stop-color='%23a39d8c'/%3E%3Cstop offset='0.55' stop-color='%235b574c'/%3E%3Cstop offset='1' stop-color='%232b2822'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='7.6' r='5.6' fill='%2314120d' opacity='0.45'/%3E%3Ccircle cx='7' cy='7' r='5.4' fill='url%28%23d2%29'/%3E%3Cg transform='rotate%28-35 7 7%29'%3E%3Crect x='1.9' y='6.35' width='10.2' height='1.3' rx='0.5' fill='%2317150f'/%3E%3Crect x='1.9' y='7.55' width='10.2' height='0.45' fill='%23c4bea9' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3CradialGradient id='d3' cx='0.38' cy='0.32' r='0.75'%3E%3Cstop offset='0' stop-color='%23a39d8c'/%3E%3Cstop offset='0.55' stop-color='%235b574c'/%3E%3Cstop offset='1' stop-color='%232b2822'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='7.6' r='5.6' fill='%2314120d' opacity='0.45'/%3E%3Ccircle cx='7' cy='7' r='5.4' fill='url%28%23d3%29'/%3E%3Cg transform='rotate%2862 7 7%29'%3E%3Crect x='1.9' y='6.35' width='10.2' height='1.3' rx='0.5' fill='%2317150f'/%3E%3Crect x='1.9' y='7.55' width='10.2' height='0.45' fill='%23c4bea9' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3CradialGradient id='d4' cx='0.38' cy='0.32' r='0.75'%3E%3Cstop offset='0' stop-color='%23a39d8c'/%3E%3Cstop offset='0.55' stop-color='%235b574c'/%3E%3Cstop offset='1' stop-color='%232b2822'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='7.6' r='5.6' fill='%2314120d' opacity='0.45'/%3E%3Ccircle cx='7' cy='7' r='5.4' fill='url%28%23d4%29'/%3E%3Cg transform='rotate%28-8 7 7%29'%3E%3Crect x='1.9' y='6.35' width='10.2' height='1.3' rx='0.5' fill='%2317150f'/%3E%3Crect x='1.9' y='7.55' width='10.2' height='0.45' fill='%23c4bea9' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='240' viewBox='0 0 1600 240'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.02' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0.13  0 0 0 0 0.14  0 0 0 0 0.09  0 0 0 0.7 -0.22'/%3E%3C/filter%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='31'/%3E%3CfeColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.07  0 0 0 -3 1.7'/%3E%3C/filter%3E%3Crect width='1600' height='240' filter='url%28%23m%29'/%3E%3Crect width='1600' height='240' filter='url%28%23s%29' opacity='0.22'/%3E%3C/svg%3E");
+    background-position:
+      0 0,
+      6px 6px,
+      calc(100% - 6px) 6px,
+      6px calc(100% - 6px),
+      calc(100% - 6px) calc(100% - 6px),
+      center;
+    background-size: 100% 100%, 14px 14px, 14px 14px, 14px 14px, 14px 14px, cover;
+    background-repeat: no-repeat;
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    box-shadow:
+      /* A thick raised plate, built like the plates bolted to it: a bevel lit along
+         the top and left, shaded along the bottom and right, then the plate's own
+         edge showing below and to the right, and the shadow it throws on the sheets. */
+      inset 0 2px 0 rgb(240 234 205 / 0.2),
+      inset 2px 0 0 rgb(240 234 205 / 0.1),
+      inset 0 -2px 0 rgb(14 13 9 / 0.45),
+      inset -2px 0 0 rgb(14 13 9 / 0.3),
+      inset 0 6px 8px rgb(240 234 205 / 0.06),
+      inset 0 -8px 10px rgb(14 13 9 / 0.22),
+      1px 1px 0 #34372a,
+      2px 2px 0 #2f3225,
+      3px 3px 0 #2b2d20,
+      4px 4px 0 #27291c,
+      5px 5px 0 #232518,
+      6px 6px 0 #1f2015,
+      7px 7.5px 0 var(--ink),
+      6px 11px 14px rgb(0 0 0 / 0.45),
+      8px 22px 30px rgb(0 0 0 / 0.22);
+  }
+  /* Bolted plates, after the field-grey panels on wartime radio gear: painted steel
+     with uneven, slightly mottled paint, edges rubbed through to lighter metal, and a
+     domed slotted screw in each corner, each turned a different way. */
+  .panel__plate,
+  .ctl {
+    box-sizing: border-box;
+    width: 128px;
+    height: 128px;
+    border: 1px solid #23211a;
+    border-radius: 3px;
+    background-color: #52573e;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3CradialGradient id='d1' cx='0.38' cy='0.32' r='0.75'%3E%3Cstop offset='0' stop-color='%23a39d8c'/%3E%3Cstop offset='0.55' stop-color='%235b574c'/%3E%3Cstop offset='1' stop-color='%232b2822'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='7.6' r='5.6' fill='%2314120d' opacity='0.45'/%3E%3Ccircle cx='7' cy='7' r='5.4' fill='url%28%23d1%29'/%3E%3Cg transform='rotate%2818 7 7%29'%3E%3Crect x='1.9' y='6.35' width='10.2' height='1.3' rx='0.5' fill='%2317150f'/%3E%3Crect x='1.9' y='7.55' width='10.2' height='0.45' fill='%23c4bea9' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3CradialGradient id='d2' cx='0.38' cy='0.32' r='0.75'%3E%3Cstop offset='0' stop-color='%23a39d8c'/%3E%3Cstop offset='0.55' stop-color='%235b574c'/%3E%3Cstop offset='1' stop-color='%232b2822'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='7.6' r='5.6' fill='%2314120d' opacity='0.45'/%3E%3Ccircle cx='7' cy='7' r='5.4' fill='url%28%23d2%29'/%3E%3Cg transform='rotate%28-35 7 7%29'%3E%3Crect x='1.9' y='6.35' width='10.2' height='1.3' rx='0.5' fill='%2317150f'/%3E%3Crect x='1.9' y='7.55' width='10.2' height='0.45' fill='%23c4bea9' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3CradialGradient id='d3' cx='0.38' cy='0.32' r='0.75'%3E%3Cstop offset='0' stop-color='%23a39d8c'/%3E%3Cstop offset='0.55' stop-color='%235b574c'/%3E%3Cstop offset='1' stop-color='%232b2822'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='7.6' r='5.6' fill='%2314120d' opacity='0.45'/%3E%3Ccircle cx='7' cy='7' r='5.4' fill='url%28%23d3%29'/%3E%3Cg transform='rotate%2862 7 7%29'%3E%3Crect x='1.9' y='6.35' width='10.2' height='1.3' rx='0.5' fill='%2317150f'/%3E%3Crect x='1.9' y='7.55' width='10.2' height='0.45' fill='%23c4bea9' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3CradialGradient id='d4' cx='0.38' cy='0.32' r='0.75'%3E%3Cstop offset='0' stop-color='%23a39d8c'/%3E%3Cstop offset='0.55' stop-color='%235b574c'/%3E%3Cstop offset='1' stop-color='%232b2822'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='7.6' r='5.6' fill='%2314120d' opacity='0.45'/%3E%3Ccircle cx='7' cy='7' r='5.4' fill='url%28%23d4%29'/%3E%3Cg transform='rotate%28-8 7 7%29'%3E%3Crect x='1.9' y='6.35' width='10.2' height='1.3' rx='0.5' fill='%2317150f'/%3E%3Crect x='1.9' y='7.55' width='10.2' height='0.45' fill='%23c4bea9' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='0.7' numOctaves='2' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.11  0 0 0 0 0.08  0 0 0 -3 1.75'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url%28%23s%29' opacity='0.35'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='0.018' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.21  0 0 0 0 0.14  0 0 0 1.1 -0.45'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url%28%23m%29'/%3E%3C/svg%3E");
+    background-position:
+      5px 5px,
+      calc(100% - 5px) 5px,
+      5px calc(100% - 5px),
+      calc(100% - 5px) calc(100% - 5px),
+      0 0,
+      0 0;
+    background-size: 14px 14px, 14px 14px, 14px 14px, 14px 14px, auto, auto;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+    /* Thick plates standing off the holder: a bevel catching light on the top and
+       left edges, the plate's own edge showing below and to the right, and a soft
+       shadow cast on the holder. */
+    box-shadow:
+      inset 1px 1px 0 rgb(240 234 205 / 0.24),
+      inset -1px -1px 0 rgb(14 13 9 / 0.38),
+      inset 3px 3px 5px rgb(240 234 205 / 0.06),
+      inset -3px -3px 6px rgb(14 13 9 / 0.15),
+      1px 1px 0 #36362a,
+      2px 2px 0 #2e2e20,
+      3px 3px 0 #282819,
+      4px 6px 9px rgb(8 8 4 / 0.42);
+  }
+  .panel__plate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.25;
+    letter-spacing: 0.1em;
+    color: #eedfa8;
+    text-shadow:
+      0 -1px 0 rgb(14 13 9 / 0.7),
+      0 1px 0 rgb(255 251 232 / 0.16);
+  }
+  .ctl {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+    padding: 6px;
+    color: #f3eedf;
+    cursor: pointer;
+  }
+  .ctl svg {
+    display: block;
+  }
+  .ctl:focus-visible {
+    outline: 3px solid #f3eedf;
+    outline-offset: 2px;
+  }
+  .ctl:hover {
+    background-color: #565b41;
+  }
+  .ctl__label {
+    font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    color: #eedfa8;
+    text-shadow:
+      0 -1px 0 rgb(14 13 9 / 0.7),
+      0 1px 0 rgb(255 251 232 / 0.16);
+  }
+  /* Marks on the plate: the active one is pale yellow and underlined, the others a
+     light straw that still reads at 4.5:1 on the olive. */
+  .ctl__mark {
+    font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    fill: #e0cf92;
+  }
+  .ctl__mark.is-on,
+  .ctl--toggle[aria-checked='true'] .ctl__on,
+  .ctl--toggle[aria-checked='false'] .ctl__off {
+    fill: #fff3c8;
+    text-decoration: underline;
+  }
+  /* A bat handle is thrown about 30 degrees from upright, so from the front it looks
+     shortened. It is seen from the same slight angle as the plates, whose edges show
+     below and to the right, so the handle's tip, standing out from the plate, leans
+     up and to the left of its pivot whichever way it is thrown. Thrown, it swings
+     through the pivot to the other side in one quick snap, with no bounce. */
+  .ctl__lever {
+    transform-origin: 40px 45px;
+    transform: skewX(-16deg) scaleY(-0.52);
+    transition: transform 80ms cubic-bezier(0.7, 0, 1, 1);
+  }
+  .ctl--toggle[aria-checked='true'] .ctl__lever,
+  .ctl--toggle[data-up='true'] .ctl__lever,
+  .master__switch[aria-checked='true'] .ctl__lever {
+    transform: skewX(12deg) scaleY(0.72);
+  }
+  /* The rotary knob turns to its next detent and stops dead. */
+  .selector__knob {
+    transform-origin: 40px 48px;
+    transition: transform 120ms cubic-bezier(0.5, 0, 0.75, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .selector__knob,
+    .ctl__lever {
+      transition: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .panel__plate {
+      display: none;
+    }
+  }
+  /* Fog of war. */
+  .map__svg :global(.is-fogged),
+  .loupe__view :global(.is-fogged) {
+    visibility: hidden;
+  }
+  /* Censored stops look struck through with a black marker, as a wartime censor
+     blacked out a letter: a rough-edged stroke with streaks, a little different on
+     each line. */
+  .camp__item.is-censored .camp__name,
+  .camp__item.is-censored .camp__date {
+    color: transparent;
+    user-select: none;
+    align-self: start;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-5%25' y='-30%25' width='110%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06 0.4' numOctaves='2' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5'/%3E%3C/filter%3E%3Cg filter='url%28%23r%29'%3E%3Cpath d='M4 5.6 Q120 3 236 4.4 L237 18.4 Q120 21 3 19.6 Z' fill='%23151310'/%3E%3Cpath d='M10 8 L230 7.6' stroke='%232c2a24' stroke-width='1.2' opacity='0.7'/%3E%3Cpath d='M8 15 L232 15.4' stroke='%232c2a24' stroke-width='1' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E") 0 0.1em / 100% 1.55em repeat-y;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 3px;
+  }
+  .camp.is-censored .camp__stamp,
+  .camp.is-censored .camp__dates {
+    color: transparent;
+    border-color: transparent;
+    user-select: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-5%25' y='-30%25' width='110%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06 0.4' numOctaves='2' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5'/%3E%3C/filter%3E%3Cg filter='url%28%23r%29'%3E%3Cpath d='M4 5.6 Q120 3 236 4.4 L237 18.4 Q120 21 3 19.6 Z' fill='%23151310'/%3E%3Cpath d='M10 8 L230 7.6' stroke='%232c2a24' stroke-width='1.2' opacity='0.7'/%3E%3Cpath d='M8 15 L232 15.4' stroke='%232c2a24' stroke-width='1' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E") 0 50% / 100% 1.4em no-repeat;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .camp__item.is-censored:nth-child(3n + 2) .camp__name,
+  .camp__item.is-censored:nth-child(3n + 2) .camp__date {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-5%25' y='-30%25' width='110%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06 0.4' numOctaves='2' seed='11'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5'/%3E%3C/filter%3E%3Cg filter='url%28%23r%29'%3E%3Cpath d='M4 4.2 Q120 3 236 5.8 L237 19.8 Q120 21 3 18.2 Z' fill='%23151310'/%3E%3Cpath d='M10 8 L230 6.2' stroke='%232c2a24' stroke-width='1.2' opacity='0.7'/%3E%3Cpath d='M8 15 L232 16.8' stroke='%232c2a24' stroke-width='1' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .camp__item.is-censored:nth-child(3n) .camp__name,
+  .camp__item.is-censored:nth-child(3n) .camp__date {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-5%25' y='-30%25' width='110%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06 0.4' numOctaves='2' seed='27'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5'/%3E%3C/filter%3E%3Cg filter='url%28%23r%29'%3E%3Cpath d='M4 6.1 Q120 3 236 3.9 L237 17.9 Q120 21 3 20.1 Z' fill='%23151310'/%3E%3Cpath d='M10 8 L230 8.1' stroke='%232c2a24' stroke-width='1.2' opacity='0.7'/%3E%3Cpath d='M8 15 L232 14.9' stroke='%232c2a24' stroke-width='1' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  /* The STOP plate: a mechanical counter window over two bakelite push buttons. */
+  .ctl--nav {
+    cursor: default;
+    gap: 6px;
+  }
+  .ctl--nav:hover {
+    background-color: #52573e;
+  }
+  .counter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  /* The drum counter: white numerals on black wheels behind one small window in the
+     plate, a thin bar of the plate between the wheels, and shading at the top and
+     bottom of the window where the wheels curve away. */
+  .counter__window {
+    position: relative;
+    display: inline-flex;
+    gap: 3px;
+    padding: 0 3px;
+    border-radius: 2px;
+    background: #4a4f37;
+    box-shadow:
+      inset 0 0 0 1px #0c0c08,
+      inset 0 2px 3px rgb(0 0 0 / 0.7),
+      0 1px 0 rgb(240 234 205 / 0.22);
+  }
+  .counter__window::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.1) 0, rgb(255 255 255 / 0) 30%),
+      linear-gradient(180deg, rgb(0 0 0 / 0.7) 0, rgb(0 0 0 / 0) 28%, rgb(0 0 0 / 0) 70%, rgb(0 0 0 / 0.75) 100%);
+    box-shadow: inset 0 0 0 1px #0c0c08;
+  }
+  /* Each wheel is a real ten-sided drum turned in 3D, so the digits above and below
+     the one showing curve away out of sight. */
+  .wheel {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    width: 17px;
+    height: 30px;
+    background: #0b0a08;
+    perspective: 90px;
+  }
+  /* The drum's surface catching light across its middle and falling into shadow as
+     it curves away at the top and bottom of the window. */
+  .wheel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgb(0 0 0 / 0.85) 0%,
+      rgb(0 0 0 / 0.35) 22%,
+      rgb(255 255 255 / 0.05) 45%,
+      rgb(255 255 255 / 0.05) 55%,
+      rgb(0 0 0 / 0.35) 78%,
+      rgb(0 0 0 / 0.85) 100%
+    );
+  }
+  .wheel__drum {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: translateZ(-34px) rotateX(var(--a));
+    transition: transform 220ms cubic-bezier(0.3, 0, 0.25, 1.15);
+  }
+  .wheel__face {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 3.75px;
+    height: 22.5px;
+    backface-visibility: hidden;
+    transform: rotateX(var(--f)) translateZ(34px);
+    background: #17160f;
+    font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 22.5px;
+    text-align: center;
+    color: #f1ecd8;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wheel__drum {
+      transition: none;
+    }
+  }
+  .counter__of {
+    font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: #eedfa8;
+    text-shadow:
+      0 -1px 0 rgb(14 13 9 / 0.7),
+      0 1px 0 rgb(255 251 232 / 0.16);
+  }
+  .pushbtns {
+    display: flex;
+    gap: 12px;
+    margin-top: 2px;
+  }
+  .pushbtn {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .pushbtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    border-radius: 4px;
+  }
+  .pushbtn svg {
+    display: block;
+  }
+  .pushbtn__label {
+    font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: #eedfa8;
+    text-shadow:
+      0 -1px 0 rgb(14 13 9 / 0.7),
+      0 1px 0 rgb(255 251 232 / 0.16);
+  }
+  .pushbtn:hover .pushbtn__label {
+    color: #fff3c8;
+  }
+  .pushbtn:focus-visible {
+    outline: 3px solid #f3eedf;
+    outline-offset: 1px;
+  }
+  /* The magnifying glass: a brass-rimmed lens with a handle. */
+  .loupe {
+    --size: 325px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 4;
+    box-shadow:
+      0 0 0 5px #b8933a,
+      0 0 0 7px #6e5420,
+      0 0 0 9px #d9bf72,
+      0 14px 30px rgb(43 38 32 / 0.45);
+    will-change: transform;
+  }
+  .loupe[hidden] {
+    display: none;
+  }
+  /* Detail: hidden on the full map, drawn under the glass. Sizes are in map units,
+     so under the 1.9x glass 6 units reads at about 9 px on a desktop screen. */
+  .detail {
+    display: none;
+  }
+  .loupe__view :global(.detail) {
+    display: inline;
+  }
+  .loupe__view :global(.k) {
+    transform: scale(var(--k, 1));
+  }
+  /* The map's own labels keep about their full-map size under the glass. */
+  .loupe__view :global(.gridlabel) {
+    font-size: calc(13px * var(--inv, 1));
+  }
+  .loupe__view :global(.edgelabel) {
+    font-size: calc(15px * var(--inv, 1));
+  }
+  .detail__region {
+    font-family: var(--font-stencil);
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    fill: var(--ink);
+    opacity: 0.55;
+  }
+  .detail__sea {
+    font-family: var(--font-type);
+    font-size: 9.5px;
+    letter-spacing: 0.3em;
+    font-style: italic;
+    fill: var(--blue);
+    opacity: 0.7;
+  }
+  .detail__river {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 1.1px;
+    opacity: 0.7;
+  }
+  .detail__rivername {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 7px;
+    fill: var(--blue);
+    paint-order: stroke;
+    stroke: var(--card);
+    stroke-width: 1.6px;
+  }
+  .detail__city rect {
+    fill: var(--ink);
+
+  }
+  .detail__city text {
+    font-family: var(--font-type);
+    font-size: 7.5px;
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--card);
+    stroke-width: 2px;
+  }
+  .detail__op {
+    font-family: var(--font-stencil);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    fill: var(--stamp);
+  }
+  .detail__date {
+    font-family: var(--font-type);
+    font-size: 6.5px;
+    fill: var(--stamp);
+  }
+  .detail__linepath {
+    fill: none;
+    stroke-width: 2.2px;
+  }
+  .detail__linename {
+    font-family: var(--font-stencil);
+    font-size: 7px;
+    letter-spacing: 0.12em;
+  }
+  path.detail__line--enemy {
+    stroke: var(--stamp);
+    stroke-dasharray: 1.5 2.5;
+    stroke-linecap: round;
+  }
+  text.detail__line--enemy {
+    fill: var(--stamp);
+  }
+  path.detail__line--friendly {
+    stroke: var(--blue);
+  }
+  text.detail__line--friendly {
+    fill: var(--blue);
+  }
+  .detail__scale .fill {
+    fill: var(--ink);
+  }
+  .detail__scale .open {
+    fill: var(--card);
+    stroke: var(--ink);
+    stroke-width: 0.8px;
+  }
+  .detail__scale text,
+  .detail__north text {
+    font-family: var(--font-type);
+    font-size: 6.5px;
+    fill: var(--ink);
+  }
+  .detail__north path {
+    fill: var(--ink);
+  }
+  .loupe__view :global(*) {
+    vector-effect: non-scaling-stroke;
+  }
+  .loupe__view :global(.stop.is-current .stop__dot) {
+    r: calc(4.5px * var(--k, 1)) !important;
+  }
+  /* The lens can hang past the map's edge; keep that from widening the page. */
+  :global(main) {
+    overflow-x: clip;
+  }
+  .loupe__view {
+    background: var(--paper);
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+  .loupe::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.3), transparent 38%),
+      radial-gradient(circle at 50% 50%, transparent 62%, rgb(60 40 10 / 0.18) 100%);
+    z-index: 1;
+  }
+  .loupe::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 125px;
+    left: calc(50% - 15px);
+    top: calc(100% - 6px);
+    border-radius: 6px 6px 10px 10px;
+    background: linear-gradient(90deg, #4a2c14, #7a4a22 45%, #3c2310);
+    box-shadow: 0 0 0 3px #b8933a inset, 0 8px 16px rgb(43 38 32 / 0.35);
+    transform-origin: 50% calc(var(--size) / -2 + 6px);
+    transform: rotate(-38deg);
+  }
+  /* Phones and touch screens: no magnifying glass for now. */
+  @media (max-width: 700px), (hover: none) {
+    [data-loupe-btn],
+    [data-selector],
+    .loupe {
+      display: none !important;
+    }
   }
   .map__svg {
     width: 100%;
@@ -225,19 +1669,23 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     font-size: 13px;
     fill: var(--muted);
   }
-  .leg {
-    stroke: var(--olive);
-    stroke-width: 2.6;
-    stroke-linecap: round;
+  /* Route arrows in the style of the 3rd Division's campaign map: solid red for moves
+     over land, hollow red outlines for moves by sea. */
+  .leg__line {
+    fill: none;
+    stroke: none;
   }
-  .leg--sea {
-    stroke: var(--blue);
-    stroke-width: 2;
-    stroke-dasharray: 7 6;
+  .leg__arrow {
+    fill: var(--stamp);
   }
-  .leg--record {
-    stroke: var(--rule-strong);
-    stroke-dasharray: 2 5;
+  .leg--sea .leg__arrow {
+    fill: var(--card);
+    stroke: var(--stamp);
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+  }
+  .leg--record .leg__arrow {
+    opacity: 0.45;
   }
   .stop__hit {
     fill: transparent;
@@ -292,10 +1740,280 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     gap: 8px;
   }
 
+  /* The steel console: one olive steel unit, the full width of the content. The
+     control bar is its top edge and stays stuck to the top of the window while the
+     rest scrolls. Below it the map, the stop card and the list of stops are paper
+     sheets set into the steel, each under clear acetate and held by corner clips. */
+  .console {
+    position: relative;
+    padding-bottom: 20px;
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    background-color: #3c4330;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='240' viewBox='0 0 1600 240'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.02' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0.13  0 0 0 0 0.14  0 0 0 0 0.09  0 0 0 0.7 -0.22'/%3E%3C/filter%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='31'/%3E%3CfeColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.07  0 0 0 -3 1.7'/%3E%3C/filter%3E%3Crect width='1600' height='240' filter='url%28%23m%29'/%3E%3Crect width='1600' height='240' filter='url%28%23s%29' opacity='0.22'/%3E%3C/svg%3E");
+    background-size: cover;
+    box-shadow: inset 0 0 0 1px rgb(214 205 170 / 0.07), inset 0 0 14px rgb(0 0 0 / 0.35), 0 6px 14px rgb(42 37 25 / 0.25);
+  }
+  /* The sheets under the control bar. While the view changes they are clipped at
+     the bar's lower edge, so a sheet that leaves slides under the bar and out of
+     sight. */
+  .sheets {
+    padding-top: 20px;
+  }
+  .sheets > .route {
+    margin-inline: 20px;
+  }
+  /* Pilot lamps on the on/off plates: dull amber off, glowing amber on. */
+  .lamp__jewel {
+    fill: url(#hw-lamp-off);
+    transition: fill 120ms ease;
+  }
+  .ctl--toggle[aria-checked='true'] .lamp__jewel,
+  .ctl--toggle[data-up='true'] .lamp--map .lamp__jewel,
+  .ctl--toggle[data-up='false'] .lamp--list .lamp__jewel {
+    fill: url(#hw-lamp-on);
+    filter: url(#hw-glow);
+  }
+
+  /* The master switch in the bar's left corner: a pilot lamp, a small bat-handle
+     toggle on the bare steel, and its lettering. */
+  .master {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 22px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 46px;
+  }
+  .master[hidden] {
+    display: none;
+  }
+  .master__lamp {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    /* A faceted jewel in a chrome bezel: dull amber when off. */
+    background: radial-gradient(circle at 38% 32%, #8a6a3a 0, #4a3315 55%, #2a1c0a 100%);
+    box-shadow:
+      0 0 0 2px #9c9f97,
+      0 0 0 3px #3a3b35,
+      1px 2px 3px 3px rgb(0 0 0 / 0.35),
+      inset 0 -2px 3px rgb(0 0 0 / 0.5);
+    transition: background 180ms ease, box-shadow 180ms ease;
+  }
+  .console:fullscreen .master__lamp {
+    background: radial-gradient(circle at 38% 32%, #fff4c9 0, #ffbf3f 35%, #e07a10 75%, #8a3d05 100%);
+    box-shadow:
+      0 0 0 2px #9c9f97,
+      0 0 0 3px #3a3b35,
+      0 0 10px 4px rgb(255 170 50 / 0.55),
+      inset 0 -2px 3px rgb(120 50 0 / 0.4);
+  }
+  .master__switch {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .master__switch svg {
+    display: block;
+  }
+  .master__switch:focus-visible {
+    outline: 3px solid #f3eedf;
+    outline-offset: 2px;
+  }
+  .master__label {
+    font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    text-align: center;
+    color: #eedfa8;
+    text-shadow:
+      0 -1px 0 rgb(14 13 9 / 0.7),
+      0 1px 0 rgb(255 251 232 / 0.16);
+  }
+
+  /* Full screen: the console fills the screen edge to edge. */
+  .console:fullscreen {
+    overflow-y: auto;
+    border: 0;
+    border-radius: 0;
+    padding-top: 10px;
+  }
+  .console:fullscreen .panel-wrap {
+    margin-inline: 10px 17px;
+  }
+  /* VIEW sits beside the nameplate; the working controls stay at the right. When a
+     whole row of plates fits, blanks fill the slots between and every gap is equal. */
+  [data-view-toggle] {
+    margin-right: auto;
+  }
+  .panel.is-even {
+    justify-content: space-between;
+  }
+  .panel.is-even [data-view-toggle] {
+    margin-right: 0;
+  }
+  .panel__plate--blank[hidden] {
+    display: none;
+  }
+  /* VIEW settings: hide the itinerary, or the map and the card. */
+
+  .tacked {
+    position: relative;
+    border: 1px solid #1b1a12;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25), 0 0 0 3px #2d3222, 0 0 0 4px rgb(214 205 170 / 0.12), inset 0 3px 8px rgb(0 0 0 / 0.3);
+  }
+  .tacked::after {
+    content: '';
+    position: absolute;
+    /* Reaching a little past the sheet, so the clips sit over its edge and the
+       steel around it. */
+    inset: -3px;
+    z-index: 6;
+    pointer-events: none;
+    background-image:
+      url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='34'%20height='34'%20viewBox='0%200%2034%2034'%3E%3Cdefs%3E%3ClinearGradient%20id='p'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%236a6f53'/%3E%3Cstop%20offset='1'%20stop-color='%233d412e'/%3E%3C/linearGradient%3E%3CradialGradient%20id='s'%20cx='0.38'%20cy='0.32'%20r='0.75'%3E%3Cstop%20offset='0'%20stop-color='%23a39d8c'/%3E%3Cstop%20offset='0.55'%20stop-color='%235b574c'/%3E%3Cstop%20offset='1'%20stop-color='%232b2822'/%3E%3C/radialGradient%3E%3Cfilter%20id='b'%20x='-20%25'%20y='-20%25'%20width='140%25'%20height='140%25'%3E%3CfeGaussianBlur%20stdDeviation='1.1'/%3E%3C/filter%3E%3C/defs%3E%3Cg%20transform='translate%281.4%202%29%20rotate%280%2017%2017%29'%20opacity='0.45'%20filter='url%28%23b%29'%3E%3Cpath%20d='M0.6%200.6%20H29%20Q31%200.6%2029.6%202%20L2%2029.6%20Q0.6%2031%200.6%2029%20Z'%20fill='%230b0a06'/%3E%3C/g%3E%3Cg%20transform='rotate%280%2017%2017%29'%3E%3Cpath%20d='M0.6%200.6%20H29%20Q31%200.6%2029.6%202%20L2%2029.6%20Q0.6%2031%200.6%2029%20Z'%20fill='url%28%23p%29'%20stroke='%231b1a12'%20stroke-width='0.9'/%3E%3Cpath%20d='M27.6%202.6%20L2.6%2027.6'%20stroke='%23ece3c4'%20stroke-opacity='0.32'%20stroke-width='1'/%3E%3Cpath%20d='M26.4%202.4%20L2.4%2026.4'%20stroke='%230e0d09'%20stroke-opacity='0.25'%20stroke-width='0.8'/%3E%3Cpath%20d='M1.6%201.6%20H26'%20stroke='%23ece3c4'%20stroke-opacity='0.22'%20stroke-width='0.8'/%3E%3Ccircle%20cx='9.4'%20cy='10'%20r='4.1'%20fill='%2314120d'%20opacity='0.45'/%3E%3Ccircle%20cx='9.4'%20cy='9.4'%20r='3.9'%20fill='url%28%23s%29'/%3E%3Cg%20transform='rotate%2824%209.4%209.4%29'%3E%3Crect%20x='6'%20y='8.9'%20width='6.8'%20height='1'%20rx='0.4'%20fill='%2317150f'/%3E%3Crect%20x='6'%20y='9.85'%20width='6.8'%20height='0.35'%20fill='%23c4bea9'%20opacity='0.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='34'%20height='34'%20viewBox='0%200%2034%2034'%3E%3Cdefs%3E%3ClinearGradient%20id='p'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%236a6f53'/%3E%3Cstop%20offset='1'%20stop-color='%233d412e'/%3E%3C/linearGradient%3E%3CradialGradient%20id='s'%20cx='0.38'%20cy='0.32'%20r='0.75'%3E%3Cstop%20offset='0'%20stop-color='%23a39d8c'/%3E%3Cstop%20offset='0.55'%20stop-color='%235b574c'/%3E%3Cstop%20offset='1'%20stop-color='%232b2822'/%3E%3C/radialGradient%3E%3Cfilter%20id='b'%20x='-20%25'%20y='-20%25'%20width='140%25'%20height='140%25'%3E%3CfeGaussianBlur%20stdDeviation='1.1'/%3E%3C/filter%3E%3C/defs%3E%3Cg%20transform='translate%281.4%202%29%20rotate%2890%2017%2017%29'%20opacity='0.45'%20filter='url%28%23b%29'%3E%3Cpath%20d='M0.6%200.6%20H29%20Q31%200.6%2029.6%202%20L2%2029.6%20Q0.6%2031%200.6%2029%20Z'%20fill='%230b0a06'/%3E%3C/g%3E%3Cg%20transform='rotate%2890%2017%2017%29'%3E%3Cpath%20d='M0.6%200.6%20H29%20Q31%200.6%2029.6%202%20L2%2029.6%20Q0.6%2031%200.6%2029%20Z'%20fill='url%28%23p%29'%20stroke='%231b1a12'%20stroke-width='0.9'/%3E%3Cpath%20d='M27.6%202.6%20L2.6%2027.6'%20stroke='%23ece3c4'%20stroke-opacity='0.32'%20stroke-width='1'/%3E%3Cpath%20d='M26.4%202.4%20L2.4%2026.4'%20stroke='%230e0d09'%20stroke-opacity='0.25'%20stroke-width='0.8'/%3E%3Cpath%20d='M1.6%201.6%20H26'%20stroke='%23ece3c4'%20stroke-opacity='0.22'%20stroke-width='0.8'/%3E%3Ccircle%20cx='9.4'%20cy='10'%20r='4.1'%20fill='%2314120d'%20opacity='0.45'/%3E%3Ccircle%20cx='9.4'%20cy='9.4'%20r='3.9'%20fill='url%28%23s%29'/%3E%3Cg%20transform='rotate%28-40%209.4%209.4%29'%3E%3Crect%20x='6'%20y='8.9'%20width='6.8'%20height='1'%20rx='0.4'%20fill='%2317150f'/%3E%3Crect%20x='6'%20y='9.85'%20width='6.8'%20height='0.35'%20fill='%23c4bea9'%20opacity='0.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='34'%20height='34'%20viewBox='0%200%2034%2034'%3E%3Cdefs%3E%3ClinearGradient%20id='p'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%236a6f53'/%3E%3Cstop%20offset='1'%20stop-color='%233d412e'/%3E%3C/linearGradient%3E%3CradialGradient%20id='s'%20cx='0.38'%20cy='0.32'%20r='0.75'%3E%3Cstop%20offset='0'%20stop-color='%23a39d8c'/%3E%3Cstop%20offset='0.55'%20stop-color='%235b574c'/%3E%3Cstop%20offset='1'%20stop-color='%232b2822'/%3E%3C/radialGradient%3E%3Cfilter%20id='b'%20x='-20%25'%20y='-20%25'%20width='140%25'%20height='140%25'%3E%3CfeGaussianBlur%20stdDeviation='1.1'/%3E%3C/filter%3E%3C/defs%3E%3Cg%20transform='translate%281.4%202%29%20rotate%28270%2017%2017%29'%20opacity='0.45'%20filter='url%28%23b%29'%3E%3Cpath%20d='M0.6%200.6%20H29%20Q31%200.6%2029.6%202%20L2%2029.6%20Q0.6%2031%200.6%2029%20Z'%20fill='%230b0a06'/%3E%3C/g%3E%3Cg%20transform='rotate%28270%2017%2017%29'%3E%3Cpath%20d='M0.6%200.6%20H29%20Q31%200.6%2029.6%202%20L2%2029.6%20Q0.6%2031%200.6%2029%20Z'%20fill='url%28%23p%29'%20stroke='%231b1a12'%20stroke-width='0.9'/%3E%3Cpath%20d='M27.6%202.6%20L2.6%2027.6'%20stroke='%23ece3c4'%20stroke-opacity='0.32'%20stroke-width='1'/%3E%3Cpath%20d='M26.4%202.4%20L2.4%2026.4'%20stroke='%230e0d09'%20stroke-opacity='0.25'%20stroke-width='0.8'/%3E%3Cpath%20d='M1.6%201.6%20H26'%20stroke='%23ece3c4'%20stroke-opacity='0.22'%20stroke-width='0.8'/%3E%3Ccircle%20cx='9.4'%20cy='10'%20r='4.1'%20fill='%2314120d'%20opacity='0.45'/%3E%3Ccircle%20cx='9.4'%20cy='9.4'%20r='3.9'%20fill='url%28%23s%29'/%3E%3Cg%20transform='rotate%2865%209.4%209.4%29'%3E%3Crect%20x='6'%20y='8.9'%20width='6.8'%20height='1'%20rx='0.4'%20fill='%2317150f'/%3E%3Crect%20x='6'%20y='9.85'%20width='6.8'%20height='0.35'%20fill='%23c4bea9'%20opacity='0.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='34'%20height='34'%20viewBox='0%200%2034%2034'%3E%3Cdefs%3E%3ClinearGradient%20id='p'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%236a6f53'/%3E%3Cstop%20offset='1'%20stop-color='%233d412e'/%3E%3C/linearGradient%3E%3CradialGradient%20id='s'%20cx='0.38'%20cy='0.32'%20r='0.75'%3E%3Cstop%20offset='0'%20stop-color='%23a39d8c'/%3E%3Cstop%20offset='0.55'%20stop-color='%235b574c'/%3E%3Cstop%20offset='1'%20stop-color='%232b2822'/%3E%3C/radialGradient%3E%3Cfilter%20id='b'%20x='-20%25'%20y='-20%25'%20width='140%25'%20height='140%25'%3E%3CfeGaussianBlur%20stdDeviation='1.1'/%3E%3C/filter%3E%3C/defs%3E%3Cg%20transform='translate%281.4%202%29%20rotate%28180%2017%2017%29'%20opacity='0.45'%20filter='url%28%23b%29'%3E%3Cpath%20d='M0.6%200.6%20H29%20Q31%200.6%2029.6%202%20L2%2029.6%20Q0.6%2031%200.6%2029%20Z'%20fill='%230b0a06'/%3E%3C/g%3E%3Cg%20transform='rotate%28180%2017%2017%29'%3E%3Cpath%20d='M0.6%200.6%20H29%20Q31%200.6%2029.6%202%20L2%2029.6%20Q0.6%2031%200.6%2029%20Z'%20fill='url%28%23p%29'%20stroke='%231b1a12'%20stroke-width='0.9'/%3E%3Cpath%20d='M27.6%202.6%20L2.6%2027.6'%20stroke='%23ece3c4'%20stroke-opacity='0.32'%20stroke-width='1'/%3E%3Cpath%20d='M26.4%202.4%20L2.4%2026.4'%20stroke='%230e0d09'%20stroke-opacity='0.25'%20stroke-width='0.8'/%3E%3Cpath%20d='M1.6%201.6%20H26'%20stroke='%23ece3c4'%20stroke-opacity='0.22'%20stroke-width='0.8'/%3E%3Ccircle%20cx='9.4'%20cy='10'%20r='4.1'%20fill='%2314120d'%20opacity='0.45'/%3E%3Ccircle%20cx='9.4'%20cy='9.4'%20r='3.9'%20fill='url%28%23s%29'/%3E%3Cg%20transform='rotate%28-8%209.4%209.4%29'%3E%3Crect%20x='6'%20y='8.9'%20width='6.8'%20height='1'%20rx='0.4'%20fill='%2317150f'/%3E%3Crect%20x='6'%20y='9.85'%20width='6.8'%20height='0.35'%20fill='%23c4bea9'%20opacity='0.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(118deg, transparent 0 38%, rgb(255 255 255 / 0.09) 44%, transparent 52%, transparent 70%, rgb(255 255 255 / 0.05) 74%, transparent 78%);
+    background-position: 0 0, 100% 0, 0 100%, 100% 100%, 0 0;
+    background-size: 44px 44px, 44px 44px, 44px 44px, 44px 44px, 100% 100%;
+    background-repeat: no-repeat;
+  }
+  /* The itinerary sheet was folded in half once: a crease down the middle, shadowed
+     on one side of the fold and catching light on the other, with each half of the
+     sheet dipping very slightly toward it. */
+  .list.tacked::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: 5;
+    width: 90px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background:
+      linear-gradient(
+        90deg,
+        transparent 0%,
+        rgb(80 66 40 / 0.035) 30%,
+        rgb(80 66 40 / 0.09) 46%,
+        rgb(60 48 28 / 0.2) 49.4%,
+        rgb(255 252 240 / 0.75) 50.2%,
+        rgb(255 252 240 / 0.28) 53%,
+        rgb(255 252 240 / 0.08) 62%,
+        transparent 100%
+      );
+  }
+  .list.tacked {
+    padding: 0;
+    background: var(--card);
+  }
+
+  /* READ THIS PART, inked on with a rubber stamp: a double border, worn ink, and
+     a slight tilt from being stamped by hand. */
+  .stamp {
+    display: inline-block;
+    margin: 6px 0 2px;
+    padding: 9px 18px 8px;
+    font-family: var(--font-stencil);
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    color: var(--stamp);
+    text-decoration: none;
+    border: 3px solid currentColor;
+    outline: 1.5px solid currentColor;
+    outline-offset: -8px;
+    transform: rotate(-2deg);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='0.9' numOctaves='2' seed='14'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.9'/%3E%3C/filter%3E%3Crect width='160' height='60' filter='url%28%23i%29'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='0.9' numOctaves='2' seed='14'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.9'/%3E%3C/filter%3E%3Crect width='160' height='60' filter='url%28%23i%29'/%3E%3C/svg%3E");
+  }
+  .stamp[hidden] {
+    display: none;
+  }
+  .stamp:hover {
+    color: #6a2213;
+  }
+  .stamp:focus-visible {
+    box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  /* The stop card matches the map's height. Its text scrolls inside the card, and
+     the READ THIS PART stamp stays below the scrolling part, always in view. */
   .stopcard {
-    position: sticky;
-    top: 16px;
+    display: flex;
+    flex-direction: column;
     padding: 18px 20px 20px;
+  }
+  .stopcard__body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+  }
+  .stopcard__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 10px;
+  }
+  /* A scrollbar that is always showing, so it is clear the text continues. */
+  @supports not selector(::-webkit-scrollbar) {
+    .stopcard__scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #6b7152 #e6dfcb;
+    }
+  }
+  .stopcard__scroll:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+  .stopcard__scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+  .stopcard__scroll::-webkit-scrollbar-track {
+    background: #e6dfcb;
+    border-radius: 4px;
+  }
+  .stopcard__scroll::-webkit-scrollbar-thumb {
+    background: #6b7152;
+    border-radius: 4px;
+  }
+  .stopcard__head {
+    flex: none;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed rgb(120 108 80 / 0.45);
+  }
+  .stopcard__head > :last-child {
+    margin-bottom: 0;
+  }
+  .stopcard__foot {
+    flex: none;
+    text-align: center;
+    padding-top: 12px;
+    border-top: 1px dashed rgb(120 108 80 / 0.45);
+    margin-top: 10px;
+  }
+  /* Side by side with the map: the card takes its height from the map's row, and its
+     body is laid over the card so the text can't stretch the row. */
+  @media (min-width: 1000px) {
+    .route {
+      align-items: stretch;
+    }
+    .stopcard__body {
+      position: absolute;
+      inset: 18px 14px 18px 20px;
+    }
   }
   .stopcard p {
     margin: 0 0 10px;
@@ -359,42 +2077,118 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     display: none;
   }
 
-  .section-title {
-    margin: 56px 0 8px;
+  /* The list of stops as a typed itinerary: a typed heading block, campaign names
+     rubber-stamped in red with their dates, and dot leaders from each
+     place to its dates. The current stop is circled in red grease pencil and the stops
+     already passed are ticked off in pencil. */
+  .itin__head {
+    padding-bottom: 12px;
+    margin-bottom: 6px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .itin__title {
+    margin: 0;
+    font-family: var(--font-stencil);
     font-size: clamp(26px, 3vw, 34px);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
+  .itin__meta {
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
   .camp__title {
-    margin: 28px 0 8px;
-    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 26px 0 10px;
+    font-size: 16px;
+  }
+  .camp__stamp {
+    display: inline-block;
+    padding: 4px 12px 3px;
+    font-family: var(--font-stencil);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: var(--stamp);
+    border: 2.5px solid currentColor;
+    transform: rotate(-1.5deg);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='0.9' numOctaves='2' seed='19'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.9'/%3E%3C/filter%3E%3Crect width='160' height='60' filter='url%28%23i%29'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='0.9' numOctaves='2' seed='19'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.9'/%3E%3C/filter%3E%3Crect width='160' height='60' filter='url%28%23i%29'/%3E%3C/svg%3E");
+  }
+  .camp:nth-of-type(even) .camp__stamp {
+    transform: rotate(1deg);
+  }
+  .camp__dates {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
   }
   .camp__list {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
-    gap: 0 24px;
+    grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+    gap: 0 40px;
   }
   .camp__item {
-    border-bottom: 1px solid var(--rule);
+    position: relative;
   }
   .camp__link {
-    display: grid;
-    grid-template-columns: 36px minmax(0, 1fr) auto;
-    gap: 10px;
+    position: relative;
+    display: flex;
     align-items: baseline;
+    gap: 10px;
     min-height: 44px;
-    padding: 8px 2px;
+    padding: 10px 6px 8px 30px;
     text-decoration: none;
+    color: var(--ink);
   }
-  .camp__link.is-current {
-    background: var(--highlight);
-  }
-  .camp__n,
-  .camp__date {
+  .camp__n {
+    flex: none;
+    width: 28px;
     font-size: 14px;
     color: var(--muted);
+  }
+  .camp__name {
+    font-size: 15px;
+  }
+  .camp__leader {
+    flex: 1;
+    min-width: 14px;
+    border-bottom: 2px dotted rgb(42 37 25 / 0.35);
+    transform: translateY(-4px);
+  }
+  .camp__date {
+    flex: none;
+    max-width: 45%;
+    font-size: 14px;
+    text-align: right;
+    color: var(--muted);
+  }
+  .camp__link:hover .camp__name {
+    text-decoration: underline;
+  }
+  /* Grease pencil: a red loop around the current stop. */
+  .camp__link.is-current::after {
+    content: '';
+    position: absolute;
+    inset: -6px -14px -6px 4px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-5%25' y='-15%25' width='110%25' height='130%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='2' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='3'/%3E%3C/filter%3E%3Cg filter='url%28%23r%29' fill='none' stroke='%23b0281b' stroke-linecap='round' opacity='0.85'%3E%3Cpath d='M60 8 L360 6 C392 6 397 20 396 40 C395 62 390 74 360 74 L40 75 C10 75 4 62 4 40 C4 18 10 9 40 8 L120 7' stroke-width='3.2'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  /* Pencil ticks over the numbers of stops already passed. */
+  .camp__item.is-passed .camp__link::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 9px;
+    width: 24px;
+    height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='2'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='1.2'/%3E%3C/filter%3E%3Cpath d='M3 11 L9 17 L21 3' fill='none' stroke='%234a4a48' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' opacity='0.75' filter='url%28%23g%29'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 </style>
