@@ -173,7 +173,7 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
           </defs>
         </svg>
         <span class="panel__plate" aria-hidden="true">ROUTE MAP<br />FEB 1943<br />JUN 1945</span>
-      <button type="button" class="ctl ctl--selector" data-view-sel aria-label="View: map. Turn for the list of stops">
+      <button type="button" class="ctl ctl--selector" data-view-sel aria-label="View: the map. Turn for Joe's memoir">
         <svg viewBox="0 0 80 86" width="80" height="86" aria-hidden="true">
           <!-- Three detents, engraved as ticks: the lamps on the next plate name them. -->
           <path d="M20.5 34.9 L16.0 31.8" class="ctl__tick" />
@@ -443,10 +443,10 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
               <g transform={`translate(${r.x} ${r.y}) rotate(${r.angle})`}><g class="k"><text class="detail__rivername" y="-3">{r.name}</text></g></g>
             ))}
             {detail.lines.map((l) => (
-              <g transform={`translate(${l.lx} ${l.ly}) rotate(${l.rotate})`} data-line-from={l.from} data-line-to={l.to}>
+              <g transform={`translate(${l.lx} ${l.ly})`} data-line-from={l.from} data-line-to={l.to}>
                 <g class="k">
-                  <text class:list={['detail__linename', `detail__line--${l.kind}`]} text-anchor="middle">{l.name}</text>
-                  {l.date && <text class:list={['detail__linedate', `detail__line--${l.kind}`]} y="7.5" text-anchor="middle">{l.date}</text>}
+                  <text x={l.anchor === 'start' ? 6 : -6} y="0" class:list={['detail__linename', `detail__line--${l.kind}`]} text-anchor={l.anchor}>{l.name}</text>
+                  <text x={l.anchor === 'start' ? 6 : -6} y="7.5" class:list={['detail__linedate', `detail__line--${l.kind}`]} text-anchor={l.anchor}>{l.date}</text>
                 </g>
               </g>
             ))}
@@ -579,8 +579,7 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
       else el.removeAttribute('aria-current');
     });
     card.dataset.current = id;
-    // The glass draws only the defensive lines that were in front of Joe on this
-    // stop's dates.
+    // The glass draws only the defensive lines being fought on this stop's dates.
     document.querySelectorAll<SVGElement>('[data-line-from]').forEach((el) => {
       const on = !!s.from && s.from <= el.dataset.lineTo! && (s.to || s.from) >= el.dataset.lineFrom!;
       el.classList.toggle('is-on', on);
@@ -999,6 +998,7 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
       circles.forEach((c) => c.setAttribute('r', String((Number(c.dataset.r) / ZOOM) * 1.4)));
       // Map text under the glass keeps the size it has at the first step.
       loupeView!.style.setProperty('--k', String(LEVELS[0] / ZOOM));
+      loupeView!.dataset.step = String(LEVELS.indexOf(ZOOM));
       loupeView!.style.setProperty('--inv', String(1.15 / ZOOM));
     }
     fitArt();
@@ -1226,8 +1226,8 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     const readPane = consoleEl.querySelector<HTMLElement>('[data-pane="reader"]')!;
     const knob = viewSel.querySelector<SVGGElement>('[data-view-knob]')!;
     const VIEWS = [
-      { key: 'itinerary', angle: -56, label: 'list of stops' },
-      { key: 'map', angle: 0, label: 'map' },
+      { key: 'itinerary', angle: -56, label: 'the list of stops' },
+      { key: 'map', angle: 0, label: 'the map' },
       { key: 'reader', angle: 56, label: "Joe's memoir" },
     ] as const;
     let v = 0;
@@ -1240,7 +1240,7 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
       listPane.inert = key !== 'itinerary';
       readPane.inert = key !== 'reader';
       knob.style.transform = `rotate(${VIEWS[n].angle}deg)`;
-      viewSel.setAttribute('aria-label', `View: ${VIEWS[n].label}. Turn for the ${VIEWS[(n + 1) % 3].label}`);
+      viewSel.setAttribute('aria-label', `View: ${VIEWS[n].label}. Turn for ${VIEWS[(n + 1) % 3].label}`);
       // The glass and its magnification work on the map only. Elsewhere their plates
       // go blank, staying in their slots.
       consoleEl.querySelectorAll<HTMLElement>('[data-loupe-btn], [data-selector]').forEach((b) => {
@@ -2202,6 +2202,20 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
     stroke: var(--stamp);
     stroke-width: 1.2px;
     stroke-linecap: round;
+  }
+  /* The lines show at every magnification, their names only at the highest: the Italian
+     lines lie too close together for names at the first two. */
+  .loupe__view:not([data-step='2']) :global(.detail__linename),
+  .loupe__view:not([data-step='2']) :global(.detail__linedate) {
+    display: none;
+  }
+  /* A halo of the map's paper, so a name stays readable over rivers and borders. */
+  .detail__linename,
+  .detail__linedate {
+    paint-order: stroke;
+    stroke: #fbf9f0;
+    stroke-width: 2px;
+    stroke-linejoin: round;
   }
   .detail__linedate {
     font-family: var(--font-type);

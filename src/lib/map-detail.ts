@@ -68,12 +68,14 @@ const landings = [
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
-// German defensive lines and the Anzio beachhead perimeter, schematic. Only the
-// lines in front of Joe on the current stop's dates are drawn, so the glass shows
-// the line he faced and not every line at once. Each is traced
-// through the towns, rivers and ridges each line is recorded as running along.
+// German defensive lines and the Anzio beachhead perimeter. Points were read off the
+// maps in the Army's official histories (U.S. Army Center of Military History, public
+// domain, on HyperWar), good to about 2 km. A line is drawn only as far as those
+// sources support. Each shows only at stops whose dates overlap its own, so the glass
+// holds the lines being fought at the time and not every line at once.
 // Enemy lines carry teeth on the German side (side 1 is to the left of the line's
-// direction, -1 to the right). The label sits at fraction `at` along the line.
+// direction, -1 to the right). Labels sit upright in clear space beside each line,
+// since the Italian lines run too close together to carry names along them.
 type Line = {
   name: string;
   // The days the line mattered: it shows in the glass only at stops in this window.
@@ -83,108 +85,106 @@ type Line = {
   kind: 'enemy' | 'friendly';
   coords: number[][];
   side?: 1 | -1;
-  at?: number;
-  label?: { lon: number; lat: number; rotate: number };
+  label: { lon: number; lat: number; anchor: 'start' | 'end' };
 };
 const lines: Line[] = [
+  // Salerno to Cassino, map IV. East of Monte Acero it is poorly sourced, so it stops there.
   {
     name: 'VOLTURNO LINE',
     from: '1943-10-12',
-    to: '1943-10-19',
+    to: '1943-10-16',
     date: 'OCT 43',
     kind: 'enemy',
-    coords: [[13.93, 41.02], [14.21, 41.11], [14.33, 41.2], [14.48, 41.33], [14.66, 41.53], [14.83, 41.75], [14.99, 42.0]],
+    coords: [[13.92, 41.01], [14.1, 41.09], [14.21, 41.11], [14.32, 41.14], [14.46, 41.2], [14.48, 41.28]],
     side: 1,
-    at: 0.86,
+    label: { lon: 14.46, lat: 41.6, anchor: 'start' },
   },
+  // Salerno to Cassino, ch. 13, which calls it ill-defined. Drawn from the coast to the Matese.
   {
     name: 'BARBARA LINE',
-    from: '1943-10-25',
-    to: '1943-11-05',
-    date: 'NOV 43',
+    from: '1943-10-26',
+    to: '1943-11-04',
+    date: 'OCT–NOV 43',
     kind: 'enemy',
-    coords: [[13.88, 41.13], [14.06, 41.26], [14.08, 41.39], [14.25, 41.6], [14.45, 41.8], [14.73, 42.05]],
+    coords: [[13.85, 41.12], [13.92, 41.16], [14.07, 41.25], [14.08, 41.38], [14.2, 41.43]],
     side: 1,
-    at: 0.93,
+    label: { lon: 14.2, lat: 41.43, anchor: 'start' },
   },
+  // The Bernhardt position, front edge on 15 November: Salerno to Cassino, map 6. The fighting went on into January, but the division was relieved in mid-November.
   {
     name: 'WINTER LINE',
     from: '1943-11-05',
-    to: '1944-01-15',
-    date: 'DEC 43',
+    to: '1943-11-18',
+    date: 'NOV 43–JAN 44',
     kind: 'enemy',
-    coords: [[13.75, 41.23], [13.93, 41.36], [13.86, 41.5], [14.05, 41.72], [14.28, 41.9], [14.38, 42.12], [14.42, 42.33]],
+    coords: [[13.72, 41.25], [13.87, 41.31], [13.92, 41.37], [13.97, 41.42], [14.0, 41.46], [14.03, 41.49], [14.04, 41.58], [14.07, 41.65]],
     side: 1,
-    at: 0.55,
+    label: { lon: 14.07, lat: 41.65, anchor: 'start' },
   },
+  // Salerno to Cassino, map VII. Its Adriatic end is poorly sourced, so it stops in the Apennines.
   {
     name: 'GUSTAV LINE',
-    from: '1944-01-15',
+    from: '1944-01-17',
     to: '1944-05-18',
     date: 'JAN–MAY 44',
     kind: 'enemy',
-    coords: [[13.76, 41.23], [13.8, 41.33], [13.83, 41.49], [13.88, 41.6], [14.03, 41.73], [14.16, 41.95], [14.4, 42.35]],
+    coords: [[13.72, 41.26], [13.83, 41.29], [13.88, 41.34], [13.87, 41.39], [13.83, 41.44], [13.83, 41.49], [13.8, 41.54], [13.95, 41.61], [14.05, 41.71], [14.13, 41.8], [14.17, 41.94]],
     side: 1,
-    at: 0.22,
+    label: { lon: 14.17, lat: 41.94, anchor: 'start' },
   },
+  // Cassino to the Alps, map IV.
   {
     name: 'HITLER LINE',
     from: '1944-05-18',
     to: '1944-05-25',
     date: 'MAY 44',
     kind: 'enemy',
-    coords: [[13.25, 41.29], [13.42, 41.37], [13.67, 41.46], [13.7, 41.49], [13.76, 41.52]],
+    coords: [[13.25, 41.29], [13.36, 41.35], [13.43, 41.36], [13.46, 41.41], [13.56, 41.45], [13.67, 41.46], [13.71, 41.49], [13.75, 41.5], [13.77, 41.53]],
     side: 1,
-    at: 0.45,
+    label: { lon: 13.78, lat: 41.8, anchor: 'end' },
   },
+  // Cassino to the Alps, map VII and ch. 8, which says it was built only as far as Labico.
   {
     name: 'CAESAR LINE',
-    from: '1944-05-25',
+    from: '1944-05-26',
     to: '1944-06-04',
     date: 'MAY–JUN 44',
     kind: 'enemy',
-    coords: [[12.45, 41.66], [12.62, 41.66], [12.78, 41.69], [12.92, 41.78], [13.1, 41.85], [13.42, 42.03], [13.85, 42.2], [14.2, 42.46]],
+    coords: [[12.41, 41.62], [12.53, 41.64], [12.6, 41.66], [12.7, 41.66], [12.78, 41.68], [12.83, 41.7], [12.85, 41.74], [12.89, 41.78]],
     side: 1,
-    at: 0.5,
+    label: { lon: 13.0, lat: 41.8, anchor: 'start' },
   },
-  {
-    name: 'GOTHIC LINE',
-    from: '1944-08-25',
-    to: '1944-12-31',
-    date: 'AUG 44',
-    kind: 'enemy',
-    coords: [[10.1, 44.0], [10.5, 44.1], [11.0, 44.1], [11.4, 44.08], [11.8, 43.98], [12.3, 43.9], [12.91, 43.91]],
-    side: 1,
-    at: 0.5,
-  },
+  // The Last Offensive, maps I, V and IX. Through the Saar it was two belts; this is the forward one.
   {
     name: 'SIEGFRIED LINE',
-    from: '1944-09-15',
-    to: '1945-03-31',
-    date: 'WEST WALL',
+    from: '1944-12-01',
+    to: '1945-03-21',
+    date: 'DEC 44–MAR 45',
     kind: 'enemy',
-    coords: [[7.62, 47.59], [7.57, 48.0], [7.79, 48.55], [8.13, 48.98], [7.8, 49.05], [7.3, 49.12], [6.73, 49.16], [6.37, 49.46], [6.1, 49.8], [6.13, 50.13], [6.25, 50.45]],
+    coords: [[7.62, 47.6], [7.64, 47.98], [7.7, 48.31], [7.85, 48.57], [8.16, 48.87], [8.26, 48.98], [7.92, 49.09], [7.36, 49.22], [6.94, 49.24], [6.65, 49.47], [6.57, 49.72], [6.24, 50.1]],
     side: -1,
-    at: 0.62,
+    label: { lon: 7.88, lat: 48.14, anchor: 'start' },
   },
+  // Riviera to the Rhine, maps 33 and 35: the front on 19 January 1945.
   {
     name: 'COLMAR POCKET',
-    from: '1944-12-15',
+    from: '1944-12-22',
     to: '1945-02-09',
-    date: 'JAN–FEB 45',
+    date: 'DEC 44–FEB 45',
     kind: 'enemy',
-    coords: [[7.7, 48.32], [7.45, 48.24], [7.26, 48.14], [7.13, 48.04], [7.1, 47.81], [7.33, 47.78], [7.54, 47.81]],
+    coords: [[7.7, 48.32], [7.53, 48.32], [7.46, 48.26], [7.4, 48.19], [7.29, 48.13], [7.16, 48.1], [7.04, 48.1], [6.96, 48.0], [6.99, 47.89], [7.08, 47.81], [7.35, 47.77], [7.51, 47.69]],
     side: 1,
-    at: 0.38,
+    label: { lon: 7.6, lat: 47.72, anchor: 'start' },
   },
+  // Anzio Beachhead, map 21: the line held from late February to 23 May.
   {
     name: 'ANZIO BEACHHEAD',
     from: '1944-01-22',
     to: '1944-05-25',
     date: 'JAN–MAY 44',
     kind: 'friendly',
-    coords: [[12.5, 41.5], [12.57, 41.57], [12.68, 41.6], [12.8, 41.56], [12.86, 41.46], [12.88, 41.38]],
-    label: { lon: 13.0, lat: 41.72, rotate: 0 },
+    coords: [[12.51, 41.57], [12.6, 41.575], [12.66, 41.553], [12.71, 41.578], [12.75, 41.59], [12.81, 41.573], [12.854, 41.535], [12.83, 41.5], [12.81, 41.47], [12.807, 41.41]],
+    label: { lon: 12.62, lat: 41.06, anchor: 'end' },
   },
 ];
 
@@ -221,7 +221,7 @@ export function buildDetail() {
     landings: landings.map((l) => ({ ...l, ...at(l.lon, l.lat) })),
     lines: lines.map((l) => {
       const pts = l.coords.map(([lon, lat]) => projection([lon, lat]) ?? [0, 0]);
-      // Walk the line to find the label's spot and direction, and the teeth.
+      // Walk the line to place the teeth.
       const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
       const total = seg.reduce((a, b) => a + b, 0);
       const pointAt = (d: number) => {
@@ -243,24 +243,7 @@ export function buildDetail() {
           teeth += `M${r1(p.x)} ${r1(p.y)}L${r1(p.x + nx * 1.7)} ${r1(p.y + ny * 1.7)}`;
         }
       }
-      let lx: number;
-      let ly: number;
-      let rotate: number;
-      if (l.label) {
-        const p = at(l.label.lon, l.label.lat);
-        lx = p.x;
-        ly = p.y;
-        rotate = l.label.rotate;
-      } else {
-        const p = pointAt(total * (l.at ?? 0.5));
-        rotate = (Math.atan2(p.dy, p.dx) * 180) / Math.PI;
-        if (rotate > 90) rotate -= 180;
-        if (rotate < -90) rotate += 180;
-        // Set the label off the line on the side away from the teeth.
-        const off = 6 * -(l.side ?? 1);
-        lx = p.x + p.dy * off;
-        ly = p.y - p.dx * off;
-      }
+      const p = at(l.label.lon, l.label.lat);
       return {
         name: l.name,
         from: l.from,
@@ -269,9 +252,9 @@ export function buildDetail() {
         kind: l.kind,
         d: path({ type: 'LineString', coordinates: l.coords } as any) ?? '',
         teeth,
-        lx: r1(lx),
-        ly: r1(ly),
-        rotate: Math.round(rotate),
+        lx: r1(p.x),
+        ly: r1(p.y),
+        anchor: l.label.anchor,
       };
     }),
     scale: { x: MAP_W - 40 - mile100, y: MAP_H - 30, w: mile100 },
