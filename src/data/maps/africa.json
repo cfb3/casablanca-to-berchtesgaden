@@ -1,0 +1,12 @@
+{
+  "id": "africa",
+  "order": 0,
+  "campaign": "North Africa",
+  "title": "Across North Africa",
+  "dates": "Feb–Jul 1943",
+  "summary": "Five months of training and travel from Casablanca to Bizerte, by foot, train and truck, before the landing in Sicily.",
+  "chapter": 1,
+  "after": "After a time, we boarded a train—40 & 8's and a few",
+  "caption": "Joe came ashore at Casablanca in February 1943, three months after the 3rd Division had taken it in the Torch landings, and spent the next five months training and moving across French North Africa. Joe says they reached Mateur on the day Tunis and Bizerte surrendered, 7 May, and the division history has the regiment camped south of the town on 8 May. It saw no fighting in Tunisia, though Joe got what he called a “free battle star” for it. The landing training at Arzew, Mostaganem and Jemmapes was for Sicily, and the regiment sailed from Bizerte two days after boarding its landing craft on 5 July. Routes are drawn through the towns Joe names and are approximate.",
+  "sources": "Sources: Joe’s account (pp. 15–24). Donald G. Taggart, ed., <i>History of the Third Infantry Division in World War II</i> (1947), for the dates at Mateur. Terrain from the Copernicus DEM (© DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA). Coastline and borders from Natural Earth. Town positions © OpenStreetMap contributors. Borders are today’s, and towns carry their 1943 French names (Port Lyautey is Kénitra, Orléansville is Chlef, Philippeville is Skikda, Bône is Annaba, Jemmapes is Azzaba)."
+}

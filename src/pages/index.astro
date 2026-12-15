@@ -15,10 +15,11 @@ const record = [
 const files = [
   { n: '01', title: 'The Memoir', href: url('memoir/'), text: 'Three chapters in his own words, with every GI term explained as you read.' },
   { n: '02', title: 'The Route', href: url('route/'), text: 'All 54 stops on a map, from Camp Kilmer in New Jersey to Berchtesgaden, with his rank and post at each.' },
-  { n: '03', title: 'Field Guide', href: url('field-guide/'), text: 'What a C-ration, a forty and eight or the Repple Depple was, with wartime photos and the line where Joe uses each word.' },
-  { n: '04', title: 'The Record', href: url('record/'), text: 'His medals and citations, wartime newspaper clippings, and what the official record adds.' },
-  { n: '05', title: 'After the War', href: url('after-the-war/'), text: 'Thirty years teaching mathematics at VMI, coaching the hurdlers, and a world record at 70.' },
-  { n: '06', title: 'The Archive', href: url('archive/'), text: 'The printed 2003 book as PDFs, chapter by chapter or complete.' },
+  { n: '03', title: 'Maps', href: url('maps/'), text: 'Fourteen close-up maps, from the march out of Casablanca to the race for Berchtesgaden, each beside its passage in the memoir.' },
+  { n: '04', title: 'Field Guide', href: url('field-guide/'), text: 'What a C-ration, a forty and eight or the Repple Depple was, with wartime photos and the line where Joe uses each word.' },
+  { n: '05', title: 'The Record', href: url('record/'), text: 'His medals and citations, wartime newspaper clippings, and what the official record adds.' },
+  { n: '06', title: 'After the War', href: url('after-the-war/'), text: 'Thirty years teaching mathematics at VMI, coaching the hurdlers, and a world record at 70.' },
+  { n: '07', title: 'The Archive', href: url('archive/'), text: 'The printed 2003 book as PDFs, chapter by chapter or complete.' },
 ];
 ---
 
@@ -368,6 +369,10 @@ const files = [
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 18px;
+  }
+  /* Seven files: the last one takes the whole row instead of sitting alone. */
+  .files > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .file {
     height: 100%;

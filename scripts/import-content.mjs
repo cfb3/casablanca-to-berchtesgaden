@@ -1,7 +1,7 @@
 // Copies the transcribed memoir from the repo root into the site's content
 // folder. Run from site/: `npm run import-content`. The output is committed,
 // because the public site repo will not have the root transcription files.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,6 +31,13 @@ function convert(md) {
   return body.trim() + '\n';
 }
 
+// Each map in src/data/maps/<id>.json is placed after the paragraph that
+// contains its `after` text.
+const mapsDir = join(here, '..', 'src', 'data', 'maps');
+const maps = readdirSync(mapsDir)
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(readFileSync(join(mapsDir, f), 'utf8')));
+
 function chapter(file, num, slug) {
   const raw = readFileSync(join(root, file), 'utf8');
   const titleMatch = raw.match(/^# (Chapter [A-Za-z]+): (.+)$/m);
@@ -46,6 +53,15 @@ function chapter(file, num, slug) {
     if (start < 0 || end < endMarker.length) throw new Error('Harlan section not found');
     const summary = readFileSync(join(here, 'harlan-summary.md'), 'utf8');
     body = body.slice(0, start) + summary + body.slice(end);
+  }
+  // Maps go after the paragraph they illustrate. rehype-maps.mjs swaps each
+  // placeholder for the map in src/data/maps/.
+  for (const m of maps.filter((m) => m.chapter === num)) {
+    const at = body.indexOf(m.after);
+    if (at < 0) throw new Error(`Map anchor not found: ${m.after}`);
+    const end = body.indexOf('\n\n', at);
+    const placeholder = `\n\n<div data-map="${m.id}"></div>`;
+    body = end < 0 ? body + placeholder : body.slice(0, end) + placeholder + body.slice(end);
   }
   const front = [
     '---',

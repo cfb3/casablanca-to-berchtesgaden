@@ -1,0 +1,153 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+import { maps, withBase } from '../../lib/maps';
+
+export function getStaticPaths() {
+  return maps.map((m, i) => ({ params: { id: m.id }, props: { index: i } }));
+}
+
+const { index } = Astro.props;
+const m = maps[index];
+const prev = maps[index - 1];
+const next = maps[index + 1];
+const svg = withBase(m.svg, import.meta.env.BASE_URL);
+const memoirHref = url(`memoir/chapter-${m.chapter}/#map-${m.id}`);
+---
+
+<Base title={m.title} section="maps" description={`${m.title}, ${m.dates}. ${m.summary}`}>
+  <div class="wrap map-page">
+    <nav class="pager" aria-label="Maps">
+      <a class="pager__all" href={url('maps/')}>All maps</a>
+      {prev ? (
+        <a class="pager__btn" href={url(`maps/${prev.id}/`)} rel="prev" aria-label={`Previous map: ${prev.title}`}>← Previous</a>
+      ) : (
+        <span class="pager__btn is-off" aria-hidden="true">← Previous</span>
+      )}
+      {next ? (
+        <a class="pager__btn" href={url(`maps/${next.id}/`)} rel="next" aria-label={`Next map: ${next.title}`}>Next →</a>
+      ) : (
+        <span class="pager__btn is-off" aria-hidden="true">Next →</span>
+      )}
+    </nav>
+
+    <header class="map-head">
+      <p class="kicker">{m.campaign.toUpperCase()} · {m.dates.toUpperCase()} · MAP {index + 1} OF {maps.length}</p>
+      <h1>{m.title}</h1>
+    </header>
+
+    <figure class="mmap-fig map-big" id={`map-${m.id}`}>
+      <Fragment set:html={svg} />
+      <figcaption>
+        <p>{m.caption}</p>
+        <p class="map-big__links">
+          <a href={memoirHref}>Read it in the memoir, p.&nbsp;{m.page}</a>
+          <span aria-hidden="true"> · </span>
+          <a href={url(`images/memoir/maps/${m.id}.svg`)}>Image only</a>
+        </p>
+        <p class="map-big__src" set:html={m.sources} />
+      </figcaption>
+    </figure>
+
+    <section class="passage" aria-labelledby="passage-h">
+      <h2 id="passage-h" class="section-title">From the memoir, p. {m.page}</h2>
+      <blockquote>
+        <p>{m.passage}</p>
+      </blockquote>
+      <a href={memoirHref}>Continue reading in Chapter {m.chapter}</a>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .map-page {
+    max-width: 1100px;
+    padding-top: 20px;
+  }
+  /* Three fixed slots, so Previous and Next stay put from map to map. */
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 130px 130px;
+    gap: 8px;
+    align-items: center;
+    font-family: var(--font-type);
+    font-size: 14px;
+  }
+  .pager__btn,
+  .pager__all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 1px solid var(--rule-strong);
+    text-decoration: none;
+  }
+  .pager__all {
+    justify-self: start;
+    padding: 0 14px;
+  }
+  .pager__btn.is-off {
+    color: var(--rule);
+    border-color: var(--rule);
+  }
+  .map-head h1 {
+    margin: 6px 0 16px;
+    font-size: clamp(30px, 4vw, 46px);
+  }
+  .map-head .kicker {
+    margin: 22px 0 0;
+  }
+  .map-big {
+    margin: 0 0 32px;
+  }
+  .map-big :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--page);
+  }
+  .map-big figcaption {
+    max-width: 760px;
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .map-big figcaption p {
+    margin: 0 0 10px;
+  }
+  .map-big__src {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .passage {
+    max-width: 760px;
+    margin-bottom: 48px;
+  }
+  .passage blockquote {
+    margin: 0 0 14px;
+    padding: 4px 0 4px 18px;
+    border-left: 3px solid var(--rule-strong);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .passage blockquote p {
+    margin: 0;
+  }
+  @media (max-width: 560px) {
+    .pager {
+      grid-template-columns: 1fr 104px 104px;
+    }
+    .map-page {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .map-head,
+    .map-big figcaption,
+    .passage,
+    .pager {
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+  }
+</style>

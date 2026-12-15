@@ -463,6 +463,40 @@ const plate = plates[entry.id];
     text-decoration-style: solid;
   }
 
+  /* Maps drawn for the site (src/lib/rehype-maps.mjs) */
+  .page__body :global(.mmap-fig) {
+    margin: 28px 0 32px;
+  }
+  .page__body :global(.mmap-fig__link) {
+    display: block;
+    cursor: zoom-in;
+    outline-offset: 3px;
+  }
+  .page__body :global(.mmap-fig__link:hover svg) {
+    box-shadow: var(--shadow);
+  }
+  .page__body :global(.mmap-fig svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--page);
+  }
+  .page__body :global(.mmap-fig figcaption) {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .page__body :global(.mmap-fig__open) {
+    white-space: nowrap;
+  }
+  .page__body :global(.mmap-fig__src) {
+    display: block;
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
   /* Photos the printed book carries */
   .page__body :global(.photo-note) {
     margin: 1.4em 0;

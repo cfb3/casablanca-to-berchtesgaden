@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { readFileSync, existsSync } from 'node:fs';
 import rehypeTerms from './src/lib/rehype-terms.mjs';
+import rehypeMaps from './src/lib/rehype-maps.mjs';
 
 // GitHub Pages serves a project site from /<repo-name>/. Set SITE_BASE to that
 // path in the deploy workflow; local dev uses the root.
@@ -15,6 +16,6 @@ export default defineConfig({
   base,
   trailingSlash: 'always',
   markdown: {
-    rehypePlugins: [[rehypeTerms, { terms }]],
+    rehypePlugins: [[rehypeTerms, { terms }], [rehypeMaps, { base }]],
   },
 });

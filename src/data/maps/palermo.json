@@ -1,0 +1,12 @@
+{
+  "id": "palermo",
+  "order": 3,
+  "campaign": "Sicily",
+  "title": "Corleone to Palermo",
+  "dates": "21–22 Jul 1943",
+  "summary": "The full-moon march north from Corleone. Marineo is about 19 road miles from Palermo, not the fifty Joe remembered.",
+  "chapter": 2,
+  "after": "From the Agrigento area we began a fast move in the general",
+  "caption": "The division history has the 2nd Battalion detrucking just north of Corleone at 2200 on 21 July and next places it just north of Marineo on 22 July, where the 1st Battalion passed through it, which fits Joe’s night march. The blown bridge and the forty Italian prisoners are not in the record, so the map gives them no location. Joe puts the rest of the way to Palermo at fifty miles, but by the old road Marineo is about 19 miles from the city and Corleone about 36. The Castronovo to Prizzi leg is schematic, and the march into Palermo is drawn along the old road because no source records the battalion’s route.",
+  "sources": "Sources: Joe’s account (pp. 29–30) and Donald G. Taggart, ed., <i>History of the Third Infantry Division in World War II</i> (1947). Terrain from the Copernicus DEM (© DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA). Rivers, roads and towns © OpenStreetMap contributors. The roads are the SS118 and the old line of the SS121 through Bolognetta, Misilmeri and Villabate, both state roads since 1928, with the later SS121 variant, the SS624 and modern bypasses left out. Railways and reservoirs are not shown."
+}

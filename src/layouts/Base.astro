@@ -5,7 +5,7 @@ import { url } from '../lib/url';
 interface Props {
   title: string;
   description?: string;
-  section?: 'home' | 'memoir' | 'route' | 'field-guide' | 'record' | 'after' | 'archive';
+  section?: 'home' | 'memoir' | 'route' | 'maps' | 'field-guide' | 'record' | 'after' | 'archive';
 }
 
 const { title, description = 'The World War II memoir of Joseph Edgar Martin, 3rd Infantry Division, 1943–1945.', section } = Astro.props;
@@ -14,6 +14,7 @@ const fullTitle = section === 'home' ? title : `${title} · From Casablanca to B
 const nav = [
   { key: 'memoir', label: 'Memoir', href: url('memoir/') },
   { key: 'route', label: 'Route', href: url('route/') },
+  { key: 'maps', label: 'Maps', href: url('maps/') },
   { key: 'field-guide', label: 'Field Guide', href: url('field-guide/') },
   { key: 'record', label: 'Record', href: url('record/') },
   { key: 'after', label: 'After the War', href: url('after-the-war/') },
@@ -32,7 +33,7 @@ const nav = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Special+Elite&family=Stardos+Stencil:wght@400;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Special+Elite&family=Stardos+Stencil:wght@400;700&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,500&display=swap"
     />
   </head>
   <body>

@@ -1,0 +1,12 @@
+{
+  "id": "mulfingen",
+  "order": 12,
+  "campaign": "Germany and Austria",
+  "title": "The Mulfingen signpost",
+  "dates": "Apr 1945 and 1970",
+  "summary": "Why Joe’s map-and-compass search for the village where he was billeted could not have worked.",
+  "chapter": 3,
+  "after": "For twenty-five years afterward I tried to identify that little village. My",
+  "caption": "Joe's only clue to the village was a snapshot of its signpost, and in 1970 he tried to find it by drawing circles at its distances around each town. In a straight line from Mulfingen, Künzelsau is 10.5 km away, Dörzbach 8.5 km and Jagstberg 0.8 km, against 17, 11 and 3 km on the sign. Signposts give distances by road, which run longer than a straight line. Circles at the signpost distances all miss Mulfingen, and the 17 and 11 km circles meet about 6.6 km to the northeast, far outside the 3 km circle around Jagstberg. The covered bridge Joe remembered burned in 1966, and its site is not marked because no record of it was found.",
+  "sources": "Sources: Joe’s account (pp. 56–57). Straight-line distances computed between OpenStreetMap village points in UTM zone 32N. Terrain from the Copernicus DEM (© DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA). Rivers and towns © OpenStreetMap contributors. Roads and railways are left off. Ailringen has no circle because its distance on the sign was obscured."
+}
