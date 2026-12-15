@@ -54,6 +54,58 @@ const awards = [
   },
 ];
 
+// The rest of the medals in the shadow box, read from the photo. Criteria: 32 CFR
+// part 578 (American Campaign, Victory), Executive Orders 10163 and 10448 (Reserve,
+// National Defense), Executive Order 11448 (Meritorious Service). His Reserve file has
+// not been seen, so nothing here says which assignment earned a medal.
+const serviceMedals = [
+  {
+    name: 'European-African-Middle Eastern Campaign Medal',
+    for: 'For service in the war against Germany and Italy. His ribbon carries five stars and an arrowhead. The arrowhead marks an assault landing, and the stars count campaigns.',
+    date: '1943–1945',
+    source: 'His medals',
+    href: '#camp-h',
+    link: 'His campaigns',
+  },
+  {
+    name: 'American Campaign Medal',
+    for: 'For wartime service at home. A year on duty in the United States between December 1941 and March 1946 earned it. Joe spent about eight months on duty in the States before he shipped out, and came back to duty there in June 1945.',
+    date: '1942–1946',
+    source: 'His medals',
+  },
+  {
+    name: 'World War II Victory Medal',
+    for: 'For everyone who served in the American armed forces between 7 December 1941 and 31 December 1946.',
+    date: 'Created July 1945',
+    source: 'His medals',
+  },
+];
+const reserveMedals = [
+  {
+    name: 'Meritorious Service Medal',
+    for: 'For outstanding service outside combat, usually given to senior officers and sergeants at the end of a command or a career. The medal did not exist until January 1969, so Joe earned it late in his Reserve years, more than two decades after the war. His citation has not been found.',
+    date: '1969 or later',
+    source: 'His medals',
+  },
+  {
+    name: 'Armed Forces Reserve Medal',
+    for: 'For ten years of honorable service in the Reserve. The small bronze hourglasses stand for further ten-year periods. His ribbon carries three, which by the rules of the time would mean forty years. His obituary counts 32 years after the war, so his service file would have to explain the third.',
+    date: 'Created 1950',
+    source: 'His medals and obituary',
+  },
+  {
+    name: 'National Defense Service Medal',
+    for: 'For active duty during a national emergency. In Joe\'s Reserve years that meant the Korean War (1950–1954) or the Vietnam War (1961–1974). Reservists did not earn it for training alone. Which period his medal covers is not known.',
+    date: 'Created 1953',
+    source: 'His medals',
+  },
+];
+const awardGroups = [
+  { title: 'For combat', items: awards },
+  { title: 'For wartime service', items: serviceMedals },
+  { title: 'For his years in the Army Reserve', items: reserveMedals },
+];
+
 // U.S. Army WWII campaigns credited to the 7th Infantry. Joe joined the
 // regiment in early 1943, after Algeria–French Morocco.
 const campaigns = [
@@ -99,7 +151,7 @@ const ranks = [
       <figcaption>CAPTAIN JOSEPH E. MARTIN, ABOUT 1945. He made captain on 1 August 1944, at 23.</figcaption>
     </figure>
     <figure class="photo">
-      <img src={url('images/record/medals.jpg')} width="900" height="741" alt="His medals mounted in the shadow box: the Combat Infantryman Badge, colonel's eagles, a unit citation, the Silver Star, Bronze Star and Purple Heart, campaign medals, and the Armed Forces Reserve Medal" />
+      <img src={url('images/record/medals.jpg')} width="900" height="741" alt="His medals mounted in the shadow box: the Combat Infantryman Badge, colonel's eagles, a unit citation, the Silver Star, Bronze Star and Purple Heart; the Meritorious Service, American Campaign and European campaign medals; and the World War II Victory, National Defense Service and Armed Forces Reserve medals" />
       <figcaption>
         HIS MEDALS, from the family's shadow box. The colonel's eagles are from his 32 years in the Army Reserve. The
         "V" on the Bronze Star's ribbon marks valor in combat, and the oak leaf clusters mark second awards of the Bronze
@@ -150,16 +202,21 @@ const ranks = [
         <h2 id="awards-h" class="stencil">Decorations</h2>
         <span class="typed muted">What each was for</span>
       </div>
-      <ul class="awards" role="list">
-        {awards.map((a) => (
-          <li class="award">
-            <p class="typed award__name">{a.name.toUpperCase()}</p>
-            <p class="award__for">{a.for}</p>
-            <p class="award__meta"><span class="label">Date</span> <span class="typed">{a.date}</span></p>
-            <p class="award__meta"><span class="label">Source</span> {a.source}{a.href && <> · <a href={a.href}>Citation</a></>}</p>
-          </li>
-        ))}
-      </ul>
+      {awardGroups.map((g) => (
+        <>
+          <h3 class="awards__group label">{g.title}</h3>
+          <ul class="awards" role="list">
+            {g.items.map((a) => (
+              <li class="award">
+                <p class="typed award__name">{a.name.toUpperCase()}</p>
+                <p class="award__for">{a.for}</p>
+                <p class="award__meta"><span class="label">Date</span> <span class="typed">{a.date}</span></p>
+                <p class="award__meta"><span class="label">Source</span> {a.source}{a.href && <> · <a href={a.href}>{a.link ?? 'Citation'}</a></>}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
     </div>
   </section>
 
@@ -243,8 +300,8 @@ const ranks = [
       reached Tunisia on the day the fighting ended there.
     </p>
     <p class="intro small">
-      The devices on the medal in the shadow box are dark with age and hard to count in a photo through glass. A close-up
-      taken out of the frame would confirm them.
+      The ribbon in the shadow box carries five stars and an arrowhead. That matches nine campaigns if one of the stars is
+      silver. They are too dark with age to tell silver from bronze in a photo through glass.
     </p>
   </section>
 
@@ -364,6 +421,12 @@ const ranks = [
     margin: 0 0 24px;
     max-width: 720px;
     color: var(--ink-soft);
+  }
+  .awards__group {
+    margin: 0;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--rule);
+    background: rgb(120 108 80 / 0.1);
   }
   .awards {
     list-style: none;
