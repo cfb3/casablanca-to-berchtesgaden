@@ -66,16 +66,122 @@ const landings = [
   { op: 'DRAGOON', date: '15 AUG 44', lon: 6.53, lat: 43.17, dx: 0, dy: 18, anchor: 'middle' },
 ];
 
-// German defensive lines and the Anzio beachhead perimeter, schematic.
-const lines = [
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+// German defensive lines and the Anzio beachhead perimeter, schematic. Only the
+// lines in front of Joe on the current stop's dates are drawn, so the glass shows
+// the line he faced and not every line at once. Each is traced
+// through the towns, rivers and ridges each line is recorded as running along.
+// Enemy lines carry teeth on the German side (side 1 is to the left of the line's
+// direction, -1 to the right). The label sits at fraction `at` along the line.
+type Line = {
+  name: string;
+  // The days the line mattered: it shows in the glass only at stops in this window.
+  from: string;
+  to: string;
+  date?: string;
+  kind: 'enemy' | 'friendly';
+  coords: number[][];
+  side?: 1 | -1;
+  at?: number;
+  label?: { lon: number; lat: number; rotate: number };
+};
+const lines: Line[] = [
+  {
+    name: 'VOLTURNO LINE',
+    from: '1943-10-12',
+    to: '1943-10-19',
+    date: 'OCT 43',
+    kind: 'enemy',
+    coords: [[13.93, 41.02], [14.21, 41.11], [14.33, 41.2], [14.48, 41.33], [14.66, 41.53], [14.83, 41.75], [14.99, 42.0]],
+    side: 1,
+    at: 0.86,
+  },
+  {
+    name: 'BARBARA LINE',
+    from: '1943-10-25',
+    to: '1943-11-05',
+    date: 'NOV 43',
+    kind: 'enemy',
+    coords: [[13.88, 41.13], [14.06, 41.26], [14.08, 41.39], [14.25, 41.6], [14.45, 41.8], [14.73, 42.05]],
+    side: 1,
+    at: 0.93,
+  },
   {
     name: 'WINTER LINE',
+    from: '1943-11-05',
+    to: '1944-01-15',
+    date: 'DEC 43',
     kind: 'enemy',
     coords: [[13.75, 41.23], [13.93, 41.36], [13.86, 41.5], [14.05, 41.72], [14.28, 41.9], [14.38, 42.12], [14.42, 42.33]],
-    label: { lon: 14.25, lat: 41.62, rotate: -55 },
+    side: 1,
+    at: 0.55,
+  },
+  {
+    name: 'GUSTAV LINE',
+    from: '1944-01-15',
+    to: '1944-05-18',
+    date: 'JAN–MAY 44',
+    kind: 'enemy',
+    coords: [[13.76, 41.23], [13.8, 41.33], [13.83, 41.49], [13.88, 41.6], [14.03, 41.73], [14.16, 41.95], [14.4, 42.35]],
+    side: 1,
+    at: 0.22,
+  },
+  {
+    name: 'HITLER LINE',
+    from: '1944-05-18',
+    to: '1944-05-25',
+    date: 'MAY 44',
+    kind: 'enemy',
+    coords: [[13.25, 41.29], [13.42, 41.37], [13.67, 41.46], [13.7, 41.49], [13.76, 41.52]],
+    side: 1,
+    at: 0.45,
+  },
+  {
+    name: 'CAESAR LINE',
+    from: '1944-05-25',
+    to: '1944-06-04',
+    date: 'MAY–JUN 44',
+    kind: 'enemy',
+    coords: [[12.45, 41.66], [12.62, 41.66], [12.78, 41.69], [12.92, 41.78], [13.1, 41.85], [13.42, 42.03], [13.85, 42.2], [14.2, 42.46]],
+    side: 1,
+    at: 0.5,
+  },
+  {
+    name: 'GOTHIC LINE',
+    from: '1944-08-25',
+    to: '1944-12-31',
+    date: 'AUG 44',
+    kind: 'enemy',
+    coords: [[10.1, 44.0], [10.5, 44.1], [11.0, 44.1], [11.4, 44.08], [11.8, 43.98], [12.3, 43.9], [12.91, 43.91]],
+    side: 1,
+    at: 0.5,
+  },
+  {
+    name: 'SIEGFRIED LINE',
+    from: '1944-09-15',
+    to: '1945-03-31',
+    date: 'WEST WALL',
+    kind: 'enemy',
+    coords: [[7.62, 47.59], [7.57, 48.0], [7.79, 48.55], [8.13, 48.98], [7.8, 49.05], [7.3, 49.12], [6.73, 49.16], [6.37, 49.46], [6.1, 49.8], [6.13, 50.13], [6.25, 50.45]],
+    side: -1,
+    at: 0.62,
+  },
+  {
+    name: 'COLMAR POCKET',
+    from: '1944-12-15',
+    to: '1945-02-09',
+    date: 'JAN–FEB 45',
+    kind: 'enemy',
+    coords: [[7.7, 48.32], [7.45, 48.24], [7.26, 48.14], [7.13, 48.04], [7.1, 47.81], [7.33, 47.78], [7.54, 47.81]],
+    side: 1,
+    at: 0.38,
   },
   {
     name: 'ANZIO BEACHHEAD',
+    from: '1944-01-22',
+    to: '1944-05-25',
+    date: 'JAN–MAY 44',
     kind: 'friendly',
     coords: [[12.5, 41.5], [12.57, 41.57], [12.68, 41.6], [12.8, 41.56], [12.86, 41.46], [12.88, 41.38]],
     label: { lon: 13.0, lat: 41.72, rotate: 0 },
@@ -113,14 +219,61 @@ export function buildDetail() {
     seas: seas.map((r) => ({ ...r, ...at(r.lon, r.lat) })),
     cities: cities.map((c) => ({ ...c, ...at(c.lon, c.lat) })),
     landings: landings.map((l) => ({ ...l, ...at(l.lon, l.lat) })),
-    lines: lines.map((l) => ({
-      ...l,
-      d: path({ type: 'LineString', coordinates: l.coords } as any) ?? '',
-      ...(() => {
+    lines: lines.map((l) => {
+      const pts = l.coords.map(([lon, lat]) => projection([lon, lat]) ?? [0, 0]);
+      // Walk the line to find the label's spot and direction, and the teeth.
+      const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+      const total = seg.reduce((a, b) => a + b, 0);
+      const pointAt = (d: number) => {
+        let i = 0;
+        while (i < seg.length - 1 && d > seg[i]) d -= seg[i++];
+        const [x0, y0] = pts[i];
+        const [x1, y1] = pts[i + 1];
+        const t = seg[i] ? Math.min(1, d / seg[i]) : 0;
+        return { x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t, dx: (x1 - x0) / (seg[i] || 1), dy: (y1 - y0) / (seg[i] || 1) };
+      };
+      let teeth = '';
+      if (l.kind === 'enemy') {
+        const side = l.side ?? 1;
+        for (let d = 1.5; d < total - 1; d += 3.5) {
+          const p = pointAt(d);
+          // The left-hand normal of the direction (dx, dy) is (dy, -dx).
+          const nx = p.dy * side;
+          const ny = -p.dx * side;
+          teeth += `M${r1(p.x)} ${r1(p.y)}L${r1(p.x + nx * 1.7)} ${r1(p.y + ny * 1.7)}`;
+        }
+      }
+      let lx: number;
+      let ly: number;
+      let rotate: number;
+      if (l.label) {
         const p = at(l.label.lon, l.label.lat);
-        return { lx: p.x, ly: p.y };
-      })(),
-    })),
+        lx = p.x;
+        ly = p.y;
+        rotate = l.label.rotate;
+      } else {
+        const p = pointAt(total * (l.at ?? 0.5));
+        rotate = (Math.atan2(p.dy, p.dx) * 180) / Math.PI;
+        if (rotate > 90) rotate -= 180;
+        if (rotate < -90) rotate += 180;
+        // Set the label off the line on the side away from the teeth.
+        const off = 6 * -(l.side ?? 1);
+        lx = p.x + p.dy * off;
+        ly = p.y - p.dx * off;
+      }
+      return {
+        name: l.name,
+        from: l.from,
+        to: l.to,
+        date: l.date ?? '',
+        kind: l.kind,
+        d: path({ type: 'LineString', coordinates: l.coords } as any) ?? '',
+        teeth,
+        lx: r1(lx),
+        ly: r1(ly),
+        rotate: Math.round(rotate),
+      };
+    }),
     scale: { x: MAP_W - 40 - mile100, y: MAP_H - 30, w: mile100 },
     north: (() => {
       // Point the arrow along the meridian where it stands; on this projection
