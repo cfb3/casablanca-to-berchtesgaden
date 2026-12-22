@@ -6,30 +6,75 @@ import { url } from '../../lib/url';
 const obit = await getEntry('writings', 'obituary');
 const obitHtml = obit?.rendered?.html ?? '';
 
+const davidson = { title: 'Quips and Cranks', of: 'the Davidson College yearbook' };
+const vmi = { title: 'The Bomb', of: 'the VMI yearbook' };
+
 const timeline = [
   { date: 'June 1945', text: 'Lands at Newport News, Virginia, still in wool uniforms, and goes home to Carolyn in Atlanta.' },
-  { date: '1946', text: 'Graduates from Davidson College in mathematics, Phi Beta Kappa and Omicron Delta Kappa.' },
-  { date: 'Late 1940s', text: 'Master\'s degree in mathematics at Vanderbilt, where he rooms with the future historian Louis Harlan. Further graduate work at the University of North Carolina.' },
-  { date: 'Before 1956', text: 'Teaches at Davidson College and Elon College.' },
-  { date: '1956', text: 'Joins the mathematics department at the Virginia Military Institute in Lexington, Virginia.' },
-  { date: '1958–1962', text: 'VMI yearbooks show "Coach Martin" with the track and cross country teams, coaching the hurdlers.' },
+  { date: '1946', text: 'Graduates from Davidson College in mathematics, Phi Beta Kappa and Omicron Delta Kappa.',
+    photo: { year: 1946, h: 500, w: 400, role: 'Phi Beta Kappa', note: 'Four students were listed that year.', source: davidson, alt: 'Joe at 24 or 25 in rimless glasses, a dark suit and a plaid tie' } },
+  { date: 'By 1949', text: 'Earns a master\'s degree in mathematics at Vanderbilt, where he rooms with the future historian Louis Harlan.' },
+  { date: '1949', text: 'Teaches mathematics at Davidson.',
+    photo: { year: 1949, h: 358, w: 286, role: 'Assistant Professor of Mathematics', source: davidson, alt: 'Joe in rimless glasses, a gray jacket and a dark tie, with a slight smile' } },
+  { date: '1951–1953', text: 'Teaches military science in Davidson\'s ROTC program, as an Army captain.',
+    photo: { year: 1951, h: 461, w: 369, role: 'Captain, Assistant Professor of Military Science and Tactics', source: davidson, alt: 'Joe in uniform and rimless glasses, with a slight smile and a braided cord at his left shoulder' } },
+  { date: 'Before 1956', text: 'Teaches at Elon College, and does further graduate work at the University of North Carolina.' },
+  { date: '1956', text: 'Joins the mathematics department at the Virginia Military Institute in Lexington, Virginia.',
+    photo: { year: 1957, h: 500, w: 400, role: 'Major, Assistant Professor of Mathematics', source: vmi, alt: 'Joe in uniform and dark-framed glasses, looking to one side with a slight smile' } },
+  { date: '1957–1971', text: 'VMI yearbooks show "Coach Martin" with the track and cross country teams, coaching the hurdlers.',
+    photo: { year: 1964, h: 500, w: 400, role: 'Major, Assistant Track Coach', source: vmi, alt: 'Joe in dark-framed glasses and an open-necked plaid shirt' } },
+  { date: '1974', text: 'Retires from the Army Reserve as a colonel, 32 years after his commission in 1942.',
+    photo: { year: 1972, h: 500, w: 400, role: 'Major, Mathematics', note: 'Major was his rank on the VMI faculty, separate from his rank in the Reserve.', source: vmi, alt: 'Joe at 50 or 51 in uniform and dark-framed glasses, with a name tag, ribbons and the Combat Infantryman Badge' } },
   { date: '1977–1985', text: 'Founds the Virginia State Masters Indoor Track and Field Championships at the VMI Field House and directs all nine of them.' },
-  { date: 'About 1977', text: 'Retires from the Army Reserve as a colonel, after 32 years in the Reserve.' },
   { date: '1986', text: 'Retires from VMI as professor of mathematics, colonel (brevet).' },
   { date: '22 June 1991', text: 'At 70, sets a world record for men 70–74 in the 80 meter hurdles: 14.3 seconds, in Greenville, South Carolina.' },
   { date: '2002–2003', text: 'Writes his war memoir by hand in the months after learning he has terminal cancer.' },
   { date: '23 February 2003', text: 'Dies in Lexington at 81, after 61 years of marriage to Carolyn.' },
 ];
+
+// Grandchildren: names only, as printed in the obituary below.
+const family = [
+  {
+    name: 'Cammy',
+    full: 'CAROLYN MARTIN BRYAN',
+    text: 'Born in October 1946. She studied psychology at Mary Baldwin College in Staunton, Virginia, in the Class of 1968, and married Charles F. Bryan, Jr.',
+    kidsLabel: 'HER CHILDREN',
+    kids: 'Alethea Bryan Gerding and Charles F. Bryan III',
+    photo: { file: 'cammy-martin-1966.jpg', w: 350, h: 438, caption: '1966 · MARY BALDWIN YEARBOOK', alt: 'Cammy at about 19, with chin-length blonde hair and a slight smile' },
+  },
+  {
+    name: 'Joe Jr.',
+    full: 'JOSEPH E. MARTIN JR.',
+    text: 'Cammy\'s younger brother. He studied civil engineering at VMI, in the Class of 1972, while his father was teaching mathematics there.',
+    kidsLabel: 'HIS CHILDREN',
+    kids: 'Joseph E. Martin III, Alexander R. Martin and Donald H. M. Martin',
+    photo: { file: 'joe-martin-jr-1972.jpg', w: 400, h: 500, caption: '1972 · VMI YEARBOOK', alt: 'Joe Jr. in a white cadet uniform, with dark hair and a slight smile' },
+  },
+];
 ---
 
 <Base title="After the War" section="after" description="Joe Martin's life after 1945: mathematics professor and track coach at VMI, founder of Virginia's masters track championships, and a world-record hurdler at 70.">
-  <header class="wrap page-head">
-    <p class="kicker">FILE 06</p>
-    <h1>After the War</h1>
-    <p class="lede">
-      He came home in June 1945 at 24 and finished college the next year. He taught mathematics at VMI for thirty years,
-      stayed in the Army Reserve for 32, and took up racing again in his fifties.
-    </p>
+  <header class="wrap page-head head">
+    <div>
+      <p class="kicker">FILE 06</p>
+      <h1>After the War</h1>
+      <p class="lede">
+        He came home in June 1945 at 24 and finished college the next year. He taught mathematics at VMI for thirty years,
+        stayed in the Army Reserve until 1974, and took up racing again in his fifties.
+      </p>
+    </div>
+    <figure class="photo head__photo">
+      <img
+        src={url('images/photos/joe-martin-bridge.jpg')}
+        width="472"
+        height="325"
+        alt="Joe, smiling, leans back against the rail of a bridge over a wide river with wooded hills behind. He wears a short-sleeved white shirt and dark-framed glasses and holds a pair of sunglasses."
+      />
+      <figcaption>
+        DATE AND PLACE NOT RECORDED
+        <span class="cap__source"><a href="https://vmi.tind.io/record/3187">VMI Archives, Joseph Martin Photograph Albums, <span class="nowrap">1956-1986</span></a></span>
+      </figcaption>
+    </figure>
   </header>
 
   <section class="band" aria-label="World record">
@@ -46,18 +91,60 @@ const timeline = [
     <h2 id="life-h" class="section-title">The years after</h2>
     <ol class="timeline" role="list">
       {timeline.map((t) => (
-        <li>
+        <li class:list={{ 'has-photo': t.photo }}>
           <span class="typed timeline__date">{t.date}</span>
-          <span>{t.text}</span>
+          <span class="timeline__text">{t.text}</span>
+          {t.photo && (
+            <figure class="photo timeline__photo">
+              <img
+                src={url(`images/photos/joe-martin-${t.photo.year}.jpg`)}
+                width={t.photo.w}
+                height={t.photo.h}
+                loading="lazy"
+                alt={t.photo.alt}
+              />
+              <figcaption>
+                {t.photo.year} · {t.photo.role.toUpperCase()}
+                {t.photo.note && <span class="cap__note">{t.photo.note}</span>}
+                <span class="cap__source"><em>{t.photo.source.title}</em>, {t.photo.source.of}</span>
+              </figcaption>
+            </figure>
+          )}
         </li>
       ))}
     </ol>
   </section>
 
+  <section class="wrap block" aria-labelledby="family-h">
+    <h2 id="family-h" class="section-title">Children and grandchildren</h2>
+    <p class="pair__intro">
+      Joe and Carolyn had two children, named Joseph Edgar and Carolyn Evans after their parents, and five grandchildren.
+    </p>
+    <div class="family">
+      {family.map((c) => (
+        <article class="family__child">
+          {c.photo && (
+            <figure class="photo family__photo">
+              <img src={url(`images/photos/${c.photo.file}`)} width={c.photo.w} height={c.photo.h} loading="lazy" alt={c.photo.alt} />
+              <figcaption>{c.photo.caption}</figcaption>
+            </figure>
+          )}
+          <div>
+            <h3 class="family__name">{c.name}</h3>
+            <p class="typed family__full">{c.full}</p>
+            <p>{c.text}</p>
+            <p class="family__kids"><span class="typed">{c.kidsLabel}</span> {c.kids}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
   <section class="wrap block" aria-labelledby="vmi-h">
     <h2 id="vmi-h" class="section-title">Three generations at VMI</h2>
     <p class="pair__intro">
-      Joe taught mathematics at VMI for thirty years. One of the cadets who failed his course, Charles F. Bryan, Jr., met
+      Joe taught mathematics at VMI for thirty years. His son, Joe Jr., was a cadet there, Class of 1972. He was captain of
+      the cross country team and co-captain of indoor and outdoor track, the teams his father had helped coach. One of the cadets who failed his course, Charles F. Bryan, Jr., met
       Joe's daughter Cammy at the summer school he was sent to as a result, and married her a month after graduating.
       Their son, Charles F. Bryan III, was a VMI first classman in 1999, thirteen years after his grandfather retired.
     </p>
@@ -144,12 +231,68 @@ const timeline = [
 </Base>
 
 <style>
+  .head {
+    display: grid;
+    gap: 32px 48px;
+  }
+  @media (min-width: 900px) {
+    .head {
+      grid-template-columns: minmax(0, 1fr) 420px;
+      align-items: center;
+    }
+  }
+  /* The only copy online is 472 x 325 pixels, so it stays small. */
+  .head__photo {
+    max-width: 420px;
+  }
   .block {
     padding-top: 56px;
   }
   .pair__intro {
     margin: 0 0 24px;
     max-width: 680px;
+    color: var(--ink-soft);
+  }
+  .family {
+    display: grid;
+    gap: 28px 48px;
+  }
+  @media (min-width: 860px) {
+    .family {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .family__child {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding-top: 18px;
+    border-top: 2px solid var(--ink);
+  }
+  @media (max-width: 600px) {
+    .family__child {
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 16px;
+    }
+  }
+  .family__photo img {
+    padding: 5px;
+  }
+  .family__child p {
+    margin: 0 0 12px;
+  }
+  .family__name {
+    margin: 0 0 4px;
+    font-size: 26px;
+  }
+  .family__child .family__full {
+    font-size: 15px;
+    color: var(--stamp);
+  }
+  .family__kids .typed {
+    display: block;
+    font-size: 14px;
     color: var(--ink-soft);
   }
   /* Matched heights side by side; stacked on phones. */
@@ -219,6 +362,60 @@ const timeline = [
   .timeline__date {
     color: var(--stamp);
     font-size: 15px;
+  }
+  /* The photo has its own column on the right, with its caption under the text. */
+  @media (min-width: 601px) {
+    .timeline li.has-photo {
+      grid-template-columns: 170px minmax(0, 1fr) 140px;
+      grid-template-rows: auto 1fr;
+    }
+    .has-photo .timeline__text {
+      grid-column: 2;
+      grid-row: 1;
+      z-index: 1;
+    }
+    .timeline__photo {
+      grid-column: 2 / -1;
+      grid-row: 1 / -1;
+      display: grid;
+      grid-template: subgrid / subgrid;
+    }
+    .timeline__photo img {
+      grid-column: 2;
+      grid-row: 1 / -1;
+    }
+    .timeline__photo figcaption {
+      grid-column: 1;
+      grid-row: 2;
+      margin-top: 4px;
+    }
+  }
+  @media (max-width: 600px) {
+    .timeline__photo {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 16px;
+      margin: 8px 0 4px;
+    }
+    .timeline__photo figcaption {
+      margin-top: 0;
+    }
+  }
+  .timeline__photo img {
+    padding: 5px;
+  }
+  .cap__note,
+  .cap__source {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-body);
+    font-size: 15px;
+  }
+  .cap__source {
+    color: var(--muted);
+  }
+  .nowrap {
+    white-space: nowrap;
   }
   .cols {
     display: flex;
