@@ -7,9 +7,9 @@ const family = [
   {
     name: 'Cammy',
     full: 'CAROLYN MARTIN BRYAN',
-    text: 'Born in October 1946. She studied psychology at Mary Baldwin College in Staunton, Virginia, in the Class of 1968, and married Charles F. Bryan, Jr. in June 1969.',
+    text: 'Born in October 1946. She studied psychology at Mary Baldwin College in Staunton, Virginia, in the Class of 1968, and married Charlie Bryan in June 1969.',
     kidsLabel: 'HER CHILDREN',
-    kids: 'Alethea Bryan Gerding and Charles F. Bryan III',
+    kids: 'Alethea and Charles',
     photo: { file: 'cammy-martin-1966.jpg', w: 350, h: 438, caption: '1966 · MARY BALDWIN YEARBOOK', alt: 'Cammy at about 19, with chin-length blonde hair and a slight smile' },
   },
   {
@@ -17,72 +17,97 @@ const family = [
     full: 'JOSEPH E. MARTIN JR.',
     text: 'Cammy\'s younger brother. He studied civil engineering at VMI, in the Class of 1972, while his father was teaching mathematics there.',
     kidsLabel: 'HIS CHILDREN',
-    kids: 'Joseph E. Martin III, Alexander R. Martin and Donald H. M. Martin',
+    kids: 'Joe III, Alex and Donald',
     photo: { file: 'joe-martin-jr-1972.jpg', w: 400, h: 500, caption: '1972 · VMI YEARBOOK', alt: 'Joe Jr. in a white cadet uniform, with dark hair and a slight smile' },
   },
 ];
 ---
 
 <Base title="Family" section="after" description="Joe and Carolyn Martin's wedding in 1942, their children and grandchildren, three generations at VMI, and summers at the beach.">
-  <header class="wrap page-head head">
-    <div>
-      <p class="kicker">FILE 05 · AFTER THE WAR</p>
-      <h1>Family</h1>
-      <p class="lede">
-        Joe married Carolyn Evans in Atlanta on 27 October 1942, a little over three months before he shipped out for North
-        Africa. He tells the story of <a href={url('memoir/chapter-1/#at-the-wedding')}>that day</a> in the memoir.
-      </p>
-      <details class="clip">
-        <summary>What the newspaper said</summary>
-        <figure class="photo">
+  <header class="wrap page-head">
+    <p class="kicker">FILE 05 · AFTER THE WAR</p>
+    <h1>Family</h1>
+    <p class="lede">
+      Joe married Carolyn Evans in Atlanta on 27 October 1942, a little over three months before he shipped out for North
+      Africa. He tells the story of <a href={url('memoir/chapter-1/#at-the-wedding')}>that day</a> in the memoir.
+    </p>
+  </header>
+
+  <section class="wrap wedding" aria-label="Their wedding">
+    <div class="wedding__pair">
+      <figure class="photo">
+        <img
+          src={url('images/photos/joe-carolyn-wedding-1942.jpg')}
+          width="1200"
+          height="1768"
+          alt="Joe in his Army officer's uniform and cap and Carolyn in a light wool coat, holding hands and smiling at each other on a sunny sidewalk"
+        />
+        <figcaption>27 OCTOBER 1942 · THEIR WEDDING DAY</figcaption>
+      </figure>
+      <figure class="photo">
+        <a href={url('images/photos/wedding-clipping-1942.jpg')}>
           <img
             src={url('images/photos/wedding-clipping-1942.jpg')}
             width="1200"
             height="1304"
-            loading="lazy"
-            alt="Album page with the wedding notice from the newspaper, headed Miss Evans Is Bride of Lieut. Martin, and handwriting that reads Lieutenant and Mrs. Joseph E. Martin, Oct. 27, 1942"
+            alt="Album page with the newspaper's wedding notice, headed Miss Evans Is Bride of Lieut. Martin, and handwriting that reads Lieutenant and Mrs. Joseph E. Martin, Oct. 27, 1942"
           />
-          <figcaption>FROM THE FAMILY'S ALBUM</figcaption>
-        </figure>
-        <h2 class="clip__title">Miss Evans Is Bride of Lieut. Martin</h2>
-        <p>
-          Of interest to many friends in Georgia and Tennessee is the announcement made by Mr. and Mrs. Ira C. Evans of the
-          marriage of their daughter, Mae Carolyn, to Lieutenant Joseph E. Martin, son of Mr. and Mrs. E. L. Martin, of
-          Lebanon, Tenn. The ceremony was solemnized at high noon on October 27 in the parlor of the Covenant Presbyterian
-          Church, with Dr. Herman L. Turner officiating before the two families and a few close friends.
-        </p>
-        <p>
-          The bride entered with her father, who gave her in marriage. She wore a model of soft green crepe with brown
-          accessories, and her corsage was of Joanna Hill roses and swainsona.
-        </p>
-        <p>Ross Parks, of Davidson College, N. C., was best man for the bridegroom.</p>
-        <p>
-          Mrs. Martin was educated in Atlanta Schools, in Lebanon, Tenn., and with private tutors. Her only sister is Miss
-          Anne Henderson Evans.
-        </p>
-        <p>
-          Lieutenant Martin is a graduate of Castle Heights Military Academy and he attended Davidson College, North
-          Carolina, where he served as president of the Pi Kappa Alpha Fraternity. He is now stationed at Fort McClellan,
-          Ala., and he and his bride will reside at 905 Highland Avenue, Anniston, Ala.
-        </p>
-      </details>
+        </a>
+        <figcaption>THE NEWSPAPER'S NOTICE, IN THE FAMILY'S ALBUM</figcaption>
+      </figure>
     </div>
-    <figure class="photo head__photo">
-      <img
-        src={url('images/photos/joe-carolyn-wedding-1942.jpg')}
-        width="1200"
-        height="1768"
-        alt="Joe in his Army officer's uniform and cap and Carolyn in a light wool coat, holding hands and smiling at each other on a sunny sidewalk"
-      />
-      <figcaption>27 OCTOBER 1942 · THEIR WEDDING DAY</figcaption>
-    </figure>
-  </header>
+    <details class="notice">
+      <summary>Read the notice as text</summary>
+      <p>
+        Of interest to many friends in Georgia and Tennessee is the announcement made by Mr. and Mrs. Ira C. Evans of the
+        marriage of their daughter, Mae Carolyn, to Lieutenant Joseph E. Martin, son of Mr. and Mrs. E. L. Martin, of
+        Lebanon, Tenn. The ceremony was solemnized at high noon on October 27 in the parlor of the Covenant Presbyterian
+        Church, with Dr. Herman L. Turner officiating before the two families and a few close friends.
+      </p>
+      <p>
+        The bride entered with her father, who gave her in marriage. She wore a model of soft green crepe with brown
+        accessories, and her corsage was of Joanna Hill roses and swainsona.
+      </p>
+      <p>Ross Parks, of Davidson College, N. C., was best man for the bridegroom.</p>
+      <p>
+        Mrs. Martin was educated in Atlanta Schools, in Lebanon, Tenn., and with private tutors. Her only sister is Miss
+        Anne Henderson Evans.
+      </p>
+      <p>
+        Lieutenant Martin is a graduate of Castle Heights Military Academy and he attended Davidson College, North
+        Carolina, where he served as president of the Pi Kappa Alpha Fraternity. He is now stationed at Fort McClellan,
+        Ala., and he and his bride will reside at 905 Highland Avenue, Anniston, Ala.
+      </p>
+    </details>
+  </section>
 
   <section class="wrap block" aria-labelledby="family-h">
     <h2 id="family-h" class="section-title">Children and grandchildren</h2>
-    <p class="pair__intro">
-      Joe and Carolyn had two children, named Joseph Edgar and Carolyn Evans after their parents, and five grandchildren.
-    </p>
+    <div class="house">
+      <div>
+        <p class="pair__intro">
+          Joe and Carolyn had two children, named Joseph Edgar and Carolyn Evans after their parents, and five grandchildren.
+        </p>
+        <p class="pair__intro">
+          Cammy and Joe Jr. grew up on post at VMI, in a big Victorian house behind Mallory Hall that faculty families shared.
+          Its name is Freeland House, but the family always called it “321 Letcher.” It was built in 1899, has a round tower,
+          and is still there. It is where Cammy met Charlie Bryan, a VMI cadet. Years later VMI renovated it to hold offices for Joe's old department, mathematics.
+        </p>
+      </div>
+      <figure class="photo">
+        <img
+          src={url('images/photos/vmi-freeland-house-1901.jpg')}
+          width="1500"
+          height="1184"
+          loading="lazy"
+          alt="A large wooden Victorian house on a hillside, with a round tower under a cone-shaped roof, a curved front porch, shuttered windows and tall chimneys"
+        />
+        <figcaption>
+          1901 · “THE HOME OF MISS MAGGIE FREELAND (LIBERTY HALL FOR CADETS)”
+          <span class="cap__note"><em>The Bomb</em>, the VMI yearbook, two years after the house was built</span>
+        </figcaption>
+      </figure>
+    </div>
     <div class="family-photos">
       <figure class="photo">
         <img
@@ -178,7 +203,7 @@ const family = [
           alt="Joe in a camel jacket and Carolyn in a houndstooth jacket, on either side of their grandson Charles, in his Scout uniform with a sash of merit badges"
         />
         <figcaption>
-          WINTER OF 1994 OR 1995 · JOE, CHARLES F. BRYAN III AND CAROLYN
+          WINTER OF 1994 OR 1995 · JOE, CHARLES AND CAROLYN
           <span class="cap__note">Charles had become an Eagle Scout.</span>
         </figcaption>
       </figure>
@@ -192,7 +217,7 @@ const family = [
         />
         <figcaption>
           CHRISTMAS, ABOUT 2001 · RICHMOND
-          <span class="cap__note">Charles F. Bryan III, Joe, Alethea and Glenn Gerding.</span>
+          <span class="cap__note">Charles, Joe, Alethea and Glenn.</span>
         </figcaption>
       </figure>
     </div>
@@ -202,13 +227,13 @@ const family = [
     <h2 id="vmi-h" class="section-title">Three generations at VMI</h2>
     <p class="pair__intro">
       Joe taught mathematics at VMI for thirty years. His son, Joe Jr., was a cadet there, Class of 1972. He was captain of
-      the cross country team and co-captain of indoor and outdoor track, the teams his father had helped coach. One of the cadets who failed his course, Charles F. Bryan, Jr., met
-      Joe's daughter Cammy at the summer school he was sent to as a result, and married her a month after graduating.
-      Their son, Charles F. Bryan III, was a VMI first classman in 1999, thirteen years after his grandfather retired, and graduated in May 2000.
+      the cross country team and co-captain of indoor and outdoor track, the teams his father had helped coach. One of the cadets who failed
+      his course, Charlie Bryan, married Joe's daughter Cammy a month after graduating.
+      Their son, Charles, was a VMI first classman in 1999, thirteen years after his grandfather retired, and graduated in May 2000.
     </p>
     <p class="pair__intro">
-      George Piegari, a young colleague of Joe's, taught the summer class, and Charles, Jr. passed it. About thirty years
-      later, George was Charles III's academic advisor and mentor.
+      Charlie had to take the course again in summer school. George Piegari, a young colleague of Joe's, taught it, and
+      Charlie passed. About thirty years later, George was Charles's academic advisor and mentor.
     </p>
     <div class="pair pair--three">
       <figure class="photo">
@@ -242,7 +267,7 @@ const family = [
           loading="lazy"
           alt="Carolyn and Joe Martin, smiling, with their grandson, a VMI cadet, on the parade ground in front of the barracks under autumn trees"
         />
-        <figcaption>FALL 1999 · CAROLYN, THEIR GRANDSON CHARLES F. BRYAN III, AND JOE</figcaption>
+        <figcaption>FALL 1999 · CAROLYN, THEIR GRANDSON CHARLES, AND JOE</figcaption>
       </figure>
     </div>
     <div class="pair pair--even pair--below">
@@ -255,8 +280,8 @@ const family = [
           alt="Nine people in their best clothes on the floor of an arena, with a VMI cadet in gray among them and a small boy in a striped shirt in front"
         />
         <figcaption>
-          MAY 2000 · JOE JR. AND HIS FAMILY AT CHARLES III'S GRADUATION
-          <span class="cap__note">Left to right: Joe, Joe III, Joe Jr., Mary, Christy, Charles III, Donald, Carolyn and Alex.</span>
+          MAY 2000 · JOE JR. AND HIS FAMILY AT CHARLES'S GRADUATION
+          <span class="cap__note">Left to right: Joe, Joe III, Joe Jr., Mary, Christy, Charles, Donald, Carolyn and Alex.</span>
         </figcaption>
       </figure>
       <figure class="photo">
@@ -269,7 +294,7 @@ const family = [
         />
         <figcaption>
           MAY 2000 · THE SAME DAY
-          <span class="cap__note">Left to right: Joe, Joe Jr. with Donald, Charles Jr., Charles III, and Battle, Bryan and Mark Haslam. The six men with Joe all went to VMI.</span>
+          <span class="cap__note">Left to right: Joe, Joe Jr. with Donald, Charlie, Charles, and Battle, Bryan and Mark Haslam. The six men with Joe all went to VMI.</span>
         </figcaption>
       </figure>
     </div>
@@ -293,7 +318,7 @@ const family = [
           alt="Joe in a white track shirt, Carolyn laughing in a glittery party crown, and their grandson Charles at a table with champagne and wrapping paper, at night"
         />
         <figcaption>
-          ABOUT 1995 · JOE, CAROLYN AND CHARLES F. BRYAN III ON THE FRONT PORCH
+          ABOUT 1995 · JOE, CAROLYN AND CHARLES ON THE FRONT PORCH
           <span class="cap__note">Joe's shirt is from the Southeastern Masters track meet.</span>
         </figcaption>
       </figure>
@@ -305,46 +330,37 @@ const family = [
           loading="lazy"
           alt="Winny in a bright plaid sundress, Cammy in a white shirt, Charles in a navy polo shirt, and Bill in a green one with his arm around Charles"
         />
-        <figcaption>ABOUT 2001 · WINNY, CAMMY, CHARLES F. BRYAN III AND BILL</figcaption>
+        <figcaption>ABOUT 2001 · WINNY, CAMMY, CHARLES AND BILL</figcaption>
       </figure>
     </div>
   </section>
 </Base>
 
 <style>
-  .head {
+  /* The two pictures share one height on wide screens and stack on phones. */
+  .wedding__pair {
     display: grid;
-    gap: 32px 48px;
+    gap: 24px;
+    max-width: 960px;
   }
-  @media (min-width: 900px) {
-    .head {
-      grid-template-columns: minmax(0, 1fr) 420px;
+  @media (min-width: 700px) {
+    .wedding__pair {
+      grid-template-columns: 0.69fr 0.92fr;
       align-items: start;
     }
   }
-  /* The only copy online is 472 x 325 pixels, so it stays small. */
-  .head__photo {
-    max-width: 420px;
+  .notice {
+    max-width: 680px;
+    margin-top: 12px;
   }
-  .clip {
-    margin-top: 20px;
-    max-width: 640px;
-  }
-  .clip summary {
-    min-height: 44px;
+  .notice summary {
     display: inline-flex;
     align-items: center;
-    padding: 0 16px;
+    min-height: 44px;
     font-family: var(--font-type);
-    border: 1px solid var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
     cursor: pointer;
-  }
-  .clip[open] summary {
-    margin-bottom: 20px;
-  }
-  .clip__title {
-    margin: 24px 0 12px;
-    font-size: 22px;
   }
   .block {
     padding-top: 56px;
@@ -357,6 +373,20 @@ const family = [
   .family {
     display: grid;
     gap: 28px 48px;
+  }
+  .house .photo {
+    max-width: 300px;
+  }
+  .house {
+    display: grid;
+    gap: 0 40px;
+    margin-bottom: 36px;
+  }
+  @media (min-width: 760px) {
+    .house {
+      grid-template-columns: minmax(0, 680px) 300px;
+      align-items: start;
+    }
   }
   .family-photos {
     display: grid;
