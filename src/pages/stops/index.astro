@@ -1,0 +1,324 @@
+---
+// The plain version of Follow Joe: every stop in order, with a small map for each
+// part of the war. Phones are sent here from the console, and both read the same stops.
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+import { stops, chapterSlug } from '../../lib/data';
+import { buildMap, MAP_W, MAP_H } from '../../lib/map';
+
+const map = buildMap(stops);
+
+// The console's coastline is drawn for its magnifying glass. These small maps need far
+// less, so points under half a unit apart are dropped, along with land far off the map.
+const near = ([x, y]: number[]) => x > -150 && x < MAP_W + 150 && y > -150 && y < MAP_H + 150;
+function lighten(d: string) {
+  return d
+    .split('M')
+    .slice(1)
+    .map((sub) => {
+      const closed = /z\s*$/i.test(sub);
+      const pts = [...sub.matchAll(/(-?[\d.]+(?:e-?\d+)?)[ ,]+(-?[\d.]+(?:e-?\d+)?)/gi)].map((m) => [Number(m[1]), Number(m[2])]);
+      if (!pts.some(near)) return '';
+      const kept: number[][] = [];
+      for (const [i, p] of pts.entries()) {
+        const last = kept.at(-1);
+        if (!last || i === pts.length - 1 || Math.hypot(p[0] - last[0], p[1] - last[1]) > (near(p) ? 0.5 : 60)) kept.push(p);
+      }
+      if (kept.length < (closed ? 4 : 2)) return '';
+      return `M${kept.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')}${closed ? 'Z' : ''}`;
+    })
+    .join('');
+}
+const land = lighten(map.land ?? '');
+const borders = lighten(map.borders ?? '');
+
+const partOf: Record<string, string> = {
+  'Home Front': 'Shipping out',
+  Atlantic: 'Shipping out',
+  Germany: 'Germany and Austria',
+  Austria: 'Germany and Austria',
+};
+type Point = (typeof map.points)[number];
+const parts: { name: string; id: string; points: Point[] }[] = [];
+for (const p of map.points) {
+  const name = partOf[p.campaign] ?? p.campaign;
+  if (parts.at(-1)?.name !== name) parts.push({ name, id: `part-${name.toLowerCase().replace(/[^a-z]+/g, '-')}`, points: [] });
+  parts.at(-1)!.points.push(p);
+}
+
+// Frames the stops of one part, and moves their numbers apart where stops sit close
+// together. Each number keeps a line to its true place.
+function frame(points: Point[]) {
+  const seen = points.filter((p) => p.visible);
+  if (seen.length < 3) return null;
+  const xs = seen.map((p) => p.x);
+  const ys = seen.map((p) => p.y);
+  let w = Math.max(...xs) - Math.min(...xs);
+  let h = Math.max(...ys) - Math.min(...ys);
+  const pad = Math.max(w, h) * 0.2;
+  w += pad * 2;
+  h += pad * 2;
+  const ratio = 4 / 3;
+  if (w / h < ratio) w = h * ratio;
+  else h = w / ratio;
+  const x = (Math.min(...xs) + Math.max(...xs)) / 2 - w / 2;
+  const y = (Math.min(...ys) + Math.max(...ys)) / 2 - h / 2;
+  const r = w * 0.032;
+  const marks = seen.map((p, i) => ({ p, x: p.x + Math.cos(i * 2.4) * 0.01, y: p.y + Math.sin(i * 2.4) * 0.01 }));
+  for (let step = 0; step < 300; step++) {
+    for (const a of marks) {
+      for (const b of marks) {
+        if (a === b) continue;
+        const d = Math.hypot(b.x - a.x, b.y - a.y) || 0.001;
+        const gap = r * 2.15 - d;
+        if (gap <= 0) continue;
+        const [ux, uy] = [((b.x - a.x) / d) * gap * 0.25, ((b.y - a.y) / d) * gap * 0.25];
+        a.x -= ux;
+        a.y -= uy;
+        b.x += ux;
+        b.y += uy;
+      }
+      a.x = Math.min(x + w - r, Math.max(x + r, a.x));
+      a.y = Math.min(y + h - r, Math.max(y + r, a.y));
+    }
+  }
+  return { box: `${x} ${y} ${w} ${h}`, r, marks };
+}
+const shown = parts.map((part) => ({ ...part, map: frame(part.points) }));
+const read = (s: Point) => (s.chapter && s.pages?.length ? url(`memoir/${chapterSlug(s.chapter)}/#p-${s.pages[0]}`) : null);
+---
+
+<Base title="Follow Joe: every stop" description="All 54 stops of Joe Martin's war in order, from Camp Kilmer in January 1943 to Berchtesgaden and home in June 1945, with his rank, his post and a link to each page of the memoir.">
+  <header class="wrap page-head">
+    <p class="kicker">FILE 02 · THE WAR</p>
+    <h1>Follow Joe</h1>
+    <p class="lede">
+      All {map.points.length} stops in order, with his rank and post at each. Grey stops come from the Army's records, for the
+      seven months in France he did not write about.
+    </p>
+    <p class="console-link"><a href={url('route/')}>Open the map console</a></p>
+  </header>
+
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <defs>
+      <g id="base-map">
+        <rect x={-MAP_W} y={-MAP_H} width={MAP_W * 3} height={MAP_H * 3} class="sea" />
+        <path d={land} class="land" />
+        <path d={borders} class="border" />
+      </g>
+    </defs>
+  </svg>
+
+  <nav class="wrap parts" aria-label="Parts of the war">
+    {shown.map((part) => <a href={`#${part.id}`} class="typed">{part.name.toUpperCase()}</a>)}
+  </nav>
+
+  {shown.map((part) => (
+    <section class="wrap part" aria-labelledby={part.id}>
+      <h2 id={part.id} class="part__title">{part.name}</h2>
+      <div class:list={['part__body', { 'part__body--map': part.map }]}>
+        {part.map && (
+          <svg class="part__map" viewBox={part.map.box} role="img" aria-label={`Map of Joe's stops: ${part.name}`}>
+            <use href="#base-map" />
+            <polyline points={part.map.marks.map((m) => `${m.p.x},${m.p.y}`).join(' ')} class="line" />
+            {part.map.marks.map((m) => <line x1={m.p.x} y1={m.p.y} x2={m.x} y2={m.y} class="lead" />)}
+            {part.map.marks.map((m) => (
+              <a href={`#${m.p.id}`} aria-label={`${m.p.index + 1}. ${m.p.name}`}>
+                <circle cx={m.x} cy={m.y} r={part.map!.r} class:list={['dot', { 'dot--record': m.p.source === 'record' }]} />
+                <text x={m.x} y={m.y} font-size={part.map!.r * 1.15} dy="0.36em">{m.p.index + 1}</text>
+              </a>
+            ))}
+          </svg>
+        )}
+        <ol class="stops" role="list">
+          {part.points.map((p) => (
+            <li id={p.id} class:list={['stop', { 'stop--record': p.source === 'record' }]}>
+              <span class="typed stop__n" aria-hidden="true">{p.index + 1}</span>
+              <div>
+                <p class="typed stop__date">{p.dateLabel}</p>
+                <h3 class="stop__name">{p.name}</h3>
+                {p.place !== p.name && <p class="stop__place">{p.place}</p>}
+                <p class="typed stop__role">{p.rank}, {p.role}</p>
+                <p>{p.summary}</p>
+                {p.quote && <p class="stop__quote">“{p.quote}”</p>}
+                {read(p) && (
+                  <p><a class="stop__read" href={read(p)!}>Read it in the memoir, {p.pages!.length > 1 ? `pages ${p.pages![0]}–${p.pages!.at(-1)}` : `page ${p.pages![0]}`}</a></p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<script>
+  // Some phones lose their place when they are sent here from the console, so go to the stop again.
+  const here = location.hash && document.getElementById(location.hash.slice(1));
+  if (here) window.addEventListener('load', () => here.scrollIntoView({ behavior: 'instant' }));
+</script>
+
+<style>
+  .defs {
+    position: absolute;
+  }
+  .console-link {
+    margin: 14px 0 0;
+  }
+  /* The console needs a big screen, so phones are not offered it. */
+  @media (max-width: 860px) {
+    .console-link {
+      display: none;
+    }
+  }
+  .parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .parts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--rule-strong);
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .part {
+    padding-top: 44px;
+  }
+  .part__title {
+    margin: 0 0 16px;
+    font-size: clamp(26px, 3vw, 34px);
+    text-transform: uppercase;
+    scroll-margin-top: 16px;
+  }
+  .part__body--map {
+    display: grid;
+    gap: 20px 40px;
+    align-items: start;
+  }
+  @media (min-width: 960px) {
+    .part__body--map {
+      grid-template-columns: 5fr 7fr;
+    }
+    .part__map {
+      position: sticky;
+      top: 16px;
+    }
+  }
+  .part__map {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--rule-strong);
+    background: #dfe0d3;
+  }
+  .sea {
+    fill: #dfe0d3;
+  }
+  .land {
+    fill: var(--page);
+    stroke: var(--ink-soft);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+  .border {
+    fill: none;
+    stroke: var(--rule-strong);
+    stroke-width: 1px;
+    stroke-dasharray: 4 3;
+    vector-effect: non-scaling-stroke;
+  }
+  .line {
+    fill: none;
+    stroke: var(--stamp);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .lead {
+    stroke: var(--ink);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+  .dot {
+    fill: var(--stamp);
+    stroke: var(--page);
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+  }
+  .dot--record {
+    fill: #7a7260;
+  }
+  .part__map text {
+    fill: #fff;
+    text-anchor: middle;
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+  .stops {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 720px;
+    border-top: 2px solid var(--ink);
+  }
+  .stop {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px 0 14px;
+    border-bottom: 1px solid var(--rule);
+    scroll-margin-top: 12px;
+  }
+  .stop:target {
+    background: var(--highlight);
+    box-shadow: 0 0 0 8px var(--highlight);
+  }
+  .stop p {
+    margin: 0 0 10px;
+  }
+  .stop__n {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--stamp);
+    color: #fff;
+    font-size: 15px;
+  }
+  .stop--record .stop__n {
+    background: #7a7260;
+  }
+  .stop .stop__date {
+    margin: 0;
+    font-size: 15px;
+    color: var(--stamp);
+  }
+  .stop__name {
+    margin: 2px 0 4px;
+    font-size: 24px;
+    line-height: 1.15;
+  }
+  .stop .stop__place {
+    margin-bottom: 4px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .stop .stop__role {
+    font-size: 15px;
+  }
+  .stop__quote {
+    padding-left: 14px;
+    border-left: 3px solid var(--stamp);
+    font-style: italic;
+  }
+  .stop__read {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

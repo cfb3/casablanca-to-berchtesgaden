@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
 import { notes } from '../lib/data';
+import { sections } from '../lib/nav';
 
 const record = [
   { label: 'Name', value: 'Martin, Joseph Edgar' },
@@ -12,15 +13,14 @@ const record = [
   { label: 'Landings', value: 'Sicily · Salerno · Anzio · Southern France' },
 ];
 
-const files = [
-  { n: '01', title: 'The Memoir', href: url('memoir/'), text: 'Three chapters in his own words, with every GI term explained as you read.' },
-  { n: '02', title: 'The Route', href: url('route/'), text: 'All 54 stops on a map, from Camp Kilmer in New Jersey to Berchtesgaden, with his rank and post at each.' },
-  { n: '03', title: 'Maps', href: url('maps/'), text: 'Fourteen close-up maps, from the march out of Casablanca to the race for Berchtesgaden, each beside its passage in the memoir.' },
-  { n: '04', title: 'Field Guide', href: url('field-guide/'), text: 'What a C-ration, a forty and eight or the Repple Depple was, with wartime photos and the line where Joe uses each word.' },
-  { n: '05', title: 'The Record', href: url('record/'), text: 'His medals and citations, wartime newspaper clippings, and what the official record adds.' },
-  { n: '06', title: 'After the War', href: url('after-the-war/'), text: 'Thirty years teaching mathematics at VMI, coaching the hurdlers, and a world record at 70.' },
-  { n: '07', title: 'The Archive', href: url('archive/'), text: 'The printed 2003 book as PDFs, chapter by chapter or complete.' },
-];
+// One card for each section of the site, in the order of the header.
+const cardText: Record<string, string> = {
+  Memoir: 'Three chapters in his own words, with every GI term explained as you read.',
+  'The War': 'All 54 stops with his rank and post at each, from Camp Kilmer in New Jersey to Berchtesgaden, and close-up maps of the fighting.',
+  'Field Guide': 'What a C-ration, a forty and eight or the Repple Depple was, with wartime photos and the line where Joe uses each word.',
+  Record: 'What each medal was for, the pistol he brought home, wartime newspaper clippings, and what the official record adds.',
+  'After the War': 'His children and grandchildren, thirty years teaching mathematics at VMI, coaching the hurdlers, and a world record at 70.',
+};
 ---
 
 <Base title="From Casablanca to Berchtesgaden" section="home">
@@ -36,7 +36,7 @@ const files = [
       </p>
       <div class="hero__actions">
         <a class="button button--solid" href={url('memoir/chapter-1/')}>BEGIN READING</a>
-        <a class="button" href={url('route/')}>FOLLOW THE ROUTE</a>
+        <a class="button" href={url('route/')}>FOLLOW JOE</a>
       </div>
     </div>
     <figure class="photo hero__photo">
@@ -124,13 +124,16 @@ const files = [
   <section class="wrap block" aria-labelledby="files-h">
     <h2 id="files-h" class="files__title">The Files</h2>
     <ul class="files" role="list">
-      {files.map((f) => (
-        <li>
-          <a class="card file" href={f.href}>
-            <span class="typed file__n">FILE {f.n}</span>
-            <span class="stencil file__title">{f.title}</span>
-            <span class="file__text">{f.text}</span>
-          </a>
+      {sections.map((f, i) => (
+        <li class="card file">
+          <span class="typed file__n">FILE 0{i + 1}</span>
+          <a class="stencil file__title" href={url(f.pages[0].path)}>{f.label}</a>
+          <span class="file__text">{cardText[f.label]}</span>
+          {f.pages.length > 1 && (
+            <span class="typed file__pages">
+              {f.pages.map((p) => <a href={url(p.path)}>{p.label}</a>)}
+            </span>
+          )}
         </li>
       ))}
     </ul>
@@ -367,30 +370,37 @@ const files = [
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
     gap: 18px;
   }
-  /* Seven files: the last one takes the whole row instead of sitting alone. */
+  /* Five files: the last one takes the whole row instead of sitting alone. */
   .files > li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
   .file {
-    height: 100%;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 20px 22px 24px;
-    text-decoration: none;
+    padding: 20px 22px 16px;
   }
-  .file:hover {
-    border-color: var(--ink);
-    color: var(--ink);
+  .file__pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin-top: auto;
+    font-size: 15px;
+  }
+  .file__pages a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .file__n {
     font-size: 14px;
     color: var(--stamp);
   }
   .file__title {
+    text-decoration: none;
     font-size: 26px;
     letter-spacing: 0.04em;
   }

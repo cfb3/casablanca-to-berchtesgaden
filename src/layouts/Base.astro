@@ -1,25 +1,20 @@
 ---
 import '../styles/global.css';
 import { url } from '../lib/url';
+import { sections, locate } from '../lib/nav';
 
 interface Props {
   title: string;
   description?: string;
+  /** Kept off search engines. For pages that nothing links to. */
+  unlisted?: boolean;
   section?: 'home' | 'memoir' | 'route' | 'maps' | 'field-guide' | 'record' | 'after' | 'archive';
 }
 
-const { title, description = 'The World War II memoir of Joseph Edgar Martin, 3rd Infantry Division, 1943–1945.', section } = Astro.props;
+const { title, description = 'The World War II memoir of Joseph Edgar Martin, 3rd Infantry Division, 1943–1945.', section, unlisted = false } = Astro.props;
 const fullTitle = section === 'home' ? title : `${title} · From Casablanca to Berchtesgaden`;
 
-const nav = [
-  { key: 'memoir', label: 'Memoir', href: url('memoir/') },
-  { key: 'route', label: 'Route', href: url('route/') },
-  { key: 'maps', label: 'Maps', href: url('maps/') },
-  { key: 'field-guide', label: 'Field Guide', href: url('field-guide/') },
-  { key: 'record', label: 'Record', href: url('record/') },
-  { key: 'after', label: 'After the War', href: url('after-the-war/') },
-  { key: 'archive', label: 'Archive', href: url('archive/') },
-];
+const here = locate(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -29,6 +24,7 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {unlisted && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={url('favicon.ico')} sizes="32x32" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
@@ -45,14 +41,41 @@ const nav = [
       <div class="wrap site-header__inner">
         <a class="site-title" href={url('')}>Casablanca → Berchtesgaden</a>
         <nav class="site-nav" aria-label="Sections">
-          {nav.map((item) => (
-            <a href={item.href} aria-current={section === item.key ? 'page' : undefined}>
-              {item.label.toUpperCase()}
+          {sections.map((s) => (
+            <a href={url(s.pages[0].path)} aria-current={here?.section === s ? (here.page === s.pages[0] ? 'page' : 'true') : undefined}>
+              {s.label.toUpperCase()}
             </a>
           ))}
         </nav>
+        {/* Phones: the same five sections behind a labeled button, with every page listed. */}
+        <details class="menu">
+          <summary class="menu__button">MENU <span class="menu__icon" aria-hidden="true"></span></summary>
+          <nav class="menu__panel" aria-label="All pages">
+            {sections.map((s) => (
+              <div class="menu__section">
+                <a class="menu__title" href={url(s.pages[0].path)} aria-current={here?.section === s ? 'true' : undefined}>{s.label}</a>
+                {s.pages.length > 1 && (
+                  <div class="menu__pages">
+                    {s.pages.map((p) => (
+                      <a href={url(p.path)} aria-current={here?.page === p ? 'page' : undefined}>{p.label}</a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </nav>
+        </details>
       </div>
     </header>
+    {here && here.section.pages.length > 1 && (
+      <nav class="sub-nav" aria-label={here.section.label}>
+        <div class="wrap sub-nav__inner">
+          {here.section.pages.map((p) => (
+            <a href={url(p.path)} aria-current={here.page === p ? 'page' : undefined}>{p.label.toUpperCase()}</a>
+          ))}
+        </div>
+      </nav>
+    )}
     <main id="main">
       <slot />
     </main>

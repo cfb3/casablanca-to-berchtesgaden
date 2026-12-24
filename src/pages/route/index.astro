@@ -54,14 +54,19 @@ const cardData = Object.fromEntries(
 const first = map.points.find((p) => p.visible) ?? map.points[0];
 ---
 
-<Base title="The Route" section="route" description="Every stop on Joe Martin's war, from the Casablanca docks in February 1943 to Hitler's mountain at Berchtesgaden in May 1945.">
+<Base title="Follow Joe" section="route" description="Every stop on Joe Martin's war, from the Casablanca docks in February 1943 to Hitler's mountain at Berchtesgaden in May 1945.">
+  {/* The console needs a big screen. Smaller ones go to the plain page, at the same stop. */}
+  <script is:inline define:vars={{ plain: url('stops/') }}>
+    if (window.matchMedia('(max-width: 860px)').matches) location.replace(plain + location.hash);
+  </script>
   <header class="wrap page-head">
-    <p class="kicker">FILE 02</p>
-    <h1>The Route</h1>
+    <p class="kicker">FILE 02 · THE WAR</p>
+    <h1>Follow Joe</h1>
     <p class="lede">
       Each stop gives the date, Joe's rank and post at the time, and a link to the page where he tells it. Grey stops come
       from the Army's records, for the seven months in France he did not write about.
     </p>
+    <p class="plain-link"><a href={url('stops/')}>See the stops as a plain list</a></p>
   </header>
 
   {stops.length === 0 ? (
@@ -1328,6 +1333,9 @@ const first = map.points.find((p) => p.visible) ?? map.points[0];
 </script>
 
 <style>
+  .plain-link {
+    margin: 12px 0 0;
+  }
   .route {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

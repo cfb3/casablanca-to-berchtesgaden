@@ -2,125 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 
-const awards = [
-  {
-    name: 'Silver Star',
-    for: 'Gallantry in action at Rodenbach, Germany. He organized 25 headquarters men and led a counterattack against about 40 Germans threatening the battalion\'s rear.',
-    date: '2 April 1945',
-    source: '3rd Infantry Division General Orders 158 and 177, May 1945',
-    href: '#silver-star',
-  },
-  {
-    name: 'Bronze Star with "V"',
-    for: 'Leading a four-man patrol across the Volturno River under machine-gun fire to find a crossing point for his battalion.',
-    date: '12 October 1943',
-    source: 'Awarded 10 May 1944',
-    href: '#bronze-star',
-  },
-  {
-    name: 'Bronze Star, oak leaf cluster',
-    for: 'A second award of the Bronze Star. The action it honors has not yet been traced.',
-    date: 'Unknown',
-    source: 'His obituary and medals',
-    href: null,
-  },
-  {
-    name: 'Purple Heart',
-    for: 'Wounded on Monte Camino, Italy, by rock and shell fragments while his company clung to the mountainside under artillery fire.',
-    date: 'Fall 1943',
-    source: 'Memoir, ch. 2, pp. 34–35',
-    href: null,
-  },
-  {
-    name: 'Purple Heart, oak leaf cluster',
-    for: 'Wounded at Anzio, with four others of the company command post group, by a single shell.',
-    date: '1 February 1944',
-    source: 'Memoir, ch. 2, p. 38',
-    href: null,
-  },
-  {
-    name: 'Combat Infantryman Badge',
-    for: 'For infantrymen who fought in ground combat with an infantry unit.',
-    date: '—',
-    source: 'His medals and portrait',
-    href: '#proud-h',
-  },
-  {
-    name: 'Distinguished Unit Citation',
-    for: 'Worn by members of the 3rd Infantry Division, cited for the Colmar Pocket.',
-    date: 'Jan–Feb 1945',
-    source: 'His medals',
-    href: '#proud-h',
-  },
-];
-
-// The rest of the medals in the shadow box, read from the photo. Criteria: 32 CFR
-// part 578 (American Campaign, Victory), Executive Orders 10163 and 10448 (Reserve,
-// National Defense), Executive Order 11448 (Meritorious Service). His Reserve file has
-// not been seen, so nothing here says which assignment earned a medal.
-const serviceMedals = [
-  {
-    name: 'European-African-Middle Eastern Campaign Medal',
-    for: 'For service in the war against Germany and Italy. His ribbon carries five stars and an arrowhead. The arrowhead marks an assault landing, and the stars count campaigns.',
-    date: '1943–1945',
-    source: 'His medals',
-    href: '#camp-h',
-    link: 'His campaigns',
-  },
-  {
-    name: 'American Campaign Medal',
-    for: 'For wartime service at home. A year on duty in the United States between December 1941 and March 1946 earned it. Joe spent about eight months on duty in the States before he shipped out, and came back to duty there in June 1945.',
-    date: '1942–1946',
-    source: 'His medals',
-  },
-  {
-    name: 'World War II Victory Medal',
-    for: 'For everyone who served in the American armed forces between 7 December 1941 and 31 December 1946.',
-    date: 'Created July 1945',
-    source: 'His medals',
-  },
-];
-const reserveMedals = [
-  {
-    name: 'Meritorious Service Medal',
-    for: 'For outstanding service outside combat, usually given to senior officers and sergeants at the end of a command or a career. The medal did not exist until January 1969, so Joe earned it late in his Reserve years, more than two decades after the war. His citation has not been found.',
-    date: '1969 or later',
-    source: 'His medals',
-  },
-  {
-    name: 'Armed Forces Reserve Medal',
-    for: 'For ten years of honorable service in the Reserve. The small bronze hourglasses stand for further ten-year periods. His ribbon carries three, which by the rules of the time would mean forty years. He retired from the Reserve in 1974 after 32 years, so his service file would have to explain the third.',
-    date: 'Created 1950',
-    source: 'His medals, and VMI\'s Institute Report, 28 March 1986',
-  },
-  {
-    name: 'National Defense Service Medal',
-    for: 'For active duty during a national emergency. In Joe\'s Reserve years that meant the Korean War (1950–1954) or the Vietnam War (1961–1974). Reservists did not earn it for training alone. Which period his medal covers is not known.',
-    date: 'Created 1953',
-    source: 'His medals',
-  },
-];
-const awardGroups = [
-  { title: 'For combat', items: awards },
-  { title: 'For wartime service', items: serviceMedals },
-  { title: 'For his years in the Army Reserve', items: reserveMedals },
-];
-
-// U.S. Army WWII campaigns credited to the 7th Infantry. Joe joined the
-// regiment in early 1943, after Algeria–French Morocco.
-const campaigns = [
-  { name: 'Algeria–French Morocco', dates: '8–11 Nov 1942', joe: false, note: 'Before he arrived. The regiment landed at Fedala.', landing: 'Yes, for the regiment' },
-  { name: 'Tunisia', dates: '17 Nov 1942 – 13 May 1943', joe: true, note: 'In North Africa, arriving near Mateur as Tunis and Bizerte fell', landing: '—' },
-  { name: 'Sicily', dates: '9 Jul – 17 Aug 1943', joe: true, note: 'Platoon leader, E Company', landing: 'Yes · Licata, 10 Jul 1943' },
-  { name: 'Naples–Foggia', dates: '9 Sep 1943 – 21 Jan 1944', joe: true, note: 'Salerno, the Volturno, Monte Camino', landing: 'No · landed ten days after the assault' },
-  { name: 'Anzio', dates: '22 Jan – 24 May 1944', joe: true, note: 'E Company, then F Company', landing: 'Yes · Anzio, 22 Jan 1944' },
-  { name: 'Rome–Arno', dates: '22 Jan – 9 Sep 1944', joe: true, note: 'The breakout, Cisterna, Rome', landing: '—' },
-  { name: 'Southern France', dates: '15 Aug – 14 Sep 1944', joe: true, note: 'Headquarters Company, 2nd Battalion', landing: 'Yes · Cavalaire, 15 Aug 1944' },
-  { name: 'Rhineland', dates: '15 Sep 1944 – 21 Mar 1945', joe: true, note: 'The Moselle, the Vosges, Strasbourg', landing: '—' },
-  { name: 'Ardennes–Alsace', dates: '16 Dec 1944 – 25 Jan 1945', joe: true, note: 'The Colmar Pocket', landing: '—' },
-  { name: 'Central Europe', dates: '22 Mar – 11 May 1945', joe: true, note: 'The Rhine to Berchtesgaden', landing: '—' },
-];
-
 const ranks = [
   { date: '21 May 1942', rank: '2nd Lieutenant', role: 'Commissioned, Infantry, Officers Reserve Corps' },
   { date: 'Feb 1943', rank: '2nd Lieutenant', role: 'Replacement officer, Task Force 2816, to North Africa' },
@@ -136,10 +17,10 @@ const ranks = [
 
 <Base title="The Record" section="record" description="Joe Martin's decorations, citations, wartime newspaper clippings, and what the official record adds to his memoir.">
   <header class="wrap page-head">
-    <p class="kicker">FILE 05</p>
+    <p class="kicker">FILE 04</p>
     <h1>The Record</h1>
     <p class="lede">
-      Joe did not boast about his medals, his son-in-law wrote in the book's preface. This page gives the action behind
+      Joe did not boast about his medals, his son-in-law wrote in the book's preface. These pages give the action behind
       each one, as the citations and hometown newspapers reported it, and the points where the Army's records add to or
       correct the book.
     </p>
@@ -160,64 +41,21 @@ const ranks = [
     </figure>
   </section>
 
-  <section class="wrap block proud" aria-labelledby="proud-h">
-    <h2 id="proud-h" class="section-title">The ones he valued most</h2>
-    <div class="proud__grid">
-      <article class="card proud__item proud__item--first">
-        <p class="typed proud__kicker">HIS PROUDEST · 3RD INFANTRY DIVISION</p>
-        <h3 class="proud__name">Distinguished Unit Citation</h3>
-        <div class="proud__ribbon" aria-hidden="true"><span></span></div>
-        <p>
-          The Army gave this award to whole units for extraordinary heroism in combat, and every man who served in the
-          action could wear it. Today it is called the Presidential Unit Citation.
-        </p>
-        <p>
-          The 3rd Infantry Division received it for the Colmar Pocket, the fight to clear the last German foothold in
-          Alsace in January and February 1945. The citation reads:
-        </p>
-        <blockquote class="typed">
-          “Driving forward in knee-deep snow, which masked acres of densely sown mines, the 3rd Infantry Division fought
-          from house to house and street to street in the fortress towns of the Alsatian plain.”
-        </blockquote>
-        <p>
-          The family remembers that Joe was prouder of this ribbon than of any medal he earned on his own. When he left
-          for home in May 1945, he wrote of leaving “my home-away-from-home for twenty-eight months, the 3rd Division.”
-        </p>
-      </article>
-      <article class="card proud__item">
-        <p class="typed proud__kicker">THE RIFLEMAN'S BADGE</p>
-        <h3 class="proud__name">Combat Infantryman Badge</h3>
-        <p>
-          The Army created it in late 1943 for infantrymen who had fought in ground combat with an infantry unit. No
-          other branch could earn it. Many infantry veterans valued it above any decoration, because it showed they had
-          served in the front line.
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section class="wrap block" aria-labelledby="awards-h">
-    <div class="form">
-      <div class="form__head">
-        <h2 id="awards-h" class="stencil">Decorations</h2>
-        <span class="typed muted">What each was for</span>
-      </div>
-      {awardGroups.map((g) => (
-        <>
-          <h3 class="awards__group label">{g.title}</h3>
-          <ul class="awards" role="list">
-            {g.items.map((a) => (
-              <li class="award">
-                <p class="typed award__name">{a.name.toUpperCase()}</p>
-                <p class="award__for">{a.for}</p>
-                <p class="award__meta"><span class="label">Date</span> <span class="typed">{a.date}</span></p>
-                <p class="award__meta"><span class="label">Source</span> {a.source}{a.href && <> · <a href={a.href}>{a.link ?? 'Citation'}</a></>}</p>
-              </li>
-            ))}
-          </ul>
-        </>
-      ))}
-    </div>
+  <section class="wrap block doors" aria-label="More of the record">
+    <a class="card door" href={url('record/medals/')}>
+      <img src={url('images/medals/silver-star.jpg')} width="260" height="730" loading="lazy" alt="" />
+      <span>
+        <span class="door__title">Medals</span>
+        <span class="door__text">What he received each one for, why the Silver Star is gold, and the French cord on his shoulder.</span>
+      </span>
+    </a>
+    <a class="card door" href={url('record/his-45/')}>
+      <img src={url('images/pistol/his-45-grip-left.jpg')} width="800" height="1656" loading="lazy" alt="" />
+      <span>
+        <span class="door__title">His .45</span>
+        <span class="door__text">The Colt he brought home, with Carolyn's picture in the grips, and the holster and belt.</span>
+      </span>
+    </a>
   </section>
 
   <section class="wrap block" aria-labelledby="clips-h">
@@ -268,104 +106,6 @@ const ranks = [
     </ol>
   </section>
 
-  <section class="wrap block" aria-labelledby="camp-h">
-    <h2 id="camp-h" class="section-title">Campaign stars</h2>
-    <p class="intro">
-      Every soldier who served in Europe or North Africa received the European-African-Middle Eastern Campaign Medal. Small
-      metal devices on its ribbon record which campaigns he took part in. A bronze star stands for one campaign, and a
-      silver star stands for five. A single bronze arrowhead means he made at least one assault landing against an enemy
-      beach. Only one arrowhead is worn, however many landings a soldier made.
-    </p>
-    <div class="table-wrap">
-      <table class="camps">
-        <thead>
-          <tr><th scope="col">Campaign</th><th scope="col">Official dates</th><th scope="col">Joe</th><th scope="col">Assault landing</th></tr>
-        </thead>
-        <tbody>
-          {campaigns.map((c) => (
-            <tr class:list={{ 'is-out': !c.joe }}>
-              <th scope="row">{c.name}</th>
-              <td class="typed">{c.dates}</td>
-              <td>{c.note}</td>
-              <td>{c.landing}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-    <p class="intro">
-      Nine campaigns add up to one silver star and four bronze stars, plus the arrowhead for his landings at Sicily, Anzio
-      and southern France. The 3rd Division came ashore at Salerno ten days after the first landings, so that landing does
-      not count as an assault. Joe called the Tunisia credit "a free battle star for our ETO medal," because the division
-      reached Tunisia on the day the fighting ended there.
-    </p>
-    <p class="intro small">
-      The ribbon in the shadow box carries five stars and an arrowhead. That matches nine campaigns if one of the stars is
-      silver. They are too dark with age to tell silver from bronze in a photo through glass.
-    </p>
-  </section>
-
-  <section class="wrap block" aria-labelledby="units-h">
-    <h2 id="units-h" class="section-title">Unit honors</h2>
-    <ul class="plain" role="list">
-      <li><strong>Distinguished Unit Citation, Company F, 7th Infantry,</strong> for holding a hill near Ferdrupt on the Moselle, 25–30 September 1944, under Captain Robert D. Marsh.</li>
-      <li><strong>Distinguished Unit Citation, 3rd Infantry Division,</strong> for the Colmar Pocket, January–February 1945.</li>
-      <li>
-        <strong>The French Fourragère,</strong> a braided cord in the green and red of the French Croix de Guerre, awarded by
-        the French government to the division's men after the Colmar Pocket. France gave it to units it had decorated more
-        than once, and men who served in the cited fighting wore it for life. It is the braided cord on his left shoulder in
-        the portrait above.
-      </li>
-    </ul>
-  </section>
-
-  <section class="wrap block" id="pistol" aria-labelledby="pistol-h">
-    <h2 id="pistol-h" class="section-title">His .45</h2>
-    <div class="pistol">
-      <div class="prose pistol__text">
-        <p>
-          Officers carried the Colt .45 automatic, the Army's M1911A1. Joe had first qualified "expert" with the Model 1911
-          at ROTC camp in 1938 (<a href={url('memoir/chapter-1/#p-8')}>ch. 1, p. 8</a>). His own pistol came home with him
-          and is still in the family.
-        </p>
-        <p>
-          GIs often swapped a pistol's grips for clear plastic cut from a wrecked aircraft, with a photograph set behind
-          it. They called these sweetheart grips. Joe's hold two photographs of Carolyn.
-        </p>
-        <h3>A family story</h3>
-        <p>
-          Family tradition says Joe's sergeant made the grips from the windscreen of a Messerschmitt. In April 1945, near
-          Eschenau, the antiaircraft half-tracks attached to his battalion shot one down. Joe wrote that “the parachute, his
-          helmet and goggles, his Luger, and even the plexiglass from his windscreen were fair game”
-          (<a href={url('memoir/chapter-3/#p-54')}>ch. 3, p. 54</a>). He took the pilot's seat cushion for his jeep. He
-          does not say who took the plexiglass.
-        </p>
-        <p>
-          The family also remembers that after the war the pistol was fired once more, to put down a horse that had been
-          hit by a jeep.
-        </p>
-      </div>
-      <div class="pistol__photos">
-        <figure class="photo pistol__main">
-          <img src={url('images/pistol/colt-1911-right-side.jpg')} width="1000" height="1778" loading="lazy" alt="Joe Martin's Colt M1911A1 pistol, right side, with a clear grip holding a portrait of Carolyn" />
-          <figcaption>The Army's standard pistol from 1911 to 1985.</figcaption>
-        </figure>
-        <figure class="photo">
-          <img src={url('images/pistol/colt-1911-grip-carolyn-portrait.jpg')} width="1000" height="1778" loading="lazy" alt="Close-up of the right grip: a portrait of Carolyn, smiling, in a dark jacket with a white collar" />
-          <figcaption>Right grip.</figcaption>
-        </figure>
-        <figure class="photo">
-          <img src={url('images/pistol/colt-1911-grip-carolyn-full-length.jpg')} width="1000" height="1778" loading="lazy" alt="Close-up of the left grip: Carolyn standing in a long coat, holding a purse and gloves" />
-          <figcaption>Left grip. Serial number blurred.</figcaption>
-        </figure>
-        <figure class="photo">
-          <img src={url('images/pistol/colt-1911-left-side.jpg')} width="1000" height="1778" loading="lazy" alt="The pistol's left side, marked M1911A1 U.S. Army and United States Property, with the full-length photo of Carolyn in the grip" />
-          <figcaption>Left side, marked "M1911A1 U.S. ARMY." Serial number blurred.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
   <section class="wrap block" aria-labelledby="diff-h">
     <h2 id="diff-h" class="section-title">Where the record adds to the book</h2>
     <p class="intro">
@@ -398,10 +138,6 @@ const ranks = [
 </Base>
 
 <style>
-  .muted {
-    color: var(--muted);
-    font-size: 14px;
-  }
   .block {
     padding-bottom: 64px;
   }
@@ -412,6 +148,43 @@ const ranks = [
     align-items: start;
     padding-bottom: 64px;
   }
+  .doors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 20px;
+  }
+  .door {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    padding: 16px 20px 16px 16px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .door:hover {
+    border-color: var(--stamp);
+  }
+  .door img {
+    width: 84px;
+    height: 150px;
+    object-fit: cover;
+    object-position: 50% 90%;
+  }
+  .door__title {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--font-stencil);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--olive);
+  }
+  .door__text {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
   .section-title {
     margin: 0 0 12px;
     font-size: clamp(26px, 3vw, 34px);
@@ -420,38 +193,6 @@ const ranks = [
   .intro {
     margin: 0 0 24px;
     max-width: 720px;
-    color: var(--ink-soft);
-  }
-  .awards__group {
-    margin: 0;
-    padding: 12px 20px;
-    border-bottom: 1px solid var(--rule);
-    background: rgb(120 108 80 / 0.1);
-  }
-  .awards {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-  }
-  .award {
-    padding: 16px 20px 18px;
-    border-right: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-  }
-  .award p {
-    margin: 0 0 6px;
-  }
-  .award__name {
-    font-size: 19px;
-  }
-  .award__for {
-    font-size: 17px;
-    line-height: 1.5;
-  }
-  .award__meta {
-    font-size: 15px;
     color: var(--ink-soft);
   }
   .clip {
@@ -488,133 +229,6 @@ const ranks = [
     background: var(--card);
     border-left: 3px solid var(--stamp);
   }
-  .proud__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-    gap: 20px;
-    align-items: start;
-  }
-  @media (min-width: 900px) {
-    .proud__grid {
-      grid-template-columns: 3fr 2fr;
-    }
-  }
-  .proud__item {
-    padding: 22px 24px 18px;
-  }
-  .proud__item--first {
-    border: 2px solid var(--ink);
-  }
-  .proud__item p {
-    margin: 0 0 12px;
-    font-size: 17px;
-  }
-  .proud__kicker {
-    font-size: 14px;
-    color: var(--stamp);
-  }
-  .proud__name {
-    margin: 0 0 14px;
-    font-size: clamp(24px, 2.6vw, 30px);
-    text-transform: uppercase;
-  }
-  .proud__ribbon {
-    width: 132px;
-    height: 40px;
-    margin: 0 0 16px;
-    padding: 4px;
-    background: linear-gradient(135deg, #e2c46a, #a98428 50%, #e2c46a);
-  }
-  .proud__ribbon span {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: #1c2d6b;
-  }
-  .proud blockquote {
-    margin: 0 0 12px;
-    padding: 12px 16px;
-    background: var(--page);
-    border-left: 3px solid var(--blue);
-    font-size: 16px;
-    line-height: 1.6;
-  }
-  .pistol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 32px;
-    align-items: flex-start;
-  }
-  .pistol__text {
-    flex: 1 1 100%;
-    max-width: 760px;
-    min-width: 0;
-  }
-  .pistol__text p {
-    margin: 0 0 1em;
-  }
-  .pistol__text h3 {
-    margin: 1.4em 0 0.5em;
-    font-size: 20px;
-    text-transform: uppercase;
-  }
-  /* Four tall phone photos in a row of equal-width cells. */
-  .pistol__photos {
-    flex: 1 1 100%;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .pistol__photos .photo img {
-    padding: 4px;
-  }
-  .pistol__photos figcaption {
-    font-size: 12px;
-  }
-  @media (max-width: 560px) {
-    .pistol__photos {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  .small {
-    font-size: 15px;
-    color: var(--muted);
-  }
-  .table-wrap {
-    overflow-x: auto;
-    margin-bottom: 20px;
-    border-top: 2px solid var(--ink);
-  }
-  .camps {
-    width: 100%;
-    min-width: 640px;
-    border-collapse: collapse;
-    font-size: 16px;
-  }
-  .camps th,
-  .camps td {
-    text-align: left;
-    vertical-align: top;
-    padding: 10px 12px 10px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .camps thead th {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .camps tbody th {
-    font-weight: 600;
-  }
-  .camps td.typed {
-    font-size: 14px;
-    white-space: nowrap;
-  }
-  .camps .is-out {
-    color: var(--muted);
-  }
   .ranks {
     list-style: none;
     margin: 0;
@@ -639,14 +253,6 @@ const ranks = [
   }
   .ranks__rank {
     font-size: 15px;
-  }
-  .plain {
-    margin: 0;
-    padding-left: 20px;
-    max-width: 760px;
-  }
-  .plain li {
-    margin-bottom: 10px;
   }
   .diffs {
     margin: 0;

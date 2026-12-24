@@ -1,0 +1,158 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { url } from '../../../lib/url';
+
+const kit = [
+  { file: 'holster-front', caption: 'The Model 1916 holster. The brass stud that held the flap shut is gone.', alt: 'Dark brown leather holster hanging from a green web belt, its flap closed and stamped US in an oval' },
+  { file: 'holster-open', caption: 'Stamped "SEARS" under the flap, for the Sears Saddlery Company of Davenport, Iowa.', alt: 'The holster with its flap lifted, showing the rough inner side of the leather and the empty stud hole' },
+  { file: 'holster-back', caption: 'The two slots let it ride on an ordinary trouser belt.', alt: 'Back of the holster, with two upright slots, and torn leather where it hooks to the web belt' },
+  { file: 'belt-and-pouch', caption: 'The pouch carried a dressing for the first few minutes after a wound.', alt: 'Tan canvas first-aid pouch stamped U.S., hooked under a green web belt with rows of metal eyelets' },
+];
+---
+
+<Base title="His .45" section="record" description="Joe Martin's Colt M1911A1 pistol, with two photographs of his wife, Carolyn, set into clear grips, and the holster and belt that go with it.">
+  <header class="wrap page-head">
+    <p class="kicker">THE RECORD</p>
+    <h1>His .45</h1>
+    <p class="lede">
+      Army officers carried the Colt .45 automatic. Colt made Joe's in 1942, the year he was commissioned, and it is
+      still in the family.
+    </p>
+  </header>
+
+  <section class="wrap sides" aria-label="Both sides of the pistol">
+    <figure class="photo">
+      <img src={url('images/pistol/his-45-left.jpg')} width="1600" height="1072" alt="Left side of Joe's pistol, with a smiling portrait of Carolyn under the clear grip" />
+      <figcaption>LEFT SIDE. The slide lists Colt's patents, from 1897 to 1913.</figcaption>
+    </figure>
+    <figure class="photo">
+      <img src={url('images/pistol/his-45-right.jpg')} width="1600" height="1072" alt="Right side of the pistol, with a full-length photograph of Carolyn in a long coat under the clear grip" />
+      <figcaption>RIGHT SIDE. Stamped "M1911A1 U.S. ARMY." The serial number is blurred.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap block" aria-labelledby="carried-h">
+    <div class="prose">
+      <h2 id="carried-h" class="section-title">An officer's sidearm</h2>
+      <p>
+        Joe had already shot “expert” with the .45 at ROTC camp in 1938
+        (<a href={url('memoir/chapter-1/#p-8')}>ch. 1, p. 8</a>). It was the Army's standard pistol from 1911 to 1985.
+      </p>
+      <p>
+        A pistol was not an infantry officer's only weapon. In North Africa the 3rd Division gave its officers
+        <a href={url('field-guide/#thompson')}>Thompson submachine guns</a>, which Joe thought were dangerous to carry, and
+        replaced them with <a href={url('field-guide/#carbine')}>carbines</a> just before Sicily
+        (<a href={url('memoir/chapter-1/#p-19')}>ch. 1, pp. 19–20</a>). He does not say when he was issued this pistol.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap block grips" aria-labelledby="grips-h">
+    <div class="prose">
+      <h2 id="grips-h" class="section-title">Carolyn in the grips</h2>
+      <p>
+        GIs often swapped a pistol's grips for clear plastic cut from a wrecked aircraft, with a photograph set behind
+        it. They called these sweetheart grips. Joe and Carolyn had married in Atlanta on 27 October 1942, a little over
+        three months before he sailed for Casablanca.
+      </p>
+      <h3>A family story</h3>
+      <p>
+        Family tradition says Joe's sergeant made the grips from the windscreen of a Messerschmitt. In April 1945, near
+        Eschenau, the antiaircraft half-tracks attached to his battalion shot one down. Joe wrote that “the parachute, his
+        helmet and goggles, his Luger, and even the plexiglass from his windscreen were fair game”
+        (<a href={url('memoir/chapter-3/#p-54')}>ch. 3, p. 54</a>). He took the pilot's seat cushion for his jeep. He does
+        not say who took the plexiglass.
+      </p>
+      <p>
+        As the family remembers it, Joe fired this pistol only once, after the war, to put down a horse that had been hit by
+        a jeep.
+      </p>
+    </div>
+    <div class="grips__pair">
+      <figure class="photo">
+        <img src={url('images/pistol/his-45-grip-left.jpg')} width="800" height="1656" loading="lazy" alt="Close-up of the left grip: a portrait of Carolyn, smiling, in a dark jacket with a white collar" />
+        <figcaption>LEFT GRIP</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src={url('images/pistol/his-45-grip-right.jpg')} width="800" height="1631" loading="lazy" alt="Close-up of the right grip: Carolyn standing in a long coat, smiling, holding a purse and gloves" />
+        <figcaption>RIGHT GRIP</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="kit-h">
+    <h2 id="kit-h" class="section-title">Holster and belt</h2>
+    <p class="kit__intro">
+      Before he left Fort McClellan for the ship, Joe was issued “a pistol belt, first aid packet and pouch”
+      (<a href={url('memoir/chapter-1/#p-13')}>ch. 1, p. 13</a>). The family does not know whether this belt and pouch are
+      the ones he wore.
+    </p>
+    <div class="kit">
+      {kit.map((k) => (
+        <figure class="photo">
+          <img src={url(`images/pistol/${k.file}.jpg`)} width="900" height="1195" loading="lazy" alt={k.alt} />
+          <figcaption>{k.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="typed src">Photographs by the family, 2022 and 2026. The pistol is dated from its serial number, using the ranges in Charles Clawson's <cite>Colt .45 Service Pistols</cite>.</p>
+  </section>
+</Base>
+
+<style>
+  .block {
+    padding-top: 56px;
+  }
+  .section-title {
+    margin: 0 0 18px;
+    font-size: clamp(26px, 3vw, 34px);
+    text-transform: uppercase;
+  }
+  .sides,
+  .kit {
+    display: grid;
+    gap: 24px;
+  }
+  @media (min-width: 760px) {
+    .sides {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .grips {
+    display: grid;
+    gap: 32px 56px;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .grips {
+      grid-template-columns: minmax(0, 1fr) 460px;
+    }
+  }
+  .grips__pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .prose .section-title {
+    margin-top: 0;
+  }
+  .kit {
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (min-width: 900px) {
+    .kit {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .kit__intro {
+    margin: 0 0 24px;
+    max-width: 680px;
+    color: var(--ink-soft);
+  }
+  .src {
+    margin-top: 28px;
+    max-width: 680px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>

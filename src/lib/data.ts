@@ -15,6 +15,12 @@ export interface Term {
   quotePage?: number | null;
   quoteChapter?: number | null;
   matchCase?: boolean;
+  /** Weapons only: which part of the weapons section it belongs to. */
+  group?: string;
+  /** Weights and rounds, shown as one line under the name. */
+  facts?: string;
+  /** A page of the site that says more. */
+  link?: { href: string; label: string };
   image?: { file: string; alt: string; credit: string; source: string; license: string } | null;
 }
 
@@ -68,11 +74,19 @@ export const termCategories = [
   'Food',
   'Gear & Uniform',
   'Weapons',
-  'Vehicles & Boats',
+  'Vehicles, Boats & Planes',
   'Units & Ranks',
   'Army Life & Slang',
   'Places & Operations',
   'Medals & Paperwork',
+];
+
+// The Weapons section is long enough to need parts of its own.
+export const weaponGroups = [
+  { key: 'joe', name: "Joe's own" },
+  { key: 'american', name: 'What the Americans carried and fired' },
+  { key: 'german', name: 'What the Germans fired back' },
+  { key: 'explosives', name: 'Mines and explosives' },
 ];
 
 // The memoir page a chapter number lives at.

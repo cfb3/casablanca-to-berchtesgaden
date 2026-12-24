@@ -1,0 +1,380 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { url } from '../../../lib/url';
+
+// Pictures: cut from the family's shadow box photo. Facts about the medals: 32 CFR
+// part 578, Executive Orders 9419 (Bronze Star), 10163 and 10448 (Reserve, National
+// Defense) and 11448 (Meritorious Service), and the Army's medal pages. His Reserve
+// file has not been seen, so nothing here says which assignment earned a medal.
+const groups = [
+  {
+    title: 'For combat',
+    items: [
+      {
+        img: 'silver-star', name: 'Silver Star', date: '2 April 1945',
+        joe: 'For gallantry at Rodenbach, Germany. Joe organized 25 headquarters men and led a counterattack against about 40 Germans who threatened the battalion\'s rear.',
+        story: 'Why is it gold? In 1918 the Army began to mark a citation for gallantry with a silver star, three sixteenths of an inch across, worn on a campaign ribbon. In 1932 that became a medal of its own. The little silver star was set in the center of a larger gilded one, inside a wreath, and the medal kept its name.',
+        source: '3rd Infantry Division General Orders 158 and 177, May 1945', href: 'record/#silver-star', link: 'The newspaper story',
+        alt: 'Silver Star medal: a gold five-pointed star with a wreath at its center, on a ribbon of blue, white and red stripes',
+      },
+      {
+        img: 'bronze-star', name: 'Bronze Star', date: '12 October 1943',
+        joe: 'For leading a four-man patrol across the Volturno River under machine-gun fire to find a crossing point for his battalion. The bronze "V" marks an award for valor.',
+        story: 'The medal did not exist when he crossed the river. General Marshall asked for it in February 1944, because airmen had the Air Medal and the infantry had nothing like it. It was made to reach back to December 1941, and Joe\'s was awarded on 10 May 1944. The oak leaf cluster below the "V" stands for a second Bronze Star, which has not been traced. One possibility is that after the war the Army gave one, on request, to men who held the Combat Infantryman Badge.',
+        source: 'Clipping, his medals and his obituary', href: 'record/#bronze-star', link: 'The newspaper story',
+        alt: 'Bronze Star medal on a red ribbon with a blue center stripe, a bronze letter V and an oak leaf cluster',
+      },
+      {
+        img: 'purple-heart', name: 'Purple Heart', date: 'Fall 1943 and 1 February 1944',
+        joe: 'He was wounded twice. On Monte Camino he was hit by rock and shell fragments while his company clung to the mountainside. At Anzio a single shell wounded him and four others of the company command post. The oak leaf cluster is for the second wound.',
+        story: 'George Washington created it in 1782, as a heart of purple cloth for soldiers of the Revolution. It fell out of use until 22 February 1932, the 200th anniversary of his birth, when the Army brought it back with his profile on it.',
+        source: 'Memoir', href: 'memoir/chapter-2/#p-34', link: 'Chapter 2, pages 34–35 and 38',
+        alt: 'Purple Heart medal: a gold-rimmed purple heart with George Washington in profile, on a purple ribbon with an oak leaf cluster',
+      },
+      {
+        img: 'fourragere', w: 576, h: 614, wide: true, name: 'The French Fourragère', date: 'After the Colmar Pocket, 1945',
+        joe: 'The braided cord on his left shoulder, shown here in his portrait from about 1945. The French government awarded it to the men of the 3rd Division.',
+        story: 'It is green and red, the colors of the French Croix de Guerre. France gave it to units it had decorated more than once, and men who served in the cited fighting wore it for life. Joe still has it on in his VMI yearbook portraits of 1957 and 1972.',
+        source: 'Memoir, ch. 3, p. 50, and his portraits', href: 'after-the-war/', link: 'The yearbook portraits',
+        alt: 'Detail of Joe\'s portrait in uniform: a braided cord looped around his left shoulder, with a metal tip hanging in front',
+      },
+    ],
+  },
+  {
+    title: 'For wartime service',
+    items: [
+      {
+        img: 'european-campaign', name: 'European-African-Middle Eastern Campaign Medal', date: '1943–1945',
+        joe: 'For service in the war against Germany and Italy. The stars count his campaigns, and the arrowhead marks an assault landing.',
+        story: 'The front shows troops going ashore under fire from a landing ship. Joe made three landings that counted as assaults, at Licata, Anzio and Cavalaire.',
+        source: 'His medals', href: 'record/medals/#camp-h', link: 'His campaigns',
+        alt: 'Bronze campaign medal on a green and brown ribbon crowded with small dark stars and an arrowhead',
+      },
+      {
+        img: 'american-campaign', name: 'American Campaign Medal', date: '1942–1946',
+        joe: 'For wartime service at home. A year on duty in the United States between December 1941 and March 1946 earned it. Joe spent about eight months on duty in the States before he shipped out, and came back to duty there in June 1945.',
+        story: 'The front shows a Navy cruiser and a B-24 bomber above a sinking submarine.',
+        source: 'His medals',
+        alt: 'Bronze campaign medal on a blue ribbon with thin white, black and red stripes',
+      },
+      {
+        img: 'victory', name: 'World War II Victory Medal', date: 'Created July 1945',
+        joe: 'For everyone who served in the American armed forces between 7 December 1941 and 31 December 1946.',
+        story: 'The figure is Liberation. She holds a broken sword, and her foot rests on the war god\'s helmet. The two rainbows on the ribbon repeat the ribbon of the First World War\'s Victory Medal.',
+        source: 'His medals',
+        alt: 'Bronze medal with a standing figure, on a dark red ribbon edged with rainbow stripes',
+      },
+    ],
+  },
+  {
+    title: 'For his years in the Army Reserve',
+    items: [
+      {
+        img: 'meritorious-service', name: 'Meritorious Service Medal', date: '1969 or later',
+        joe: 'For outstanding service outside combat, usually given to senior officers and sergeants at the end of a command or a career. His citation has not been found.',
+        story: 'It was created in January 1969, so Joe earned it late in his Reserve years, more than two decades after the war. The eagle stands on laurel branches in front of a star.',
+        source: 'His medals',
+        alt: 'Bronze medal with an eagle in front of a star, on a crimson ribbon with two white stripes',
+      },
+      {
+        img: 'reserve', name: 'Armed Forces Reserve Medal', date: 'Created 1950',
+        joe: 'For ten years of honorable service in the Reserve. Each bronze hourglass on the ribbon stands for ten more. Joe\'s carries three, which by the rules of the time would mean forty years. He retired from the Reserve in 1974 after 32 years, so his service file would have to explain the third.',
+        story: 'The front has a flaming torch over a crossed powder horn and bugle.',
+        source: 'His medals, and VMI\'s Institute Report, 28 March 1986',
+        alt: 'Bronze medal on a buff and blue ribbon with three small bronze hourglasses',
+      },
+      {
+        img: 'national-defense', name: 'National Defense Service Medal', date: 'Created 1953',
+        joe: 'For active duty during a national emergency. In Joe\'s Reserve years that meant the Korean War (1950–1954) or the Vietnam War (1961–1974). Reservists did not earn it for training alone.',
+        story: 'Davidson\'s yearbooks for 1951 to 1953 show him teaching military science there as an Army captain. That may be the active duty it honors, and his service file would settle it.',
+        source: 'His medals, and Davidson College yearbooks', href: 'after-the-war/', link: 'After the War',
+        alt: 'Bronze medal with an eagle, on a red ribbon with a yellow center stripe',
+      },
+      {
+        img: 'colonels-eagle', w: 528, h: 318, wide: true, name: 'Colonel\'s eagles', date: '1974',
+        joe: 'The pair in the shadow box are badges of rank. Joe came home from the war a captain and retired from the Army Reserve a colonel.',
+        source: 'His medals, and VMI\'s Institute Report, 28 March 1986',
+        alt: 'Silver eagle with spread wings and a shield on its breast, holding arrows and an olive branch',
+      },
+    ],
+  },
+];
+
+// U.S. Army WWII campaigns credited to the 7th Infantry. Joe joined the
+// regiment in early 1943, after Algeria–French Morocco.
+const campaigns = [
+  { name: 'Algeria–French Morocco', dates: '8–11 Nov 1942', joe: false, note: 'Before he arrived. The regiment landed at Fedala.', landing: 'Yes, for the regiment' },
+  { name: 'Tunisia', dates: '17 Nov 1942 – 13 May 1943', joe: true, note: 'In North Africa, arriving near Mateur as Tunis and Bizerte fell', landing: '—' },
+  { name: 'Sicily', dates: '9 Jul – 17 Aug 1943', joe: true, note: 'Platoon leader, E Company', landing: 'Yes · Licata, 10 Jul 1943' },
+  { name: 'Naples–Foggia', dates: '9 Sep 1943 – 21 Jan 1944', joe: true, note: 'Salerno, the Volturno, Monte Camino', landing: 'No · landed ten days after the assault' },
+  { name: 'Anzio', dates: '22 Jan – 24 May 1944', joe: true, note: 'E Company, then F Company', landing: 'Yes · Anzio, 22 Jan 1944' },
+  { name: 'Rome–Arno', dates: '22 Jan – 9 Sep 1944', joe: true, note: 'The breakout, Cisterna, Rome', landing: '—' },
+  { name: 'Southern France', dates: '15 Aug – 14 Sep 1944', joe: true, note: 'Headquarters Company, 2nd Battalion', landing: 'Yes · Cavalaire, 15 Aug 1944' },
+  { name: 'Rhineland', dates: '15 Sep 1944 – 21 Mar 1945', joe: true, note: 'The Moselle, the Vosges, Strasbourg', landing: '—' },
+  { name: 'Ardennes–Alsace', dates: '16 Dec 1944 – 25 Jan 1945', joe: true, note: 'The Colmar Pocket', landing: '—' },
+  { name: 'Central Europe', dates: '22 Mar – 11 May 1945', joe: true, note: 'The Rhine to Berchtesgaden', landing: '—' },
+];
+---
+
+<Base title="Medals" section="record" description="Each of Joe Martin's medals, with what he received it for and the story of the medal itself, from the Silver Star to the French Fourragère.">
+  <header class="wrap page-head">
+    <p class="kicker">THE RECORD</p>
+    <h1>Medals</h1>
+    <p class="lede">
+      Joe did not boast about these, his son-in-law wrote in the book's preface. Each one is shown as it hangs in the
+      family's shadow box, with what he received it for and where the medal itself came from.
+    </p>
+  </header>
+
+  <section class="wrap block proud" aria-labelledby="proud-h">
+    <h2 id="proud-h" class="section-title">The ones he valued most</h2>
+    <div class="proud__grid">
+      <article class="card proud__item proud__item--first">
+        <p class="typed proud__kicker">HIS PROUDEST · 3RD INFANTRY DIVISION</p>
+        <h3 class="proud__name">Distinguished Unit Citation</h3>
+        <img class="proud__img proud__img--citation" src={url('images/medals/unit-citation.jpg')} width="556" height="296" alt="Plain dark blue ribbon in a gold frame of laurel leaves" />
+        <p>
+          The Army gave this award to whole units for extraordinary heroism in combat, and every man who served in the
+          action could wear it. Since 1966 it has been called the Presidential Unit Citation.
+        </p>
+        <p>
+          The 3rd Infantry Division received it for the Colmar Pocket, the fight to clear the last German foothold in
+          Alsace in January and February 1945. The citation reads:
+        </p>
+        <blockquote class="typed">
+          “Driving forward in knee-deep snow, which masked acres of densely sown mines, the 3rd Infantry Division fought
+          from house to house and street to street in the fortress towns of the Alsatian plain.”
+        </blockquote>
+        <p>
+          The family remembers that Joe was prouder of this ribbon than of any medal he earned on his own. When he left
+          for home in May 1945, he wrote of leaving “my home-away-from-home for twenty-eight months, the 3rd Division.”
+        </p>
+        <p>
+          F Company of the 7th Infantry had received one of its own, for holding a hill near Ferdrupt on the Moselle from 25
+          to 30 September 1944 under Captain Robert D. Marsh. Joe had left the company by then.
+        </p>
+      </article>
+      <article class="card proud__item">
+        <p class="typed proud__kicker">THE RIFLEMAN'S BADGE</p>
+        <h3 class="proud__name">Combat Infantryman Badge</h3>
+        <img class="proud__img" src={url('images/medals/combat-infantryman-badge.jpg')} width="1046" height="412" alt="Silver musket on a light blue bar, in front of an oval wreath" />
+        <p>
+          The Army created it in late 1943 for infantrymen who had fought in ground combat with an infantry unit. No
+          other branch could earn it. Many infantry veterans valued it above any decoration, because it showed they had
+          served in the front line. From June 1944 it also added ten dollars a month to a man's pay.
+        </p>
+        <p>The gun on it is a musket, the Model 1795 made at Springfield, the first official American infantry arm.</p>
+      </article>
+    </div>
+  </section>
+
+  {groups.map((g) => (
+    <section class="wrap block">
+      <h2 class="section-title">{g.title}</h2>
+      <div class="medals">
+        {g.items.map((m) => (
+          <article class:list={['medal', { 'medal--wide': m.wide }]} id={m.img}>
+            <img src={url(`images/medals/${m.img}.jpg`)} width={m.w ?? 260} height={m.h ?? 728} loading="lazy" alt={m.alt} />
+            <div>
+              <h3 class="medal__name">{m.name}</h3>
+              <p class="typed medal__date">{m.date.toUpperCase()}</p>
+              <p>{m.joe}</p>
+              {m.story && <p>{m.story}</p>}
+              <p class="medal__src"><span class="label">Source</span> {m.source}{m.href && <> · <a href={url(m.href)}>{m.link}</a></>}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap block" aria-labelledby="camp-h">
+    <h2 id="camp-h" class="section-title">Campaign stars</h2>
+    <p class="intro">
+      Every soldier who served in Europe or North Africa received the European-African-Middle Eastern Campaign Medal. Small
+      metal devices on its ribbon record which campaigns he took part in. A bronze star stands for one campaign, and a
+      silver star stands for five. A single bronze arrowhead means he made at least one assault landing against an enemy
+      beach. Only one arrowhead is worn, however many landings a soldier made.
+    </p>
+    <div class="table-wrap">
+      <table class="camps">
+        <thead>
+          <tr><th scope="col">Campaign</th><th scope="col">Official dates</th><th scope="col">Joe</th><th scope="col">Assault landing</th></tr>
+        </thead>
+        <tbody>
+          {campaigns.map((c) => (
+            <tr class:list={{ 'is-out': !c.joe }}>
+              <th scope="row">{c.name}</th>
+              <td class="typed">{c.dates}</td>
+              <td>{c.note}</td>
+              <td>{c.landing}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="intro">
+      Nine campaigns add up to one silver star and four bronze stars, plus the arrowhead for his landings at Sicily, Anzio
+      and southern France. The 3rd Division came ashore at Salerno ten days after the first landings, so that landing does
+      not count as an assault. Joe called the Tunisia credit "a free battle star for our ETO medal," because the division
+      reached Tunisia on the day the fighting ended there.
+    </p>
+    <p class="intro small">
+      The ribbon in the shadow box carries five stars and an arrowhead. That matches nine campaigns if one of the stars is
+      silver. They are too dark with age to tell silver from bronze in a photo through glass.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .block {
+    padding-bottom: 64px;
+  }
+  .section-title {
+    margin: 0 0 18px;
+    font-size: clamp(26px, 3vw, 34px);
+    text-transform: uppercase;
+  }
+  .intro {
+    margin: 0 0 24px;
+    max-width: 720px;
+    color: var(--ink-soft);
+  }
+  .proud__grid {
+    display: grid;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .proud__grid {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+  .proud__item {
+    padding: 22px 24px 18px;
+  }
+  .proud__item--first {
+    border: 2px solid var(--ink);
+  }
+  .proud__item p {
+    margin: 0 0 12px;
+    font-size: 17px;
+  }
+  .proud__item .proud__kicker {
+    font-size: 14px;
+    color: var(--stamp);
+  }
+  .proud__name {
+    margin: 0 0 14px;
+    font-size: clamp(24px, 2.6vw, 30px);
+    text-transform: uppercase;
+  }
+  .proud__img {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 0 16px;
+    border: 1px solid var(--rule);
+  }
+  .proud__img--citation {
+    max-width: 280px;
+  }
+  .proud blockquote {
+    margin: 0 0 12px;
+    padding: 12px 16px;
+    background: var(--page);
+    border-left: 3px solid var(--blue);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .medals {
+    display: grid;
+    gap: 0 48px;
+  }
+  @media (min-width: 900px) {
+    .medals {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .medal {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding: 22px 0 26px;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 24px;
+  }
+  @media (max-width: 600px) {
+    .medal {
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 16px;
+    }
+  }
+  @media (min-width: 601px) {
+    .medal--wide {
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+  }
+  .medal img {
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow);
+  }
+  .medal p {
+    margin: 0 0 12px;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .medal__name {
+    margin: 0 0 4px;
+    font-size: 24px;
+    line-height: 1.15;
+  }
+  .medal .medal__date {
+    font-size: 14px;
+    color: var(--stamp);
+  }
+  .medal .medal__src {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .small {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 20px;
+    border-top: 2px solid var(--ink);
+  }
+  .camps {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+  .camps th,
+  .camps td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .camps thead th {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .camps tbody th {
+    font-weight: 600;
+  }
+  .camps td.typed {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .camps .is-out {
+    color: var(--muted);
+  }
+</style>

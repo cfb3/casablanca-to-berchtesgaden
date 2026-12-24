@@ -1,0 +1,41 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const obit = await getEntry('writings', 'obituary');
+---
+
+<Base title="Obituary" description="Joe Martin's obituary, written by his son-in-law Charles F. Bryan, Jr. and printed in the Richmond Times-Dispatch in February 2003.">
+  <header class="wrap page-head">
+    <p class="kicker">RICHMOND TIMES-DISPATCH · 25 FEBRUARY 2003</p>
+    <h1>Obituary</h1>
+    <p class="lede">Written by Joe's son-in-law, Charles F. Bryan, Jr., and printed two days after Joe died in Lexington, Virginia, at 81.</p>
+  </header>
+  <article class="wrap">
+    <div class="prose obit" set:html={obit?.rendered?.html ?? ''} />
+    <p class="typed source">{obit?.data.source}</p>
+    <p class="note">
+      A note on dates: the obituary counts 32 years in the Army Reserve after the war. VMI's <cite>Institute Report</cite> of
+      28 March 1986 says he retired from it in 1974, which is 32 years after his commission.
+    </p>
+    <p><a class="button" href={url('after-the-war/')}>← AFTER THE WAR</a></p>
+  </article>
+</Base>
+
+<style>
+  .obit :global(p) {
+    margin: 0 0 1.1em;
+  }
+  .source,
+  .note {
+    max-width: 720px;
+    margin: 28px 0 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .note {
+    margin: 0 0 32px;
+    font-size: 16px;
+  }
+</style>

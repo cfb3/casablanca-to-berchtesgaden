@@ -1,17 +1,26 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
-import { terms, termCategories, chapterSlug } from '../../lib/data';
+import { terms, termCategories, weaponGroups, chapterSlug } from '../../lib/data';
 
+const byName = (a: { term: string }, b: { term: string }) => a.term.localeCompare(b.term);
 const groups = termCategories
-  .map((c) => ({ name: c, items: terms.filter((t) => t.category === c).sort((a, b) => a.term.localeCompare(b.term)) }))
+  .map((c) => {
+    const items = terms.filter((t) => t.category === c).sort(byName);
+    // Weapons are split into parts. Every other category is one list.
+    const parts =
+      c === 'Weapons'
+        ? weaponGroups.map((w) => ({ name: w.name, items: items.filter((t) => t.group === w.key) })).filter((w) => w.items.length)
+        : [{ name: '', items }];
+    return { name: c, items, parts };
+  })
   .filter((g) => g.items.length);
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
 
 <Base title="Field Guide" section="field-guide" description="The GI words, gear, weapons and slang in Joe Martin's memoir, each explained with a period photograph and his own use of the word.">
   <header class="wrap page-head">
-    <p class="kicker">FILE 04</p>
+    <p class="kicker">FILE 03</p>
     <h1>Field Guide</h1>
     <p class="lede">
       The GI words, gear and slang in Joe's memoir. Each has a plain explanation, a wartime photograph where one exists, and
@@ -31,34 +40,41 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       {groups.map((g) => (
         <section class="wrap group" id={slug(g.name)} aria-labelledby={`${slug(g.name)}-h`}>
           <h2 id={`${slug(g.name)}-h`} class="group__title">{g.name}</h2>
-          <ul class="grid" role="list">
-            {g.items.map((t) => (
-              <li class="entry card" id={t.id}>
-                {t.image && (
-                  <figure class="entry__fig">
-                    <img src={url(`images/field-guide/${t.image.file}`)} alt={t.image.alt} loading="lazy" />
-                    <figcaption>
-                      {t.image.source ? <a href={t.image.source}>{t.image.credit}</a> : t.image.credit}
-                    </figcaption>
-                  </figure>
-                )}
-                <div class="entry__body">
-                  <h3 class="typed entry__term">{t.term}</h3>
-                  <p class="entry__def">{t.definition}</p>
-                  {t.quote && (
-                    <p class="entry__quote">
-                      “{t.quote}”{' '}
-                      {t.quotePage && (
-                        <a class="typed entry__ref" href={url(`memoir/${chapterSlug(t.quoteChapter)}/#p-${t.quotePage}`)}>
-                          {t.quoteChapter ? `Ch. ${t.quoteChapter}, ` : ''}p. {t.quotePage}
-                        </a>
+          {g.parts.map((part) => (
+            <>
+              {part.name && <h3 class="part__title">{part.name}</h3>}
+              <ul class="grid" role="list">
+                {part.items.map((t) => (
+                  <li class="entry card" id={t.id}>
+                    {t.image && (
+                      <figure class="entry__fig">
+                        <img src={url(`images/field-guide/${t.image.file}`)} alt={t.image.alt} loading="lazy" />
+                        <figcaption>
+                          {t.image.source ? <a href={t.image.source}>{t.image.credit}</a> : t.image.credit}
+                        </figcaption>
+                      </figure>
+                    )}
+                    <div class="entry__body">
+                      {part.name ? <h4 class="typed entry__term">{t.term}</h4> : <h3 class="typed entry__term">{t.term}</h3>}
+                      {t.facts && <p class="typed entry__facts">{t.facts}</p>}
+                      <p class="entry__def">{t.definition}</p>
+                      {t.link && <p class="entry__link"><a href={url(t.link.href)}>{t.link.label}</a></p>}
+                      {t.quote && (
+                        <p class="entry__quote">
+                          “{t.quote}”{' '}
+                          {t.quotePage && (
+                            <a class="typed entry__ref" href={url(`memoir/${chapterSlug(t.quoteChapter)}/#p-${t.quotePage}`)}>
+                              {t.quoteChapter ? `Ch. ${t.quoteChapter}, ` : ''}p. {t.quotePage}
+                            </a>
+                          )}
+                        </p>
                       )}
-                    </p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
         </section>
       ))}
     </>
@@ -93,6 +109,10 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     margin: 0 0 18px;
     font-size: clamp(24px, 3vw, 32px);
     text-transform: uppercase;
+  }
+  .part__title {
+    margin: 28px 0 14px;
+    font-size: 22px;
   }
   .grid {
     list-style: none;
@@ -138,6 +158,15 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     font-weight: 400;
     line-height: 1.15;
     color: var(--ink);
+  }
+  .entry__facts {
+    margin: -2px 0 8px;
+    font-size: 14px;
+    color: var(--stamp);
+  }
+  .entry__link {
+    margin: 0 0 10px;
+    font-size: 15px;
   }
   .entry__def {
     margin: 0 0 10px;
