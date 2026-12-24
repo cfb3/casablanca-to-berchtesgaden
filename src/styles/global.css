@@ -151,6 +151,12 @@ h3 {
   display: inline-flex;
   align-items: center;
 }
+.site-title__patch {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.5em;
+}
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -167,7 +173,7 @@ h3 {
 .menu {
   display: none;
 }
-@media (max-width: 860px) {
+@media (max-width: 920px) {
   .site-nav {
     display: none;
   }
@@ -259,6 +265,12 @@ h3 {
   }
   .menu a[aria-current] {
     color: var(--stamp);
+  }
+}
+/* The smallest phones have no room for the three lines beside the word. */
+@media (max-width: 340px) {
+  .menu__icon {
+    display: none;
   }
 }
 .sub-nav {
