@@ -105,6 +105,17 @@ const plate = plates[entry.id];
         </p>
       )}
       <div class="page__body">
+        {entry.id === 'chapter-1' && (
+          <figure class="boy">
+            <img
+              src={url('images/photos/joe-martin-small-boy.jpg')}
+              width="800"
+              height="1082"
+              alt="Joe as a small boy with side-parted hair, sitting for a studio portrait in a white sailor suit and looking to one side with a slight smile"
+            />
+            <figcaption>Joe in the mid-1920s. <span class="plate__credit">Family photo, not in the printed book</span></figcaption>
+          </figure>
+        )}
         <Content />
       </div>
       <nav class="page__nav" aria-label="Previous and next">
@@ -394,6 +405,31 @@ const plate = plates[entry.id];
   .plate__credit {
     display: block;
     font-size: 12px;
+  }
+  /* Joe as a boy, beside his first paragraphs. */
+  .boy {
+    float: right;
+    width: min(240px, 42%);
+    margin: 8px 0 16px 28px;
+  }
+  .boy img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+  .boy figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  @media (max-width: 600px) {
+    .boy {
+      float: none;
+      width: 220px;
+      margin: 0 auto 24px;
+    }
   }
   .page h1 {
     margin: 8px 0 12px;
