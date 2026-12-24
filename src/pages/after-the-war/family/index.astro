@@ -225,16 +225,34 @@ const family = [
 
   <section class="wrap block" aria-labelledby="vmi-h">
     <h2 id="vmi-h" class="section-title">Three generations at VMI</h2>
-    <p class="pair__intro">
-      Joe taught mathematics at VMI for thirty years. His son, Joe Jr., was a cadet there, Class of 1972. He was captain of
-      the cross country team and co-captain of indoor and outdoor track, the teams his father had helped coach. One of the cadets who failed
-      his course, Charlie Bryan, married Joe's daughter Cammy a month after graduating.
-      Their son, Charles, was a VMI first classman in 1999, thirteen years after his grandfather retired, and graduated in May 2000.
-    </p>
-    <p class="pair__intro">
-      Charlie had to take the course again in summer school. George Piegari, a young colleague of Joe's, taught it, and
-      Charlie passed. About thirty years later, George was Charles's academic advisor and mentor.
-    </p>
+    <div class="house house--wide">
+      <div>
+        <p class="pair__intro">
+          Joe taught mathematics at VMI for thirty years. His son, Joe Jr., was the track team's mascot at about nine. As a
+          cadet, Class of 1972, he was captain of the cross country team and co-captain of indoor and outdoor track, the
+          teams his father had helped coach. One of the cadets who failed Joe's course, Charlie Bryan, married Joe's
+          daughter Cammy a month after graduating. Their son, Charles, was a VMI first classman in 1999, thirteen years
+          after his grandfather retired, and graduated in May 2000.
+        </p>
+        <p class="pair__intro">
+          Charlie had to take the course again in summer school. George Piegari, a young colleague of Joe's, taught it, and
+          Charlie passed. About thirty years later, George was Charles's academic advisor and mentor.
+        </p>
+      </div>
+      <figure class="photo">
+        <img
+          src={url('images/photos/vmi-1959-joe-jr-mascot.jpg')}
+          width="1100"
+          height="733"
+          loading="lazy"
+          alt="Part of a VMI track team photo on wooden bleachers. A small boy in a VMI shirt sits among the athletes, and Joe, in glasses and a striped shirt, is in the row behind"
+        />
+        <figcaption>
+          1959 · “JOE MARTIN (MASCOT)”
+          <span class="cap__note">Joe Jr. is the small boy at the left. His father, the assistant coach, is at the upper right. <em>The Bomb</em>, the VMI yearbook</span>
+        </figcaption>
+      </figure>
+    </div>
     <div class="pair pair--three">
       <figure class="photo">
         <img
@@ -377,6 +395,9 @@ const family = [
   .house .photo {
     max-width: 300px;
   }
+  .house--wide .photo {
+    max-width: 400px;
+  }
   .house {
     display: grid;
     gap: 0 40px;
@@ -386,6 +407,11 @@ const family = [
     .house {
       grid-template-columns: minmax(0, 680px) 300px;
       align-items: start;
+    }
+  }
+  @media (min-width: 900px) {
+    .house--wide {
+      grid-template-columns: minmax(0, 680px) minmax(0, 400px);
     }
   }
   .family-photos {

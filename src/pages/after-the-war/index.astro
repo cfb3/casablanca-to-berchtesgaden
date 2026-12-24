@@ -153,6 +153,34 @@ const timeline = [
         the hurdlers for years as assistant to head coach Major Cormack, in seasons when the Keydets won Southern Conference
         titles.
       </p>
+      <div class="coaching">
+        <figure class="photo">
+          <img
+            src={url('images/photos/vmi-1959-hurdlers.jpg')}
+            width="1200"
+            height="706"
+            loading="lazy"
+            alt="Joe in a ball cap leans over a striped hurdle on the track while three VMI hurdlers in sweatsuits look on, smiling"
+          />
+          <figcaption>
+            1959 · WITH HIS HURDLERS, RUGH, COOGAN AND SWIHART
+            <span class="cap__source"><em>The Bomb</em>, the VMI yearbook</span>
+          </figcaption>
+        </figure>
+        <figure class="photo">
+          <img
+            src={url('images/photos/vmi-1962-coaches.jpg')}
+            width="1000"
+            height="1000"
+            loading="lazy"
+            alt="Joe, smiling in a white sweatshirt and dark-framed glasses, stands beside a track with head coach Cormack, who is pointing, and two athletes"
+          />
+          <figcaption>
+            1962 · “COACHES CORMACK AND MARTIN TELL HOW IT SHOULD BE DONE”
+            <span class="cap__source"><em>The Bomb</em>, the VMI yearbook</span>
+          </figcaption>
+        </figure>
+      </div>
       <p>
         In his fifties he started racing again, in the new masters events for older athletes. He came home from the first
         Eastern Masters indoor championship, in Hightstown, New Jersey, with three trophies. In 1977 he started a Virginia
@@ -387,6 +415,17 @@ const timeline = [
   }
   .to-family {
     margin-block: 32px 0;
+  }
+  .coaching {
+    display: grid;
+    gap: 20px;
+    margin: 24px 0 28px;
+  }
+  @media (min-width: 600px) {
+    .coaching {
+      grid-template-columns: 1.70fr 1.00fr;
+      align-items: start;
+    }
   }
   .track__photo {
     max-width: 560px;
