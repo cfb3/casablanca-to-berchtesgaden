@@ -223,9 +223,9 @@ const contents: { id: string; label: string; page: number }[] = (allContents as 
     if (e.key === 'Escape' && card && !card.hidden) hide();
   });
 
-  // A link to a page ("#p-33") should land there even after web fonts change
+  // A link to a page ("#p-33") or a passage ("#at-anzio") should land there even after web fonts change
   // the text's length.
-  if (location.hash.startsWith('#p-')) {
+  if (/^#(p-|at-|gap-)/.test(location.hash)) {
     document.fonts.ready.then(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }
 

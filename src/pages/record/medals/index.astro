@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import MemoirLinks from '../../../components/MemoirLinks.astro';
 import { url } from '../../../lib/url';
 
 // Pictures: cut from the family's shadow box photo. Facts about the medals: 32 CFR
@@ -15,6 +16,12 @@ const groups = [
         joe: 'For gallantry at Rodenbach, Germany. Joe organized 25 headquarters men and led a counterattack against about 40 Germans who threatened the battalion\'s rear.',
         story: 'Why is it gold? In 1918 the Army began to mark a citation for gallantry with a silver star, three sixteenths of an inch across, worn on a campaign ribbon. In 1932 that became a medal of its own. The little silver star was set in the center of a larger gilded one, inside a wreath, and the medal kept its name.',
         source: '3rd Infantry Division General Orders 158 and 177, May 1945', href: 'record/#silver-star', link: 'The newspaper story',
+        memoir: [
+          { to: 'chapter-3/#at-the-main-and-rodenbach', label: 'The fight at Rodenbach', page: '51–52' },
+          { to: 'chapter-3/#at-the-awards-officer', label: 'The official version', page: '52–53' },
+          { to: 'chapter-3/#at-starting-for-home', label: 'Receiving it near Salzburg', page: '61' },
+          { to: 'chapter-2/#at-silver-star-or-promotion', label: 'The one he passed up in Sicily', page: '29' },
+        ],
         alt: 'Silver Star medal: a gold five-pointed star with a wreath at its center, on a ribbon of blue, white and red stripes',
       },
       {
@@ -22,20 +29,32 @@ const groups = [
         joe: 'For leading a four-man patrol across the Volturno River under machine-gun fire to find a crossing point for his battalion. The bronze "V" marks an award for valor.',
         story: 'The medal did not exist when he crossed the river. General Marshall asked for it in February 1944, because airmen had the Air Medal and the infantry had nothing like it. It was made to reach back to December 1941, and Joe\'s was awarded on 10 May 1944. The oak leaf cluster below the "V" stands for a second Bronze Star, which has not been traced. One possibility is that after the war the Army gave one, on request, to men who held the Combat Infantryman Badge.',
         source: 'Clipping, his medals and his obituary', href: 'record/#bronze-star', link: 'The newspaper story',
+        memoir: [
+          { to: 'chapter-2/#at-volturno-patrol', label: 'The patrols to the river', page: '32' },
+          { to: 'chapter-2/#at-volturno-second-patrol', label: 'A close call on the second night', page: '33' },
+        ],
         alt: 'Bronze Star medal on a red ribbon with a blue center stripe, a bronze letter V and an oak leaf cluster',
       },
       {
         img: 'purple-heart', name: 'Purple Heart', date: 'Fall 1943 and 1 February 1944',
         joe: 'He was wounded twice. On Monte Camino he was hit by rock and shell fragments while his company clung to the mountainside. At Anzio a single shell wounded him and four others of the company command post. The oak leaf cluster is for the second wound.',
         story: 'George Washington created it in 1782, as a heart of purple cloth for soldiers of the Revolution. It fell out of use until 22 February 1932, the 200th anniversary of his birth, when the Army brought it back with his profile on it.',
-        source: 'Memoir', href: 'memoir/chapter-2/#p-34', link: 'Chapter 2, pages 34–35 and 38',
+        source: 'Memoir',
+        memoir: [
+          { to: 'chapter-2/#at-hit-on-monte-camino', label: 'Hit on Monte Camino', page: '34–35' },
+          { to: 'chapter-2/#at-the-first-purple-heart', label: 'How he got the medal', page: '35' },
+          { to: 'chapter-2/#at-wounded-again', label: 'Wounded at Anzio', page: '38' },
+        ],
         alt: 'Purple Heart medal: a gold-rimmed purple heart with George Washington in profile, on a purple ribbon with an oak leaf cluster',
       },
       {
         img: 'fourragere', w: 576, h: 614, wide: true, name: 'The French Fourragère', date: 'After the Colmar Pocket, 1945',
         joe: 'The braided cord on his left shoulder, shown here in his portrait from about 1945. The French government awarded it to the men of the 3rd Division.',
         story: 'It is green and red, the colors of the French Croix de Guerre. France gave it to units it had decorated more than once, and men who served in the cited fighting wore it for life. Joe still has it on in his VMI yearbook portraits of 1957 and 1972.',
-        source: 'Memoir, ch. 3, p. 50, and his portraits', href: 'after-the-war/', link: 'The yearbook portraits',
+        source: 'The printed memoir, p. 50, and his portraits', href: 'after-the-war/', link: 'The yearbook portraits',
+        memoir: [
+          { to: 'chapter-3/#gap-title', label: 'This site’s summary of the missing months', page: '' },
+        ],
         alt: 'Detail of Joe\'s portrait in uniform: a braided cord looped around his left shoulder, with a metal tip hanging in front',
       },
     ],
@@ -48,6 +67,11 @@ const groups = [
         joe: 'For service in the war against Germany and Italy. The stars count his campaigns, and the arrowhead marks an assault landing.',
         story: 'The front shows troops going ashore under fire from a landing ship. Joe made three landings that counted as assaults, at Licata, Anzio and Cavalaire.',
         source: 'His medals', href: 'record/medals/#camp-h', link: 'His campaigns',
+        memoir: [
+          { to: 'chapter-2/#at-d-day-for-sicily', label: 'Landing at Licata', page: '25' },
+          { to: 'chapter-2/#at-anzio', label: 'Landing at Anzio', page: '36' },
+          { to: 'chapter-3/#at-southern-france', label: 'Landing at Cavalaire', page: '48' },
+        ],
         alt: 'Bronze campaign medal on a green and brown ribbon crowded with small dark stars and an arrowhead',
       },
       {
@@ -55,6 +79,11 @@ const groups = [
         joe: 'For wartime service at home. A year on duty in the United States between December 1941 and March 1946 earned it. Joe spent about eight months on duty in the States before he shipped out, and came back to duty there in June 1945.',
         story: 'The front shows a Navy cruiser and a B-24 bomber above a sinking submarine.',
         source: 'His medals',
+        memoir: [
+          { to: 'chapter-1/#at-fort-mcclellan', label: 'Fort McClellan', page: '10' },
+          { to: 'chapter-1/#at-fort-benning', label: 'Fort Benning', page: '10' },
+          { to: 'chapter-3/#at-newport-news', label: 'Back in the States', page: '63' },
+        ],
         alt: 'Bronze campaign medal on a blue ribbon with thin white, black and red stripes',
       },
       {
@@ -62,6 +91,9 @@ const groups = [
         joe: 'For everyone who served in the American armed forces between 7 December 1941 and 31 December 1946.',
         story: 'The figure is Liberation. She holds a broken sword, and her foot rests on the war god\'s helmet. The two rainbows on the ribbon repeat the ribbon of the First World War\'s Victory Medal.',
         source: 'His medals',
+        memoir: [
+          { to: 'chapter-3/#at-v-e-day', label: 'V-E Day', page: '60' },
+        ],
         alt: 'Bronze medal with a standing figure, on a dark red ribbon edged with rainbow stripes',
       },
     ],
@@ -81,6 +113,10 @@ const groups = [
         joe: 'For ten years of honorable service in the Reserve. Each bronze hourglass on the ribbon stands for ten more. Joe\'s carries three, which by the rules of the time would mean forty years. He retired from the Reserve in 1974 after 32 years, so his service file would have to explain the third.',
         story: 'The front has a flaming torch over a crossed powder horn and bugle.',
         source: 'His medals, and VMI\'s Institute Report, 28 March 1986',
+        memoir: [
+          { to: 'chapter-1/#at-castle-heights', label: 'His plan for a Reserve commission', page: '6' },
+          { to: 'chapter-3/#at-back-to-davidson', label: 'The move to inactive reserve', page: '63' },
+        ],
         alt: 'Bronze medal on a buff and blue ribbon with three small bronze hourglasses',
       },
       {
@@ -94,25 +130,36 @@ const groups = [
         img: 'colonels-eagle', w: 528, h: 318, wide: true, name: 'Colonel\'s eagles', date: '1974',
         joe: 'The pair in the shadow box are badges of rank. Joe came home from the war a captain and retired from the Army Reserve a colonel.',
         source: 'His medals, and VMI\'s Institute Report, 28 March 1986',
+        memoir: [
+          { to: 'chapter-3/#at-captain-martin', label: 'Pinning on his captain’s bars', page: '45' },
+        ],
         alt: 'Silver eagle with spread wings and a shield on its breast, holding arrows and an olive branch',
       },
     ],
   },
 ];
 
+const citationLinks = [
+  { to: 'chapter-3/#gap-title', label: 'This site’s summary of the missing months', page: '' },
+  { to: 'chapter-3/#at-leaving-the-division', label: 'Leaving the 3rd Division', page: '61' },
+];
+const badgeLinks = [
+  { to: 'chapter-2/#at-silver-star-or-promotion', label: 'The first time someone shot at him', page: '29' },
+];
+
 // U.S. Army WWII campaigns credited to the 7th Infantry. Joe joined the
 // regiment in early 1943, after Algeria–French Morocco.
 const campaigns = [
   { name: 'Algeria–French Morocco', dates: '8–11 Nov 1942', joe: false, note: 'Before he arrived. The regiment landed at Fedala.', landing: 'Yes, for the regiment' },
-  { name: 'Tunisia', dates: '17 Nov 1942 – 13 May 1943', joe: true, note: 'In North Africa, arriving near Mateur as Tunis and Bizerte fell', landing: '—' },
-  { name: 'Sicily', dates: '9 Jul – 17 Aug 1943', joe: true, note: 'Platoon leader, E Company', landing: 'Yes · Licata, 10 Jul 1943' },
-  { name: 'Naples–Foggia', dates: '9 Sep 1943 – 21 Jan 1944', joe: true, note: 'Salerno, the Volturno, Monte Camino', landing: 'No · landed ten days after the assault' },
-  { name: 'Anzio', dates: '22 Jan – 24 May 1944', joe: true, note: 'E Company, then F Company', landing: 'Yes · Anzio, 22 Jan 1944' },
-  { name: 'Rome–Arno', dates: '22 Jan – 9 Sep 1944', joe: true, note: 'The breakout, Cisterna, Rome', landing: '—' },
-  { name: 'Southern France', dates: '15 Aug – 14 Sep 1944', joe: true, note: 'Headquarters Company, 2nd Battalion', landing: 'Yes · Cavalaire, 15 Aug 1944' },
-  { name: 'Rhineland', dates: '15 Sep 1944 – 21 Mar 1945', joe: true, note: 'The Moselle, the Vosges, Strasbourg', landing: '—' },
-  { name: 'Ardennes–Alsace', dates: '16 Dec 1944 – 25 Jan 1945', joe: true, note: 'The Colmar Pocket', landing: '—' },
-  { name: 'Central Europe', dates: '22 Mar – 11 May 1945', joe: true, note: 'The Rhine to Berchtesgaden', landing: '—' },
+  { name: 'Tunisia', dates: '17 Nov 1942 – 13 May 1943', joe: true, note: 'In North Africa, arriving near Mateur as Tunis and Bizerte fell', landing: '—', to: 'chapter-1/#at-east-to-tunisia', page: 'p. 20' },
+  { name: 'Sicily', dates: '9 Jul – 17 Aug 1943', joe: true, note: 'Platoon leader, E Company', landing: 'Yes · Licata, 10 Jul 1943', to: 'chapter-2/#at-d-day-for-sicily', page: 'p. 25' },
+  { name: 'Naples–Foggia', dates: '9 Sep 1943 – 21 Jan 1944', joe: true, note: 'Salerno, the Volturno, Monte Camino', landing: 'No · landed ten days after the assault', to: 'chapter-2/#at-salerno', page: 'p. 32' },
+  { name: 'Anzio', dates: '22 Jan – 24 May 1944', joe: true, note: 'E Company, then F Company', landing: 'Yes · Anzio, 22 Jan 1944', to: 'chapter-2/#at-anzio', page: 'p. 36' },
+  { name: 'Rome–Arno', dates: '22 Jan – 9 Sep 1944', joe: true, note: 'The breakout, Cisterna, Rome', landing: '—', to: 'chapter-2/#at-the-breakout', page: 'p. 39' },
+  { name: 'Southern France', dates: '15 Aug – 14 Sep 1944', joe: true, note: 'Headquarters Company, 2nd Battalion', landing: 'Yes · Cavalaire, 15 Aug 1944', to: 'chapter-3/#at-southern-france', page: 'p. 48' },
+  { name: 'Rhineland', dates: '15 Sep 1944 – 21 Mar 1945', joe: true, note: 'The Moselle, the Vosges, Strasbourg', landing: '—', to: 'chapter-3/#gap-title', page: 'Summary' },
+  { name: 'Ardennes–Alsace', dates: '16 Dec 1944 – 25 Jan 1945', joe: true, note: 'The Colmar Pocket', landing: '—', to: 'chapter-3/#gap-title', page: 'Summary' },
+  { name: 'Central Europe', dates: '22 Mar – 11 May 1945', joe: true, note: 'The Rhine to Berchtesgaden', landing: '—', to: 'chapter-3/#at-mannheim-and-sandhofen', page: 'p. 51' },
 ];
 ---
 
@@ -153,6 +200,7 @@ const campaigns = [
           F Company of the 7th Infantry had received one of its own, for holding a hill near Ferdrupt on the Moselle from 25
           to 30 September 1944 under Captain Robert D. Marsh. Joe had left the company by then.
         </p>
+        <MemoirLinks links={citationLinks} />
       </article>
       <article class="card proud__item">
         <p class="typed proud__kicker">THE RIFLEMAN'S BADGE</p>
@@ -164,6 +212,7 @@ const campaigns = [
           served in the front line. From June 1944 it also added ten dollars a month to a man's pay.
         </p>
         <p>The gun on it is a musket, the Model 1795 made at Springfield, the first official American infantry arm.</p>
+        <MemoirLinks links={badgeLinks} />
       </article>
     </div>
   </section>
@@ -180,6 +229,7 @@ const campaigns = [
               <p class="typed medal__date">{m.date.toUpperCase()}</p>
               <p>{m.joe}</p>
               {m.story && <p>{m.story}</p>}
+              {m.memoir && <MemoirLinks links={m.memoir} />}
               <p class="medal__src"><span class="label">Source</span> {m.source}{m.href && <> · <a href={url(m.href)}>{m.link}</a></>}</p>
             </div>
           </article>
@@ -199,7 +249,7 @@ const campaigns = [
     <div class="table-wrap">
       <table class="camps">
         <thead>
-          <tr><th scope="col">Campaign</th><th scope="col">Official dates</th><th scope="col">Joe</th><th scope="col">Assault landing</th></tr>
+          <tr><th scope="col">Campaign</th><th scope="col">Official dates</th><th scope="col">Joe</th><th scope="col">Assault landing</th><th scope="col">Memoir</th></tr>
         </thead>
         <tbody>
           {campaigns.map((c) => (
@@ -208,6 +258,7 @@ const campaigns = [
               <td class="typed">{c.dates}</td>
               <td>{c.note}</td>
               <td>{c.landing}</td>
+              <td class="camps__memoir">{c.to ? <a href={url(`memoir/${c.to}`)} aria-label={`${c.name} in the memoir, ${c.page}`}>{c.page}</a> : '—'}</td>
             </tr>
           ))}
         </tbody>
@@ -372,6 +423,9 @@ const campaigns = [
   }
   .camps td.typed {
     font-size: 14px;
+    white-space: nowrap;
+  }
+  .camps__memoir {
     white-space: nowrap;
   }
   .camps .is-out {

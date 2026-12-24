@@ -2,6 +2,7 @@
 // "In this chapter" list can link to them. The labels are the site's and never
 // appear in Joe's text. `before` is how the paragraph starts. The list comes in
 // as an option so that Astro renders the chapters again when it changes.
+// The "linked-from-medals" entries only get an id, for the Medals page to link to.
 const text = (node) => (node.type === 'text' ? node.value : (node.children ?? []).map(text).join(''));
 
 export default function rehypeMemoirContents({ contents = {} } = {}) {

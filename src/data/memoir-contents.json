@@ -327,5 +327,47 @@
       "page": 63,
       "before": "On 16 June, we landed"
     }
+  ],
+  "linked-from-medals": [
+    {
+      "id": "at-silver-star-or-promotion",
+      "page": 29,
+      "before": "I sent a squad to examine"
+    },
+    {
+      "id": "at-volturno-patrol",
+      "page": 32,
+      "before": "Regimental Chaplain Dyerson, a Presbyterian"
+    },
+    {
+      "id": "at-volturno-second-patrol",
+      "page": 33,
+      "before": "Another close call came on the second patrol"
+    },
+    {
+      "id": "at-hit-on-monte-camino",
+      "page": 34,
+      "before": "I got the company down safely"
+    },
+    {
+      "id": "at-the-first-purple-heart",
+      "page": 35,
+      "before": "Earlier that day we had to dodge"
+    },
+    {
+      "id": "at-the-awards-officer",
+      "page": 52,
+      "before": "After a few more random shots"
+    },
+    {
+      "id": "at-leaving-the-division",
+      "page": 61,
+      "before": "I was not looking forward to stateside"
+    },
+    {
+      "id": "at-back-to-davidson",
+      "page": 63,
+      "before": "The welcome mat extended to banks "
+    }
   ]
 }

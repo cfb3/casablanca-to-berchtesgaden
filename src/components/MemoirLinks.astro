@@ -1,0 +1,40 @@
+---
+import { url } from '../lib/url';
+
+// Links to the passages of the memoir that go with a medal. `to` is a chapter and
+// a paragraph id from src/data/memoir-contents.json. `page` is the printed page.
+interface Props {
+  links: { to: string; label: string; page: string }[];
+}
+const { links } = Astro.props;
+---
+
+<div class="mem">
+  <p class="label">In the memoir</p>
+  <ul>
+    {links.map((l) => (
+      <li><a href={url(`memoir/${l.to}`)}>{l.label}</a>{l.page && <span>, {l.page.includes('–') ? 'pp.' : 'p.'}&nbsp;{l.page}</span>}</li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .mem {
+    margin: 0 0 12px;
+    padding-left: 12px;
+    border-left: 3px solid var(--rule);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .mem p {
+    margin: 0;
+  }
+  .mem ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mem span {
+    color: var(--ink-soft);
+  }
+</style>
