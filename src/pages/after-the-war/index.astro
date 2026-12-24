@@ -6,7 +6,8 @@ const davidson = { title: 'Quips and Cranks', of: 'the Davidson College yearbook
 const vmi = { title: 'The Bomb', of: 'the VMI yearbook' };
 
 const timeline = [
-  { date: 'June 1945', text: 'Lands at Newport News, Virginia, still in wool uniforms, and goes home to Carolyn in Atlanta.' },
+  { date: 'June 1945', text: 'Lands at Newport News, Virginia, still in wool uniforms, and goes home to Carolyn in Atlanta.',
+    photo: { year: 1945, file: 'joe-carolyn-1945-close.jpg', h: 500, w: 400, role: 'Home from the war', alt: 'Carolyn in a striped blouse and Joe in a T-shirt, arm in arm in front of a hedge in bright sun' } },
   { date: '1946', text: 'Graduates from Davidson College in mathematics, Phi Beta Kappa and Omicron Delta Kappa.',
     photo: { year: 1946, h: 500, w: 400, role: 'Phi Beta Kappa', note: 'Four students were listed that year.', source: davidson, alt: 'Joe at 24 or 25 in rimless glasses, a dark suit and a plaid tie' } },
   { date: 'By 1949', text: 'Earns a master\'s degree in mathematics at Vanderbilt, where he rooms with the future historian Louis Harlan.' },
@@ -22,30 +23,11 @@ const timeline = [
   { date: '1974', text: 'Retires from the Army Reserve as a colonel, 32 years after his commission in 1942.',
     photo: { year: 1972, h: 500, w: 400, role: 'Major, Mathematics', note: 'Major was his rank on the VMI faculty, separate from his rank in the Reserve.', source: vmi, alt: 'Joe at 50 or 51 in uniform and dark-framed glasses, with a name tag, ribbons and the Combat Infantryman Badge' } },
   { date: '1977–1985', text: 'Founds the Virginia State Masters Indoor Track and Field Championships at the VMI Field House and directs all nine of them.' },
-  { date: '1986', text: 'Retires from VMI as professor of mathematics, colonel (brevet).' },
+  { date: '1986', text: 'Retires from VMI as professor of mathematics, colonel (brevet).',
+    photo: { year: 1985, h: 500, w: 400, role: 'Major, Assistant Professor', source: vmi, alt: 'Joe at 63 or 64 in a dark uniform and large dark-framed glasses, with his head tilted and a slight smile' } },
   { date: '22 June 1991', text: 'At 70, sets a world record for men 70–74 in the 80 meter hurdles: 14.3 seconds, in Greenville, South Carolina.' },
   { date: '2002–2003', text: 'Writes his war memoir by hand in the months after learning he has terminal cancer.' },
   { date: '23 February 2003', text: 'Dies in Lexington at 81, after 61 years of marriage to Carolyn.' },
-];
-
-// Grandchildren: names only, as printed in the obituary.
-const family = [
-  {
-    name: 'Cammy',
-    full: 'CAROLYN MARTIN BRYAN',
-    text: 'Born in October 1946. She studied psychology at Mary Baldwin College in Staunton, Virginia, in the Class of 1968, and married Charles F. Bryan, Jr.',
-    kidsLabel: 'HER CHILDREN',
-    kids: 'Alethea Bryan Gerding and Charles F. Bryan III',
-    photo: { file: 'cammy-martin-1966.jpg', w: 350, h: 438, caption: '1966 · MARY BALDWIN YEARBOOK', alt: 'Cammy at about 19, with chin-length blonde hair and a slight smile' },
-  },
-  {
-    name: 'Joe Jr.',
-    full: 'JOSEPH E. MARTIN JR.',
-    text: 'Cammy\'s younger brother. He studied civil engineering at VMI, in the Class of 1972, while his father was teaching mathematics there.',
-    kidsLabel: 'HIS CHILDREN',
-    kids: 'Joseph E. Martin III, Alexander R. Martin and Donald H. M. Martin',
-    photo: { file: 'joe-martin-jr-1972.jpg', w: 400, h: 500, caption: '1972 · VMI YEARBOOK', alt: 'Joe Jr. in a white cadet uniform, with dark hair and a slight smile' },
-  },
 ];
 ---
 
@@ -93,7 +75,7 @@ const family = [
           {t.photo && (
             <figure class="photo timeline__photo">
               <img
-                src={url(`images/photos/joe-martin-${t.photo.year}.jpg`)}
+                src={url(`images/photos/${t.photo.file ?? `joe-martin-${t.photo.year}.jpg`}`)}
                 width={t.photo.w}
                 height={t.photo.h}
                 loading="lazy"
@@ -102,7 +84,7 @@ const family = [
               <figcaption>
                 {t.photo.year} · {t.photo.role.toUpperCase()}
                 {t.photo.note && <span class="cap__note">{t.photo.note}</span>}
-                <span class="cap__source"><em>{t.photo.source.title}</em>, {t.photo.source.of}</span>
+                {t.photo.source && <span class="cap__source"><em>{t.photo.source.title}</em>, {t.photo.source.of}</span>}
               </figcaption>
             </figure>
           )}
@@ -111,59 +93,54 @@ const family = [
     </ol>
   </section>
 
-  <section class="wrap block" aria-labelledby="family-h">
-    <h2 id="family-h" class="section-title">Children and grandchildren</h2>
-    <p class="pair__intro">
-      Joe and Carolyn had two children, named Joseph Edgar and Carolyn Evans after their parents, and five grandchildren.
-    </p>
-    <div class="family">
-      {family.map((c) => (
-        <article class="family__child">
-          {c.photo && (
-            <figure class="photo family__photo">
-              <img src={url(`images/photos/${c.photo.file}`)} width={c.photo.w} height={c.photo.h} loading="lazy" alt={c.photo.alt} />
-              <figcaption>{c.photo.caption}</figcaption>
-            </figure>
-          )}
-          <div>
-            <h3 class="family__name">{c.name}</h3>
-            <p class="typed family__full">{c.full}</p>
-            <p>{c.text}</p>
-            <p class="family__kids"><span class="typed">{c.kidsLabel}</span> {c.kids}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
+  <p class="wrap to-family"><a class="button" href={url('after-the-war/family/')}>JOE, CAROLYN AND THEIR FAMILY →</a></p>
 
-  <section class="wrap block" aria-labelledby="vmi-h">
-    <h2 id="vmi-h" class="section-title">Three generations at VMI</h2>
-    <p class="pair__intro">
-      Joe taught mathematics at VMI for thirty years. His son, Joe Jr., was a cadet there, Class of 1972. He was captain of
-      the cross country team and co-captain of indoor and outdoor track, the teams his father had helped coach. One of the cadets who failed his course, Charles F. Bryan, Jr., met
-      Joe's daughter Cammy at the summer school he was sent to as a result, and married her a month after graduating.
-      Their son, Charles F. Bryan III, was a VMI first classman in 1999, thirteen years after his grandfather retired.
-    </p>
-    <div class="pair">
+  <section class="wrap block" aria-labelledby="class-h">
+    <div class="prose">
+      <h2 id="class-h" class="section-title">The Legend of Speedy Martin</h2>
+      <p>
+        Joe joined the VMI mathematics department in 1956. The student newspaper reported that he taught algebra,
+        trigonometry, analytics and differential equations, and that “teaching, rather than research, is his primary
+        interest.”
+      </p>
+      <p>
+        As the story goes, he would start writing at one end of the chalkboard and erase as he went, all the way around the
+        room, until he was back where he started. Bryan Haslam, a cadet he tutored after he retired, remembers that “it was just me and him and true to the legend, he erased as fast as he wrote on
+        the chalkboard.”
+      </p>
+      <p>
+        Ten years after Joe retired, his grandson Charles F. Bryan III was in his first year at VMI. In Scott Shipp Hall,
+        where the mathematics department used to be, he sat down at an old wooden desk, the kind with a small writing table
+        on the right arm, and found that an earlier cadet had left two words on it: “Speedy Martin.”
+      </p>
+    </div>
+    <div class="boards">
       <figure class="photo">
         <img
-          src={url('images/photos/vmi-1966-carolyn-cammy-joe.jpg')}
-          width="1200"
-          height="1179"
+          src={url('images/photos/joe-martin-blackboard-1956.jpg')}
+          width="1000"
+          height="858"
           loading="lazy"
-          alt="Carolyn Martin in a dark dress and sunglasses, their daughter Cammy in a light dress, and Joe in his Army officer's uniform, standing among parked cars in front of the VMI barracks"
+          alt="Joe in a short-sleeved uniform shirt and glasses, pointing at writing on a blackboard"
         />
-        <figcaption>JUNE 1966 · CAROLYN, CAMMY AND JOE</figcaption>
+        <figcaption>
+          OCTOBER 1956 · HIS FIRST SEMESTER
+          <span class="cap__source"><em>The VMI Cadet</em>, 8 October 1956</span>
+        </figcaption>
       </figure>
       <figure class="photo">
         <img
-          src={url('images/photos/vmi-1999-joe-carolyn-grandson.jpg')}
-          width="1600"
-          height="1072"
+          src={url('images/photos/vmi-mathematics-1986.jpg')}
+          width="1200"
+          height="690"
           loading="lazy"
-          alt="Carolyn and Joe Martin, smiling, with their grandson, a VMI cadet, on the parade ground in front of the barracks under autumn trees"
+          alt="Ten members of the VMI mathematics department standing in two rows in front of a blackboard covered with a logic table. Joe is at the left edge, in the back row, smiling, in large dark-framed glasses."
         />
-        <figcaption>FALL 1999 · CAROLYN, THEIR GRANDSON CHARLES F. BRYAN III, AND JOE</figcaption>
+        <figcaption>
+          1986 · HIS LAST YEAR, WITH THE MATHEMATICS DEPARTMENT
+          <span class="cap__note">Joe is at the far left. Vonda Walsh, at the far right, wore his old rank pins.</span>
+          <span class="cap__source"><em>The Bomb</em>, the VMI yearbook</span>
+        </figcaption>
       </figure>
     </div>
   </section>
@@ -177,7 +154,8 @@ const family = [
         titles.
       </p>
       <p>
-        In his fifties he started racing again, in the new masters events for older athletes. In 1977 he started a Virginia
+        In his fifties he started racing again, in the new masters events for older athletes. He came home from the first
+        Eastern Masters indoor championship, in Hightstown, New Jersey, with three trophies. In 1977 he started a Virginia
         state championship for them in the VMI Field House, ran it every March for nine years, and wrote up the results
         himself for <em>National Masters News</em>. He raced everything from the 55 meters to ten miles and kept setting
         meet records into his late seventies.
@@ -200,6 +178,7 @@ const family = [
         </figcaption>
       </figure>
     </div>
+    <div class="side-col">
     <aside class="card side">
       <p class="stencil side__title">Selected marks</p>
       <dl class="marks">
@@ -212,6 +191,17 @@ const family = [
       </dl>
       <p class="side__src">From <em>National Masters News</em>, 1979–1998.</p>
     </aside>
+      <figure class="photo side__clip">
+        <img
+          src={url('images/photos/track-clipping-1970s.jpg')}
+          width="800"
+          height="1360"
+          loading="lazy"
+          alt="Newspaper clipping headed Martin Wins Trophies In N. J. Meet. Maj. Joseph E. Martin has returned to Lexington with three trophies from the first annual Eastern Masters Indoor Track and Field Championship meet, held at the Peddie School in Hightstown, N.J. He won them for placing in three events in Division B, for ages 50 to 59."
+        />
+        <figcaption>EARLY 1970S · FROM THE FAMILY'S ALBUM</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="wrap block pages" aria-label="Written about Joe">
@@ -262,65 +252,6 @@ const family = [
   }
   .block {
     padding-top: 56px;
-  }
-  .pair__intro {
-    margin: 0 0 24px;
-    max-width: 680px;
-    color: var(--ink-soft);
-  }
-  .family {
-    display: grid;
-    gap: 28px 48px;
-  }
-  @media (min-width: 860px) {
-    .family {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .family__child {
-    display: grid;
-    grid-template-columns: 140px minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
-    padding-top: 18px;
-    border-top: 2px solid var(--ink);
-  }
-  @media (max-width: 600px) {
-    .family__child {
-      grid-template-columns: 120px minmax(0, 1fr);
-      gap: 16px;
-    }
-  }
-  .family__photo img {
-    padding: 5px;
-  }
-  .family__child p {
-    margin: 0 0 12px;
-  }
-  .family__name {
-    margin: 0 0 4px;
-    font-size: 26px;
-  }
-  .family__child .family__full {
-    font-size: 15px;
-    color: var(--stamp);
-  }
-  .family__kids .typed {
-    display: block;
-    font-size: 14px;
-    color: var(--ink-soft);
-  }
-  /* Matched heights side by side; stacked on phones. */
-  .pair {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-  @media (min-width: 760px) {
-    .pair {
-      grid-template-columns: 1.02fr 1.49fr;
-      align-items: start;
-    }
   }
   .section-title {
     margin: 0 0 18px;
@@ -442,14 +373,35 @@ const family = [
     flex: 999 1 520px;
     min-width: 0;
   }
+  /* Two photos of the same height, side by side; stacked on phones. */
+  .boards {
+    display: grid;
+    gap: 24px;
+    margin-top: 28px;
+  }
+  @media (min-width: 760px) {
+    .boards {
+      grid-template-columns: 1.166fr 1.739fr;
+      align-items: start;
+    }
+  }
+  .to-family {
+    margin-block: 32px 0;
+  }
   .track__photo {
     max-width: 560px;
     margin-top: 28px;
   }
-  .side {
+  .side-col {
     flex: 1 1 280px;
     max-width: 380px;
+  }
+  .side {
     padding: 18px 20px;
+  }
+  .side__clip {
+    max-width: 260px;
+    margin-top: 28px;
   }
   .side__title {
     margin: 0 0 10px;

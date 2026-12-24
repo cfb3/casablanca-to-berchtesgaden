@@ -1,0 +1,51 @@
+[
+  {
+    "before": "I was born on 14 April 1921",
+    "file": "joe-martin-small-boy.jpg",
+    "width": 800,
+    "height": 1082,
+    "alt": "Joe as a small boy with side-parted hair, sitting for a studio portrait in a white sailor suit and looking to one side with a slight smile",
+    "caption": "Joe in the mid-1920s."
+  },
+  {
+    "before": "On Christmas break in my junior year",
+    "file": "joe-martin-1942-davidson.jpg",
+    "width": 800,
+    "height": 1000,
+    "alt": "Studio portrait of Joe at 20, with wavy hair, round wire glasses, a wool jacket and a patterned tie",
+    "caption": "Joe in his junior year. This portrait ran in Davidson’s 1942 yearbook."
+  },
+  {
+    "before": "I had proposed to Carolyn back in June",
+    "file": "marriage-announcement-1942.jpg",
+    "width": 1200,
+    "height": 1333,
+    "alt": "Engraved card: Mr. and Mrs. Ira Cannon Evans announce the marriage of their daughter Mae Carolyn to Mr. Joseph Edgar Martin, Second Lieutenant, Army of the United States, on Tuesday, the twenty-seventh of October, nineteen hundred and forty-two, Atlanta, Georgia",
+    "caption": "The announcement Carolyn’s parents, Ira and Mae, sent out. Carolyn’s first name was also Mae."
+  },
+  {
+    "before": "For twenty-five years afterward I tried to identify",
+    "file": "joe-carolyn-paris-1970.jpg",
+    "width": 1000,
+    "height": 1350,
+    "alt": "Joe and Carolyn in raincoats before a carved stone arch, with the Louvre behind. A typed label reads: Paris, Sunday, 31 May 1970 PM, Arc de Triomph, Louvre, Carrosel",
+    "caption": "Joe and Carolyn in Paris in 1970, the year they went looking for the village."
+  },
+  {
+    "replaces": "Wedding day, October 27, 1942",
+    "file": "joe-carolyn-wedding-1942.jpg",
+    "width": 1200,
+    "height": 1768,
+    "alt": "Joe in his Army officer’s uniform and cap and Carolyn in a light wool coat, holding hands and smiling at each other on a sunny sidewalk",
+    "caption": "Wedding day, October 27, 1942. The newspaper reported that the ceremony was in the church parlor, and that Carolyn wore “soft green crepe with brown accessories” and a corsage of Joanna Hill roses.",
+    "credit": "Page 12 of the printed book. Taken by Joe’s best man, Ross Parks"
+  },
+  {
+    "after": "The welcome mat extended to banks of telephones",
+    "file": "joe-carolyn-1945.jpg",
+    "width": 1100,
+    "height": 1243,
+    "alt": "Carolyn, in shorts and a striped blouse, and Joe, in a T-shirt and khaki trousers, standing arm in arm in front of a hedge in bright sun",
+    "caption": "Joe and Carolyn in 1945, after he came home."
+  }
+]

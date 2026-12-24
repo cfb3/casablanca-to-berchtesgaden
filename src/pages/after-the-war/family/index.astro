@@ -1,0 +1,459 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { url } from '../../../lib/url';
+
+// Grandchildren: names only, as printed in the obituary.
+const family = [
+  {
+    name: 'Cammy',
+    full: 'CAROLYN MARTIN BRYAN',
+    text: 'Born in October 1946. She studied psychology at Mary Baldwin College in Staunton, Virginia, in the Class of 1968, and married Charles F. Bryan, Jr. in June 1969.',
+    kidsLabel: 'HER CHILDREN',
+    kids: 'Alethea Bryan Gerding and Charles F. Bryan III',
+    photo: { file: 'cammy-martin-1966.jpg', w: 350, h: 438, caption: '1966 · MARY BALDWIN YEARBOOK', alt: 'Cammy at about 19, with chin-length blonde hair and a slight smile' },
+  },
+  {
+    name: 'Joe Jr.',
+    full: 'JOSEPH E. MARTIN JR.',
+    text: 'Cammy\'s younger brother. He studied civil engineering at VMI, in the Class of 1972, while his father was teaching mathematics there.',
+    kidsLabel: 'HIS CHILDREN',
+    kids: 'Joseph E. Martin III, Alexander R. Martin and Donald H. M. Martin',
+    photo: { file: 'joe-martin-jr-1972.jpg', w: 400, h: 500, caption: '1972 · VMI YEARBOOK', alt: 'Joe Jr. in a white cadet uniform, with dark hair and a slight smile' },
+  },
+];
+---
+
+<Base title="Family" section="after" description="Joe and Carolyn Martin's wedding in 1942, their children and grandchildren, three generations at VMI, and summers at the beach.">
+  <header class="wrap page-head head">
+    <div>
+      <p class="kicker">FILE 05 · AFTER THE WAR</p>
+      <h1>Family</h1>
+      <p class="lede">
+        Joe married Carolyn Evans in Atlanta on 27 October 1942, a little over three months before he shipped out for North
+        Africa. He tells the story of <a href={url('memoir/chapter-1/#at-the-wedding')}>that day</a> in the memoir.
+      </p>
+      <details class="clip">
+        <summary>What the newspaper said</summary>
+        <figure class="photo">
+          <img
+            src={url('images/photos/wedding-clipping-1942.jpg')}
+            width="1200"
+            height="1304"
+            loading="lazy"
+            alt="Album page with the wedding notice from the newspaper, headed Miss Evans Is Bride of Lieut. Martin, and handwriting that reads Lieutenant and Mrs. Joseph E. Martin, Oct. 27, 1942"
+          />
+          <figcaption>FROM THE FAMILY'S ALBUM</figcaption>
+        </figure>
+        <h2 class="clip__title">Miss Evans Is Bride of Lieut. Martin</h2>
+        <p>
+          Of interest to many friends in Georgia and Tennessee is the announcement made by Mr. and Mrs. Ira C. Evans of the
+          marriage of their daughter, Mae Carolyn, to Lieutenant Joseph E. Martin, son of Mr. and Mrs. E. L. Martin, of
+          Lebanon, Tenn. The ceremony was solemnized at high noon on October 27 in the parlor of the Covenant Presbyterian
+          Church, with Dr. Herman L. Turner officiating before the two families and a few close friends.
+        </p>
+        <p>
+          The bride entered with her father, who gave her in marriage. She wore a model of soft green crepe with brown
+          accessories, and her corsage was of Joanna Hill roses and swainsona.
+        </p>
+        <p>Ross Parks, of Davidson College, N. C., was best man for the bridegroom.</p>
+        <p>
+          Mrs. Martin was educated in Atlanta Schools, in Lebanon, Tenn., and with private tutors. Her only sister is Miss
+          Anne Henderson Evans.
+        </p>
+        <p>
+          Lieutenant Martin is a graduate of Castle Heights Military Academy and he attended Davidson College, North
+          Carolina, where he served as president of the Pi Kappa Alpha Fraternity. He is now stationed at Fort McClellan,
+          Ala., and he and his bride will reside at 905 Highland Avenue, Anniston, Ala.
+        </p>
+      </details>
+    </div>
+    <figure class="photo head__photo">
+      <img
+        src={url('images/photos/joe-carolyn-wedding-1942.jpg')}
+        width="1200"
+        height="1768"
+        alt="Joe in his Army officer's uniform and cap and Carolyn in a light wool coat, holding hands and smiling at each other on a sunny sidewalk"
+      />
+      <figcaption>27 OCTOBER 1942 · THEIR WEDDING DAY</figcaption>
+    </figure>
+  </header>
+
+  <section class="wrap block" aria-labelledby="family-h">
+    <h2 id="family-h" class="section-title">Children and grandchildren</h2>
+    <p class="pair__intro">
+      Joe and Carolyn had two children, named Joseph Edgar and Carolyn Evans after their parents, and five grandchildren.
+    </p>
+    <div class="family-photos">
+      <figure class="photo">
+        <img
+          src={url('images/photos/carolyn-and-baby-cammy.jpg')}
+          width="1000"
+          height="1287"
+          loading="lazy"
+          alt="Carolyn, smiling, in a dark dress and several strands of pearls, holds baby Cammy, who is laughing, on her lap"
+        />
+        <figcaption>ABOUT 1947 · CAROLYN AND CAMMY</figcaption>
+      </figure>
+      <figure class="photo">
+        <img
+          src={url('images/photos/martin-family-1950.jpg')}
+          width="1200"
+          height="1182"
+          loading="lazy"
+          alt="Carolyn sits with baby Joe Jr. on her lap, looking down at him. Beside them Joe, in a suit and glasses, holds Cammy, a small girl in a plaid pinafore who is mid-word."
+        />
+        <figcaption>NOVEMBER 1950 · CAROLYN, JOE JR., JOE AND CAMMY</figcaption>
+      </figure>
+      <figure class="photo">
+        <img
+          src={url('images/photos/evans-family-1955.jpg')}
+          width="1000"
+          height="1287"
+          loading="lazy"
+          alt="On a lawn, Mae Evans in a dark dress with a wide white collar, Joe in a light jacket and Carolyn in a cardigan stand behind a white-haired woman seated in a garden chair. Joe Jr., in a bow tie, sits beside her and Cammy stands at the right."
+        />
+        <figcaption>
+          ABOUT 1955 · MAE EVANS, JOE AND CAROLYN, WITH THE CHILDREN
+          <span class="cap__note">Mae was Carolyn's mother. The family's label calls the seated woman “Mother Evans,” probably Carolyn's grandmother.</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="family-photos">
+      <figure class="photo">
+        <img
+          src={url('images/photos/vmi-1957-cammy-joe-jr.jpg')}
+          width="1200"
+          height="1077"
+          loading="lazy"
+          alt="Cammy, in a light toggle coat, and Joe Jr., in a striped shirt, sit on their bicycles on the grass in front of the VMI barracks"
+        />
+        <figcaption>1957 · CAMMY AND JOE JR. AT VMI</figcaption>
+      </figure>
+      <figure class="photo">
+        <img
+          src={url('images/photos/joe-jr-and-cammy-1965.jpg')}
+          width="1000"
+          height="1287"
+          loading="lazy"
+          alt="Joe Jr. as a teenager in a striped short-sleeved shirt, standing with his hands in his pockets, and Cammy in a dark jumper and white blouse, smiling at him"
+        />
+        <figcaption>JULY 1965 · JOE JR. AND CAMMY</figcaption>
+      </figure>
+      <figure class="photo">
+        <img
+          src={url('images/photos/cammy-wedding-1969.jpg')}
+          width="1000"
+          height="1287"
+          loading="lazy"
+          alt="Cammy in a white wedding gown and veil, between her mother in a pale green dress and her father in a dark morning coat and gray cravat"
+        />
+        <figcaption>JUNE 1969 · CAROLYN, CAMMY AND JOE BEFORE THE WEDDING</figcaption>
+      </figure>
+    </div>
+    <div class="family">
+      {family.map((c) => (
+        <article class="family__child">
+          {c.photo && (
+            <figure class="photo family__photo">
+              <img src={url(`images/photos/${c.photo.file}`)} width={c.photo.w} height={c.photo.h} loading="lazy" alt={c.photo.alt} />
+              <figcaption>{c.photo.caption}</figcaption>
+            </figure>
+          )}
+          <div>
+            <h3 class="family__name">{c.name}</h3>
+            <p class="typed family__full">{c.full}</p>
+            <p>{c.text}</p>
+            <p class="family__kids"><span class="typed">{c.kidsLabel}</span> {c.kids}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="pair pair--even pair--below">
+      <figure class="photo">
+        <img
+          src={url('images/photos/joe-charles-carolyn-eagle-scout.jpg')}
+          width="1400"
+          height="966"
+          loading="lazy"
+          alt="Joe in a camel jacket and Carolyn in a houndstooth jacket, on either side of their grandson Charles, in his Scout uniform with a sash of merit badges"
+        />
+        <figcaption>
+          WINTER OF 1994 OR 1995 · JOE, CHARLES F. BRYAN III AND CAROLYN
+          <span class="cap__note">Charles had become an Eagle Scout.</span>
+        </figcaption>
+      </figure>
+      <figure class="photo">
+        <img
+          src={url('images/photos/christmas-richmond.jpg')}
+          width="1400"
+          height="966"
+          loading="lazy"
+          alt="Joe in a red vest and Christmas tie on a sofa with three younger people, with a lit Christmas tree reflected in the mirror behind them"
+        />
+        <figcaption>
+          CHRISTMAS, ABOUT 2001 · RICHMOND
+          <span class="cap__note">Charles F. Bryan III, Joe, Alethea and Glenn Gerding.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="vmi-h">
+    <h2 id="vmi-h" class="section-title">Three generations at VMI</h2>
+    <p class="pair__intro">
+      Joe taught mathematics at VMI for thirty years. His son, Joe Jr., was a cadet there, Class of 1972. He was captain of
+      the cross country team and co-captain of indoor and outdoor track, the teams his father had helped coach. One of the cadets who failed his course, Charles F. Bryan, Jr., met
+      Joe's daughter Cammy at the summer school he was sent to as a result, and married her a month after graduating.
+      Their son, Charles F. Bryan III, was a VMI first classman in 1999, thirteen years after his grandfather retired, and graduated in May 2000.
+    </p>
+    <p class="pair__intro">
+      George Piegari, a young colleague of Joe's, taught the summer class, and Charles, Jr. passed it. About thirty years
+      later, George was Charles III's academic advisor and mentor.
+    </p>
+    <div class="pair pair--three">
+      <figure class="photo">
+        <img
+          src={url('images/photos/vmi-1966-joe-george-piegari.jpg')}
+          width="800"
+          height="1474"
+          loading="lazy"
+          alt="Joe in uniform and dark-framed glasses, smiling, beside George Piegari, a young man with dark hair in a dark suit and narrow tie"
+        />
+        <figcaption>
+          1966 · JOE AND GEORGE PIEGARI
+          <span class="cap__note"><em>The Bomb</em>, the VMI yearbook</span>
+        </figcaption>
+      </figure>
+      <figure class="photo">
+        <img
+          src={url('images/photos/vmi-1966-carolyn-cammy-joe.jpg')}
+          width="1200"
+          height="1179"
+          loading="lazy"
+          alt="Carolyn Martin in a dark dress and sunglasses, their daughter Cammy in a light dress, and Joe in his Army officer's uniform, standing among parked cars in front of the VMI barracks"
+        />
+        <figcaption>JUNE 1966 · CAROLYN, CAMMY AND JOE</figcaption>
+      </figure>
+      <figure class="photo">
+        <img
+          src={url('images/photos/vmi-1999-joe-carolyn-grandson.jpg')}
+          width="1600"
+          height="1072"
+          loading="lazy"
+          alt="Carolyn and Joe Martin, smiling, with their grandson, a VMI cadet, on the parade ground in front of the barracks under autumn trees"
+        />
+        <figcaption>FALL 1999 · CAROLYN, THEIR GRANDSON CHARLES F. BRYAN III, AND JOE</figcaption>
+      </figure>
+    </div>
+    <div class="pair pair--even pair--below">
+      <figure class="photo">
+        <img
+          src={url('images/photos/vmi-2000-joe-jr-family.jpg')}
+          width="1400"
+          height="1021"
+          loading="lazy"
+          alt="Nine people in their best clothes on the floor of an arena, with a VMI cadet in gray among them and a small boy in a striped shirt in front"
+        />
+        <figcaption>
+          MAY 2000 · JOE JR. AND HIS FAMILY AT CHARLES III'S GRADUATION
+          <span class="cap__note">Left to right: Joe, Joe III, Joe Jr., Mary, Christy, Charles III, Donald, Carolyn and Alex.</span>
+        </figcaption>
+      </figure>
+      <figure class="photo">
+        <img
+          src={url('images/photos/vmi-2000-graduation-men.jpg')}
+          width="1400"
+          height="1021"
+          loading="lazy"
+          alt="Seven men in a row on the floor of an arena, one a VMI cadet in gray, with a small boy in a striped shirt in front"
+        />
+        <figcaption>
+          MAY 2000 · THE SAME DAY
+          <span class="cap__note">Left to right: Joe, Joe Jr. with Donald, Charles Jr., Charles III, and Battle, Bryan and Mark Haslam. The six men with Joe all went to VMI.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="port-h">
+    <h2 id="port-h" class="section-title">Summers at the Sportsport</h2>
+    <p class="pair__intro">
+      Every summer Joe and Carolyn spent three or four weeks in Long Beach, North Carolina, at a beach house named the
+      Sportsport. It stood on the second row, across the road from the houses on the beach. They went with their friends
+      Bill and Winny, who were Uncle Bill and Aunt Winny to the family. Bill was a sportswriter in Indianapolis and covered
+      the Indianapolis 500.
+    </p>
+    <div class="pair pair--even">
+      <figure class="photo">
+        <img
+          src={url('images/photos/sports-port-porch.jpg')}
+          width="1400"
+          height="1062"
+          loading="lazy"
+          alt="Joe in a white track shirt, Carolyn laughing in a glittery party crown, and their grandson Charles at a table with champagne and wrapping paper, at night"
+        />
+        <figcaption>
+          ABOUT 1995 · JOE, CAROLYN AND CHARLES F. BRYAN III ON THE FRONT PORCH
+          <span class="cap__note">Joe's shirt is from the Southeastern Masters track meet.</span>
+        </figcaption>
+      </figure>
+      <figure class="photo">
+        <img
+          src={url('images/photos/winny-cammy-charles-bill.jpg')}
+          width="1400"
+          height="1062"
+          loading="lazy"
+          alt="Winny in a bright plaid sundress, Cammy in a white shirt, Charles in a navy polo shirt, and Bill in a green one with his arm around Charles"
+        />
+        <figcaption>ABOUT 2001 · WINNY, CAMMY, CHARLES F. BRYAN III AND BILL</figcaption>
+      </figure>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: 32px 48px;
+  }
+  @media (min-width: 900px) {
+    .head {
+      grid-template-columns: minmax(0, 1fr) 420px;
+      align-items: start;
+    }
+  }
+  /* The only copy online is 472 x 325 pixels, so it stays small. */
+  .head__photo {
+    max-width: 420px;
+  }
+  .clip {
+    margin-top: 20px;
+    max-width: 640px;
+  }
+  .clip summary {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 16px;
+    font-family: var(--font-type);
+    border: 1px solid var(--ink);
+    cursor: pointer;
+  }
+  .clip[open] summary {
+    margin-bottom: 20px;
+  }
+  .clip__title {
+    margin: 24px 0 12px;
+    font-size: 22px;
+  }
+  .block {
+    padding-top: 56px;
+  }
+  .pair__intro {
+    margin: 0 0 24px;
+    max-width: 680px;
+    color: var(--ink-soft);
+  }
+  .family {
+    display: grid;
+    gap: 28px 48px;
+  }
+  .family-photos {
+    display: grid;
+    gap: 24px;
+    max-width: 420px;
+    margin-bottom: 28px;
+  }
+  /* Each column is as wide as its photo's shape, so the heights in a row match. */
+  @media (min-width: 640px) {
+    .family-photos {
+      grid-template-columns: 0.777fr 1.015fr 0.777fr;
+      align-items: start;
+      max-width: none;
+    }
+    .family-photos + .family-photos {
+      grid-template-columns: 1.11fr 0.777fr 0.777fr;
+    }
+  }
+  @media (min-width: 860px) {
+    .family {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .family__child {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding-top: 18px;
+    border-top: 2px solid var(--ink);
+  }
+  @media (max-width: 600px) {
+    .family__child {
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 16px;
+    }
+  }
+  .family__photo img {
+    padding: 5px;
+  }
+  .family__child p {
+    margin: 0 0 12px;
+  }
+  .family__name {
+    margin: 0 0 4px;
+    font-size: 26px;
+  }
+  .family__child .family__full {
+    font-size: 15px;
+    color: var(--stamp);
+  }
+  .family__kids .typed {
+    display: block;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  /* Matched heights side by side; stacked on phones. */
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  @media (min-width: 760px) {
+    .pair {
+      grid-template-columns: 1.02fr 1.49fr;
+      align-items: start;
+    }
+  }
+  .pair--three > :first-child {
+    max-width: 280px;
+  }
+  @media (min-width: 760px) {
+    .pair--three {
+      grid-template-columns: 0.56fr 1.02fr 1.49fr;
+    }
+    .pair--three > :first-child {
+      max-width: none;
+    }
+  }
+  .pair--below {
+    margin-top: 28px;
+  }
+  @media (min-width: 760px) {
+    .pair--even {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .section-title {
+    margin: 0 0 18px;
+    font-size: clamp(26px, 3vw, 34px);
+    text-transform: uppercase;
+  }
+  .cap__note,
+  .cap__source {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-body);
+    font-size: 15px;
+  }
+</style>

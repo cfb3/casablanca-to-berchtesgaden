@@ -296,6 +296,13 @@ h3 {
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
+/* Keeps four links on one line on most phones. */
+@media (max-width: 480px) {
+  .sub-nav__inner {
+    column-gap: 12px;
+    font-size: 14px;
+  }
+}
 .site-nav a[aria-current] {
   text-decoration: underline;
   text-decoration-color: var(--stamp);

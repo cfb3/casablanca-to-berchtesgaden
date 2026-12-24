@@ -44,6 +44,7 @@ export const sections: NavSection[] = [
     label: 'After the War',
     pages: [
       { label: 'His Life', path: 'after-the-war/' },
+      { label: 'Family', path: 'after-the-war/family/' },
       { label: 'Remembering', path: 'remembering/' },
       { label: 'Obituary', path: 'obituary/' },
     ],
