@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const animations = [
+  {
+    title: 'Joe Martin at Rodenbach',
+    date: '2 APRIL 1945 · GERMANY · 10 MINUTES',
+    href: 'record/rodenbach/animation/',
+    poster: 'rodenbach/animation/poster.jpg',
+    alt: 'A still from the animation of the fight at Rodenbach',
+    text: 'The fight that earned Joe the Silver Star, told in his own words from the memoir and in the words of the award citation.',
+  },
+];
+---
+
+<Base title="Animations" description="Animated scenes from Joe Martin's war, told in his own words from the memoir.">
+  <header class="wrap page-head">
+    <p class="kicker">FILE 02 · THE WAR</p>
+    <h1>Animations</h1>
+    <p class="lede">Scenes from the memoir, rebuilt from Joe's account, the Army's records and the ground itself.</p>
+  </header>
+  <ul class="wrap list" role="list">
+    {animations.map((a) => (
+      <li>
+        <a class="card item" href={url(a.href)}>
+          <img src={url(a.poster)} width="1280" height="720" alt={a.alt} />
+          <span class="item__text">
+            <span class="typed item__date">{a.date}</span>
+            <span class="stencil item__title">{a.title}</span>
+            <span>{a.text}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .list {
+    list-style: none;
+    margin-block: 0;
+    display: grid;
+    gap: 24px;
+  }
+  .item {
+    display: grid;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .item:hover {
+    border-color: var(--stamp);
+  }
+  .item img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .item__text {
+    display: grid;
+    gap: 10px;
+    align-content: center;
+    padding: 20px 24px 24px;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+  .item__date {
+    font-size: 14px;
+    color: var(--stamp);
+  }
+  .item__title {
+    font-size: 28px;
+    line-height: 1.15;
+    color: var(--olive);
+  }
+  @media (min-width: 860px) {
+    .item {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+</style>

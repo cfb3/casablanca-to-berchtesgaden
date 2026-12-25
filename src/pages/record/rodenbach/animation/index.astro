@@ -1,0 +1,149 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { url } from '../../../../lib/url';
+import scenes from '../../../../data/rodenbach-animation.json';
+
+// Version 1, unlisted on YouTube. For a new version, change the id here.
+const film = 'https://www.youtube-nocookie.com/embed/ti4ffIwHIzM?rel=0&playsinline=1&enablejsapi=1';
+const who = { joe: 'Joe, memoir', cite: 'Award citation', narr: '' };
+const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+---
+
+<Base title="Joe Martin at Rodenbach" section="record" description="An animation of the fight at Rodenbach, Germany, on 2 April 1945, for which Captain Joe Martin received the Silver Star.">
+  <header class="wrap page-head an-head">
+    <p class="kicker"><a href={url('record/#silver-star')}>THE RECORD</a> · SILVER STAR</p>
+    <h1>Joe Martin at Rodenbach</h1>
+    <p class="lede">An animation of the fight on 2 April 1945 for which Captain Joe Martin received the Silver Star. Ten and a half minutes, with sound.</p>
+  </header>
+
+  <section class="an-theater" aria-label="Animation">
+    <iframe id="an-film" src={film} title="Joe Martin at Rodenbach, 2 April 1945" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </section>
+
+  <div class="wrap an-under">
+    <p class="an-voice">Joe's words are read by his grandson, Charles F. Bryan III, in an AI clone of Charles's voice. It is not Joe's voice.</p>
+    <p class="an-voice">The animation shows men being shot, and one killed by a tank shell.</p>
+    <ol class="an-scenes" aria-label="Scenes">
+      {scenes.map((s) => (
+        <li><button type="button" data-t={s.t}><span>{s.title}</span><span class="an-clock">{clock(s.t)}</span></button></li>
+      ))}
+    </ol>
+  </div>
+
+  <section class="wrap block an-about" aria-labelledby="an-about-h">
+    <h2 id="an-about-h" class="section-title">What is real here</h2>
+    <div class="an-grid">
+      <div>
+        <h3>The fight</h3>
+        <p>It follows Joe's memoir, the regimental award citation and the division's history. None of them says where on the ground each man stood, so the positions and routes are our best reconstruction. The citation calls it a thirty-minute fight.</p>
+        <p>Joe and Lieutenant Joseph Lambert each received the Silver Star. One of the six men who followed Lambert was killed that day. At least five Germans were killed. We have not found their names.</p>
+      </div>
+      <div>
+        <h3>The ground</h3>
+        <p>The hills and the river come from present-day surveys. The village follows a German map of 1941, with its real church, St. Rochus.</p>
+        <p>Cherry trees near Basel, which have the region's longest record, bloomed on 2 April that year. No record was found for Rodenbach, so the blossom there is a likely guess.</p>
+      </div>
+      <div>
+        <h3>The faces</h3>
+        <p>Joe's face is modeled on family photographs. Every other soldier's face is invented.</p>
+        <p>The pistol grips with Carolyn's picture are real and still in the family. They were probably made a few weeks after Rodenbach.</p>
+      </div>
+      <div>
+        <h3>The voices</h3>
+        <p>Joe's words are exact, from <a href={url('memoir/chapter-3/#p-52')}>chapter 3 of his memoir</a>. No recording of Joe was used. The narrator and the reader of the award citation are AI voices from ElevenLabs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block an-words" aria-labelledby="an-words-h">
+    <h2 id="an-words-h" class="section-title">The words, in order</h2>
+    <ol class="an-tx">
+      {scenes.filter((s) => s.lines.length).map((s) => (
+        <li>
+          <h3>{s.title}</h3>
+          {s.lines.map((l) => (
+            <p class={`an-line an-line--${l.who}`}>
+              {who[l.who] && <span class="an-who">{who[l.who]}{l.page ? `, ${l.page.includes('–') ? 'pp.' : 'p.'} ${l.page}` : ''}</span>}
+              {l.who === 'joe' ? `“${l.text.replace(/[“”]/g, (c) => (c === '“' ? '‘' : '’'))}”` : l.text}
+            </p>
+          ))}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap block" aria-labelledby="an-src-h">
+    <h2 id="an-src-h" class="section-title">Credits and sources</h2>
+    <p>Made by Charles F. Bryan III, Joe's grandson, with Claude. First version, December 2026.</p>
+    <ul class="an-sources">
+      <li>General Orders 158 and 177, Headquarters 3rd Infantry Division, 12 and 25 May 1945.</li>
+      <li>Donald G. Taggart, ed., <cite>History of the Third Infantry Division in World War II</cite> (1947).</li>
+      <li>Elevation: Bayerische Vermessungsverwaltung, <a href="https://geodaten.bayern.de/opengeodata/">geodaten.bayern.de</a>, DGM1, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+      <li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL.</li>
+      <li>Maps at the beginning and the end: SRTM, GMTED2010 and ETOPO1 terrain data courtesy of the U.S. Geological Survey and NOAA, heights exaggerated. Rivers and lakes made with <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</li>
+      <li>Movement: The 100STYLE Dataset, Ian Mason, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Fukuchi, Fukuchi and Duarte, 2017.</li>
+      <li>M1 rifle: based on “Realistic M1 Garand” by Raymond (Sketchfab), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, wood color changed.</li>
+      <li>M1911A1 pistol: based on “Colt M1911A1” by Edouard Hamon (Sketchfab), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, grips and finish changed.</li>
+      <li>Music and sound effects: made with ElevenLabs.</li>
+    </ul>
+  </section>
+</Base>
+
+<script>
+  // The scene buttons talk to the YouTube player by messages, so no YouTube script runs on this page.
+  const film = document.getElementById('an-film') as HTMLIFrameElement;
+  const player = new URL(film.src).origin;
+  const src = film.src;
+  let ready = false;
+  const tell = (message: object) => film.contentWindow?.postMessage(JSON.stringify(message), player);
+  const command = (func: string, args: unknown[] = []) => tell({ event: 'command', func, args });
+  const greet = () => tell({ event: 'listening', id: 'an-film' });
+  addEventListener('message', (e) => { if (e.origin === player && e.source === film.contentWindow) ready = true; });
+  film.addEventListener('load', greet);
+  greet();
+
+  document.querySelector('.an-scenes')?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    const t = Number(b.dataset.t);
+    if (ready) {
+      command('seekTo', [t + 0.05, true]);
+      command('playVideo');
+    } else {
+      // The player has not answered yet: load it again at that second. replace() leaves the Back button alone.
+      film.contentWindow?.location.replace(`${src}&start=${Math.round(t)}&autoplay=1`);
+    }
+    film.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+</script>
+
+<style>
+  .an-head { padding-bottom: 12px; }
+  .an-head .kicker a { text-decoration: none; color: inherit; }
+  .an-theater { max-width: min(1600px, calc(86svh * 16 / 9 + 2 * var(--gutter))); margin: 0 auto; padding: 0 var(--gutter); }
+  iframe { display: block; width: 100%; aspect-ratio: 16 / 9; background: #14160d; border: 1px solid var(--rule); box-shadow: var(--shadow); }
+  .an-under { padding-top: 14px; }
+  .an-voice { margin: 0 0 6px; font-size: 16px; color: var(--muted); }
+  .an-scenes { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+  .an-scenes button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; align-items: center; padding: 6px 14px; font: 16px/1.3 var(--font-body); color: var(--ink); text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 2px; cursor: pointer; }
+  .an-scenes button:hover { background: var(--highlight); }
+  .an-clock { font-family: var(--font-type); font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .an-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 40px; }
+  h3 { font-size: 20px; margin: 0 0 8px; }
+  .an-grid p, .an-sources { font-size: 16px; }
+  .an-sources { padding-left: 18px; margin: 0; }
+  .an-sources li { margin-bottom: 6px; }
+  .an-tx { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; }
+  .an-tx li { margin-bottom: 20px; }
+  .an-tx h3 { font-size: 18px; margin-bottom: 4px; break-after: avoid; }
+  .an-line { font-size: 16px; margin: 0 0 8px; break-inside: avoid; }
+  .an-line--joe { font-style: italic; }
+  .an-line--cite { font-family: var(--font-type); font-size: 14px; }
+  .an-who { display: block; font: 12px/1.5 var(--font-type); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  @media (max-width: 760px) {
+    .an-theater { padding: 0; }
+    iframe { border-inline: 0; }
+    .an-grid { grid-template-columns: 1fr; }
+    .an-tx { columns: 1; }
+  }
+</style>
