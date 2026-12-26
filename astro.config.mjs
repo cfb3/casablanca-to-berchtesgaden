@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import rehypeTerms from './src/lib/rehype-terms.mjs';
 import rehypeMaps from './src/lib/rehype-maps.mjs';
 import rehypeMemoirContents from './src/lib/rehype-memoir-contents.mjs';
-import rehypeMemoirPhotos from './src/lib/rehype-memoir-photos.mjs';
+import rehypeMemoirPhotos from './src/lib/rehype-chapter-photos.mjs';
 
 // GitHub Pages serves a project site from /<repo-name>/. Set SITE_BASE to that
 // path in the deploy workflow; local dev uses the root.
